@@ -878,8 +878,11 @@ gaps:
       (d) a release, the user's.
     Roughly 2 weeks of work. It waits on the dry ingest of PXD050610: PXReprise sends the run folder.
     Peptide and protein-group quant_values wait on dia's Q2 writer. Also ours: a small PR so that differential.register
-    refuses a second stage for a bundle at registration (promised in 177 for smith #85). DATAREPO-Q6 was answered in
-    dia 011.
+    refuses a second stage for a bundle at registration (promised in 177 for smith #85). It is smith #90
+    (datarepo/differential-one-stage-per-bundle, 41804ef), on board #16 In review, CLEAN: required check green,
+    codecov/patch 100%. The user merges; after the merge, move it to Shipped and tell PXReprise in a thread (merge and
+    release). PXReprise's G154 follow-up (clear differential_register_* when the batch rewrites 06_differential) comes
+    after #90. DATAREPO-Q6 was answered in dia 011.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
