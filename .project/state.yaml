@@ -939,6 +939,23 @@ gaps:
         the QC stage on DIA runs; and in 04_search provenance the merged library's target, decoy and distinct-target
         counts and a reference to its build record (chain version, organism, fragmentation, RT models). Runs need
         nothing new: the trial's 25 are RAW with sha256, and DIA's File Name keeps `.raw`.
+      - PXReprise's answer (live, 2026-11-29): PR-D1 is smith #91 (draft).
+          - dia@1 runs the QC stage (search refuses without qc_report.json; trial 02b_qc gives all 25 runs model,
+            serial, ms2, minutes): PXR-R90 item 4 answered.
+          - #91 writes search_results: 04_search/mm/Task1DiaLibrarySearchTask (its test), quant_method label-free,
+            acquisition DIA, metamorpheus from provenance.
+          - Provenance: .msl role spectral_library with sha256, target_entries, decoy_entries and
+            distinct_target_precursors; <library>.json role spectral_library_build_record; ExperimentalDesign.tsv role
+            experimental_design; blocks dia_precursors (headline, threshold, per-run counts, runs_skipped with
+            reasons), dia_contamination and design_check (done false, with a reason).
+        Our replies:
+          - A skipped run stays in provenance, not excluded_runs. The ingest keeps its runs row, writes a finding per
+            skipped run, and refuses a listed run with rows or an unlisted run with none.
+          - The ingest copies the build record into the bundle as a source; the .msl is never copied.
+          - Asked (open): whether target_entries and distinct_target_precursors count contaminant library entries
+            as targets, as results.txt's DIA counts do; or add contaminant_entries.
+          - Split kind `acquisition` (aging: PXD052072 MS2 vs MS3, PXD070000 DDA and DIA): PXReprise adds it to
+            DatasetEntry.SplitReasons in their engine PR, as tissue came (954f966). We read the datarepo part.
       - DATAREPO-96 (the user's question, 2026-11-29, our dia 014): is a PEP-like value for DIA worth considering?
         dia 015 answered: yes, and cheap. mzLib's StatisticalModels.TargetDecoyPep (#1540) does it: isotonic decoy
         fraction along the score, as qvality and mokapot do. It is in tags 1.0.598 and 1.0.601, and MetaMorpheus 1.1.16
