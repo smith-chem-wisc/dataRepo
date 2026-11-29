@@ -952,8 +952,10 @@ gaps:
           - A skipped run stays in provenance, not excluded_runs. The ingest keeps its runs row, writes a finding per
             skipped run, and refuses a listed run with rows or an unlisted run with none.
           - The ingest copies the build record into the bundle as a source; the .msl is never copied.
-          - Asked (open): whether target_entries and distinct_target_precursors count contaminant library entries
-            as targets, as results.txt's DIA counts do; or add contaminant_entries.
+          - Answered: target_entries and distinct_target_precursors count every non-decoy entry, contaminant
+            library entries included (an .msl has no contaminant flag; MetaMorpheus labels C from the databases at
+            search time), so they cover the same entries as results.txt's target counts. No contaminant_entries
+            field. Documented in a new commit on #91.
           - Split kind `acquisition` (aging: PXD052072 MS2 vs MS3, PXD070000 DDA and DIA): PXReprise adds it to
             DatasetEntry.SplitReasons in their engine PR, as tissue came (954f966). We read the datarepo part.
       - DATAREPO-96 (the user's question, 2026-11-29, our dia 014): is a PEP-like value for DIA worth considering?
