@@ -937,6 +937,15 @@ gaps:
         the QC stage on DIA runs; and in 04_search provenance the merged library's target, decoy and distinct-target
         counts and a reference to its build record (chain version, organism, fragmentation, RT models). Runs need
         nothing new: the trial's 25 are RAW with sha256, and DIA's File Name keeps `.raw`.
+      - DATAREPO-96 (the user's question, 2026-11-29, our dia 014): is a PEP-like value for DIA worth considering?
+        dia 015 answered: yes, and cheap. mzLib's StatisticalModels.TargetDecoyPep (#1540) does it: isotonic decoy
+        fraction along the score, as qvality and mokapot do. It is in tags 1.0.598 and 1.0.601, and MetaMorpheus 1.1.16
+        never calls it (both checked). Levels: precursor per run, and peptide, which also fills the protein table's
+        Best Peptide PEP; no global precursor PEP unless a reader needs one. Rules: reported, never a filter; blank
+        with a status when not estimated; a results.txt line per level. It is calibrated against paired and species
+        entrapment, two seeds, before it is written by default. Not scheduled: after DIA-Q6 (12-01), the fragment
+        rule (12-04) and Q2 (12-08), and only on the user's word, put to them by dia. When it comes, the new columns
+        are minor under D75, so no re-ingest.
   - >-
     G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
     v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
