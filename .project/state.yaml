@@ -910,8 +910,10 @@ gaps:
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
       - (a) is smith #92 (datarepo/schema-minor-acceptance at 7417c24, merging upstream 164e4af with #90), opened
-        2026-11-29, board #16 item PVTI_lADOAPP8Gs4BksMrzhM5Oz0 In review; told in our 180 (PXR-R90 asked there).
-        The user merges; then move it to Shipped and tell PXReprise. It holds: SchemaContract.ServedOlder (empty), Serves, CoreTablesAt, ServingOlder; SelectFromParquet NULL-fills an older
+        2026-11-29, told in our 180 (PXR-R90 asked there). MERGED 2026-11-29 22:36Z as 3980abe (PXReprise merged it
+        at the user's "you merge 92"); CI green, codecov/patch 93.67%; board #16 item PVTI_lADOAPP8Gs4BksMrzhM5Oz0
+        Shipped. Record the merge in our next PXReprise thread, and tell them again when a release carries it.
+        It holds: SchemaContract.ServedOlder (empty), Serves, CoreTablesAt, ServingOlder; SelectFromParquet NULL-fills an older
         bundle's missing columns; Runner.Serves/ServedArtefacts (an older artefact is served when its core tables are
         unchanged, and a same-inputs re-run under a newer schema replaces it), used at all five selection sites; a
         passing catalog_checks row of kind schema names each older bundle and artefact; ptmQtl reads served versions.
@@ -957,7 +959,10 @@ gaps:
             search time), so they cover the same entries as results.txt's target counts. No contaminant_entries
             field. Documented in a new commit on #91.
           - Split kind `acquisition` (aging: PXD052072 MS2 vs MS3, PXD070000 DDA and DIA): PXReprise adds it to
-            DatasetEntry.SplitReasons in their engine PR, as tissue came (954f966). We read the datarepo part.
+            DatasetEntry.SplitReasons in their engine PR, as tissue came (954f966). It is smith #93. We read its
+            datarepo part (Manifest.cs +1, operating.md, SplitDepositTests) and found it right; deposits.split_reasons
+            already lists several reasons per deposit. But CHANGELOG.md at its head b7d2346 held the merge's conflict
+            markers (lines 57, 67, 78): told PXReprise not to merge until they are removed.
       - DATAREPO-96 (the user's question, 2026-11-29, our dia 014): is a PEP-like value for DIA worth considering?
         dia 015 answered: yes, and cheap. mzLib's StatisticalModels.TargetDecoyPep (#1540) does it: isotonic decoy
         fraction along the score, as qvality and mokapot do. It is in tags 1.0.598 and 1.0.601, and MetaMorpheus 1.1.16
