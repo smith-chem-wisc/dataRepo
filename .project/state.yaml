@@ -844,6 +844,18 @@ decisions:
       versions, schemas/datarepo/releases/README.md; our 150's 0.0.18 and 18 were wrong); ingest path cs-1.5.0. Rules:
       q_value_and_notch (new), q_value_notch, q_value, pep_q_value, pep_q_value_or_notch (new, PEP trained for some only,
       with a confidence_rule_partly_trained finding). Our 150.
+  - id: D79
+    date: 2026-11-29
+    text: >-
+      DIA's site occupancy and DIA's peptide and protein-group intensities reach the catalog only as MetaMorpheus's DIA
+      writer computes them in the search. The ingest stores them, as for DDA, and computes none from AllDiaPrecursors.tsv,
+      not even with mzLib's code ("path 1"). The user, 2026-11-29: "path 1 for both, tell them".
+      - It corrects PXReprise's D105 (A), "written by the ingest", which used SiteOccupancyCalculator. The user had read
+        their "A for the catalog" as "as for DDA". D105 (B), ptmQtl computing occupancy for the PXD050610 trial, stands.
+      - Occupancy joins dia's Q2 writer work, under DEF-OCC, in the DDA cells' shape.
+      - Until the writer ships, a DIA bundle has no ptm_stoichiometry rows and no peptide or protein-group quant_values.
+      - Told in PXReprise 178, ptmQtl 075 and dia 011 (which also answers DATAREPO-Q6: (b), a Contaminants Assessed
+        column, with the old line still read).
 gaps:
   - >-
     G158 NEW 2026-11-29: DIA ingest, agreed with PXReprise (our 177; their D102, D105). The user, 2026-11-29: "dia should
@@ -856,17 +868,18 @@ gaps:
           - a DIA peptide-level q column and a confidence_rule value;
           - FeatureType precursor; the library's name and sha256 on datasets;
           - source roles peptide_quant/protein_group_quant/precursor_quant for the AllDia* files;
-          - ptm_sites from the precursors, and ptm_stoichiometry by mzLib's SiteOccupancyCalculator under DEF-OCC (D105:
-            library-localized, computed at ingest, which the rows must say);
+          - ptm_sites from the precursors (library-localized, which the rows must say); NO ptm_stoichiometry computed
+            at ingest (D79, the user's "path 1 for both"): occupancy waits on MetaMorpheus's DIA writer;
           - PXR-R86 (PtmSiteRows by PassesRule on every bundle of the new path; count the notch bundles' shrink before
             the release);
           - PXR-R87 (runs.source_repository; a missing manifest key reads PRIDE as the engine's rule);
           - the run sha256 by file name, whatever the category (PXD028799 m02706_HAQ4-12.raw, PRIDE category SEARCH);
       (c) the catalog's DIA views, checks and docs;
       (d) a release, the user's.
-    Roughly 2.5 weeks of work. It waits on the dry ingest of PXD050610: PXReprise sends the run folder.
+    Roughly 2 weeks of work. It waits on the dry ingest of PXD050610: PXReprise sends the run folder.
     Peptide and protein-group quant_values wait on dia's Q2 writer. Also ours: a small PR so that differential.register
-    refuses a second stage for a bundle at registration (promised in 177 for smith #85), and DATAREPO-Q6 to dia.
+    refuses a second stage for a bundle at registration (promised in 177 for smith #85). DATAREPO-Q6 was answered in
+    dia 011.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
