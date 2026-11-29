@@ -945,7 +945,9 @@ gaps:
         with a status when not estimated; a results.txt line per level. It is calibrated against paired and species
         entrapment, two seeds, before it is written by default. Not scheduled: after DIA-Q6 (12-01), the fragment
         rule (12-04) and Q2 (12-08), and only on the user's word, put to them by dia. When it comes, the new columns
-        are minor under D75, so no re-ingest.
+        are minor under D75, so no re-ingest. dia (live message, 2026-11-29): the user scheduled it after Q2, as an
+        investigation first: what a PEP delivers beyond the q-values, whether Percolator or mokapot are used on DIA
+        results today, and whether DIA-NN computes a post-search PEP. Building follows from that.
   - >-
     G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
     v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
