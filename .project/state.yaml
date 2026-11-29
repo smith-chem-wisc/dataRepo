@@ -926,6 +926,17 @@ gaps:
         is refused; a filled quantity with state BelowFloor or NotLooked is refused; a reader counts the kindless rows
         and says the file carried no kinds. Store the state cell verbatim (blank -> NULL) and copy the rule into the
         column description.
+      - For (b), DIA's 1% rule: 1.1.16's DIA toml says IdentificationFilter = "PepQValue", FilterThreshold = 0.01, but
+        DiaLibrarySearchTask.cs:182 at tag 1.1.16 reads only FilterThreshold ("One threshold for every step ... Every
+        filter reads a DIA q-value: the search computes no PEP", MetaMorpheus #2982). So the DIA ingest reads
+        FilterThreshold as the threshold of a DIA confidence_rule (precursor run and global q, peptide global q,
+        protein q) and never runs Identifications.FilterOf on a DIA toml, which would read pep_q_value.
+      - Asked of PXReprise's PR-D1 (E:/CodeReview/PXReprise/design/PLAN_dia-1.md), by live message 2026-11-29:
+        `search_results` written explicitly (our default is DDA's Task3SearchTask); `quant_method: label-free` with
+        `acquisition: DIA` (the ingest routes on acquisition and refuses a folder that disagrees); `metamorpheus`;
+        the QC stage on DIA runs; and in 04_search provenance the merged library's target, decoy and distinct-target
+        counts and a reference to its build record (chain version, organism, fragmentation, RT models). Runs need
+        nothing new: the trial's 25 are RAW with sha256, and DIA's File Name keeps `.raw`.
   - >-
     G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
     v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
