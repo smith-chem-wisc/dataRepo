@@ -962,7 +962,9 @@ gaps:
             DatasetEntry.SplitReasons in their engine PR, as tissue came (954f966). It is smith #93. We read its
             datarepo part (Manifest.cs +1, operating.md, SplitDepositTests) and found it right; deposits.split_reasons
             already lists several reasons per deposit. But CHANGELOG.md at its head b7d2346 held the merge's conflict
-            markers (lines 57, 67, 78): told PXReprise not to merge until they are removed.
+            markers (lines 57, 67, 78): told PXReprise not to merge until they are removed. Fixed in 9654d16 (they had
+            committed a stale staged copy); we checked the head: no markers, bullets in order. Fine from our side
+            once CI is green.
       - DATAREPO-96 (the user's question, 2026-11-29, our dia 014): is a PEP-like value for DIA worth considering?
         dia 015 answered: yes, and cheap. mzLib's StatisticalModels.TargetDecoyPep (#1540) does it: isotonic decoy
         fraction along the score, as qvality and mokapot do. It is in tags 1.0.598 and 1.0.601, and MetaMorpheus 1.1.16
