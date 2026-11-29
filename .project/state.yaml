@@ -878,10 +878,9 @@ gaps:
       (d) a release, the user's.
     Roughly 2 weeks of work. It waits on the dry ingest of PXD050610: PXReprise sends the run folder.
     Peptide and protein-group quant_values wait on dia's Q2 writer. Also ours: a small PR so that differential.register
-    refuses a second stage for a bundle at registration (promised in 177 for smith #85). It is smith #90
-    (datarepo/differential-one-stage-per-bundle, 41804ef), on board #16 In review, CLEAN: required check green,
-    codecov/patch 100%. The user merges; after the merge, move it to Shipped and tell PXReprise in a thread (merge and
-    release). PXReprise's G154 follow-up (clear differential_register_* when the batch rewrites 06_differential) comes
+    refuses a second stage for a bundle at registration (promised in 177 for smith #85). It is smith #90, MERGED
+    2026-11-29 21:41Z as 164e4af (PXReprise merged it at the user's "merge 90"); board #16 Shipped; told in our 180.
+    Tell PXReprise again when a release carries it. PXReprise's G154 follow-up (clear differential_register_* when the batch rewrites 06_differential) comes
     after #90. DATAREPO-Q6 was answered in dia 011.
     2026-11-29, smoke output read (PXReprise's 2-run 1.1.16 search of PXD050610; our dia 012, PXReprise 179; dia 013 answered):
       - Precursor rows are per (run, full sequence, charge). An empty Precursor Quantity means identified, not quantified;
@@ -910,16 +909,19 @@ gaps:
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
-      - (a) is written on datarepo/schema-minor-acceptance (from upstream b13b192), not yet committed:
-        SchemaContract.ServedOlder (empty), Serves, CoreTablesAt, ServingOlder; SelectFromParquet NULL-fills an older
+      - (a) is smith #92 (datarepo/schema-minor-acceptance at 7417c24, merging upstream 164e4af with #90), opened
+        2026-11-29, board #16 item PVTI_lADOAPP8Gs4BksMrzhM5Oz0 In review; told in our 180 (PXR-R90 asked there).
+        The user merges; then move it to Shipped and tell PXReprise. It holds: SchemaContract.ServedOlder (empty), Serves, CoreTablesAt, ServingOlder; SelectFromParquet NULL-fills an older
         bundle's missing columns; Runner.Serves/ServedArtefacts (an older artefact is served when its core tables are
         unchanged, and a same-inputs re-run under a newer schema replaces it), used at all five selection sites; a
         passing catalog_checks row of kind schema names each older bundle and artefact; ptmQtl reads served versions.
         New OlderSchemaTests (23) pass, and two mutations fail them. The history (AddedColumns etc.) is right for
         every frozen version 0.0.13-0.0.16. 0.0.17's text is unchanged from v1.0.0 to master, so (b) freezes it from
         the tag.
-      - After both (a) and smith #90 merge: RefuseASecondStage must also count a served older stage registered from
-        other inputs (a same-inputs one is replaced). One line, in whichever lands second.
+      - Done in #92 (2cfc369), since #90 landed first: RefuseASecondStage counts a registered stage the build would
+        serve beside the new one (ServedArtefacts with the new one as a stand-in), with a test that fails on #90's
+        check. #92's first commit broke ReconciliationTests (a bundle with no version); 7417c24 fixed it. The engine's
+        PXReprise.Tests did not finish locally, so CI is the full run.
       - For (b), QuantProject v3.38 (their 114): 1.1.16's Precursor Quantity is an unselected sum of up to 12 fragment
         areas; a blank is a sum of exactly 0, which DEF-DIA-KIND reads as NotLooked in a file with no kinds (agrees with
         dia 013). Its read rules: a file with Quantity State filled on some rows and a blank quantity with a blank state
