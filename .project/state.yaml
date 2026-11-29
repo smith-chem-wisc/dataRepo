@@ -883,6 +883,18 @@ gaps:
     codecov/patch 100%. The user merges; after the merge, move it to Shipped and tell PXReprise in a thread (merge and
     release). PXReprise's G154 follow-up (clear differential_register_* when the batch rewrites 06_differential) comes
     after #90. DATAREPO-Q6 was answered in dia 011.
+    2026-11-29, smoke output read (PXReprise's 2-run 1.1.16 search of PXD050610; our dia 012, PXReprise 179; dia 013 answered):
+      - Precursor rows are per (run, full sequence, charge). An empty Precursor Quantity means identified, not quantified;
+        the state, floor and MS1 columns are not written by 1.1.16, so store NULL and infer no state.
+      - "Target" counts include C rows. The headline counts library entries, which equal distinct (full sequence, charge)
+        only if the library holds each precursor once. The trial's library was merged with deduplicate: false, so a
+        mismatch at reconciliation is a finding naming that cause.
+      - 1,229 precursor-only peptidoforms fail QValue_Peptide_Global, so DIA peptidoforms come from both tables and the
+        1% rule reads the peptide q.
+      - Protein-group stand-ins: "Number of PSMs" counts the group's peptidoforms; "Best Peptide Notch QValue" is the best
+        QValue_Peptide_Global; "Best Peptide PEP" is never set, so do not store it.
+      - The library appears in no MetaMorpheus output until dia's #56 (path and sha256 queued there), so read it from
+        04_search provenance (PXR-R88 asked). PXR-R89 asked about 127 T precursors with no protein accession.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
