@@ -907,6 +907,33 @@ gaps:
           - The full run uses human-contaminants.v108.dbacc.target-decoy.msl, not the smoke's e914df07.
           - Its 977,897 targets are distinct by (full sequence, charge), so the headline reconciles. 25 decoy
             precursors repeat; none equals a target.
+    2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
+    responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
+    its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
+      - (a) is written on datarepo/schema-minor-acceptance (from upstream b13b192), not yet committed:
+        SchemaContract.ServedOlder (empty), Serves, CoreTablesAt, ServingOlder; SelectFromParquet NULL-fills an older
+        bundle's missing columns; Runner.Serves/ServedArtefacts (an older artefact is served when its core tables are
+        unchanged, and a same-inputs re-run under a newer schema replaces it), used at all five selection sites; a
+        passing catalog_checks row of kind schema names each older bundle and artefact; ptmQtl reads served versions.
+        New OlderSchemaTests (23) pass, and two mutations fail them. The history (AddedColumns etc.) is right for
+        every frozen version 0.0.13-0.0.16. 0.0.17's text is unchanged from v1.0.0 to master, so (b) freezes it from
+        the tag.
+      - After both (a) and smith #90 merge: RefuseASecondStage must also count a served older stage registered from
+        other inputs (a same-inputs one is replaced). One line, in whichever lands second.
+      - For (b), QuantProject v3.38 (their 114): 1.1.16's Precursor Quantity is an unselected sum of up to 12 fragment
+        areas; a blank is a sum of exactly 0, which DEF-DIA-KIND reads as NotLooked in a file with no kinds (agrees with
+        dia 013). Its read rules: a file with Quantity State filled on some rows and a blank quantity with a blank state
+        is refused; a filled quantity with state BelowFloor or NotLooked is refused; a reader counts the kindless rows
+        and says the file carried no kinds. Store the state cell verbatim (blank -> NULL) and copy the rule into the
+        column description.
+  - >-
+    G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
+    v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
+    stays diff-1.0). ReadTsv requires exactly CatalogBuilder.DifferentialResultColumns (57). So once a release carries
+    #1632 and PXReprise's engine moves to it, every new stage is refused at registration, and the batch records the
+    failure without retrying it (smith #85). Fix before that mzLib reaches the engine: accept both headers, store the
+    three columns, read them NULL from a 57-column stage, and add them to differential_results (catalog format 19,
+    since 18 was released in 1.0.3). Told PXReprise, because the mzLib bump is theirs to time.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
