@@ -895,6 +895,18 @@ gaps:
         QValue_Peptide_Global; "Best Peptide PEP" is never set, so do not store it.
       - The library appears in no MetaMorpheus output until dia's #56 (path and sha256 queued there), so read it from
         04_search provenance (PXR-R88 asked). PXR-R89 asked about 127 T precursors with no protein accession.
+      - PXReprise answered both by live message, 2026-11-29; the thread copy is to follow.
+          - PXR-R88: the full run's 04_search/provenance.json will list the merged .msl as input role spectral_library,
+            with its path and sha256, its two sources, MslMerger (mzLib 1.0.601, deduplicate false) and the augmenter
+            commit.
+          - PXR-R89: the empty accessions were library entries their accession step left empty (seen only at ambiguity
+            level 3). The rebuilt library takes accessions from any one-base-sequence row, then
+            FillAccessionsFromDatabase.cs gives each still-empty target the proteins of the search's databases that
+            contain its base sequence exactly: 5,400 filled, 224 in no database. Expect about 0.02% of target rows with
+            no accession.
+          - The full run uses human-contaminants.v108.dbacc.target-decoy.msl, not the smoke's e914df07.
+          - Its 977,897 targets are distinct by (full sequence, charge), so the headline reconciles. 25 decoy
+            precursors repeat; none equals a target.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
