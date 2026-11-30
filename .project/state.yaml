@@ -984,6 +984,12 @@ gaps:
     failure without retrying it (smith #85). Fix before that mzLib reaches the engine: accept both headers, store the
     three columns, read them NULL from a 57-column stage, and add them to differential_results (catalog format 19,
     since 18 was released in 1.0.3). Told PXReprise, because the mzLib bump is theirs to time.
+    QuantProject 115 (2026-11-29, nothing asked): in diff-1.0, robust fits of 2-3 peptide groups are set partly by
+    rounding (485 of 52,813 label-free rows move, 39 cross adjusted p 0.05); the fix (ROBUSTSTAB, an mzLib PR) gets a
+    new method_version. Our side, read in code: the register reads method_version verbatim and checks no value, so a
+    fixed stage registers if its header is the 57 columns (or 60, after G159). A re-run for a bundle that already has a
+    stage is refused by #90 (other inputs) until the operator moves the old artefact out. Told QuantProject by live
+    message.
   - >-
     G157 CLOSED 2026-11-26: smith #72 merged (9827a5f; board #16 Shipped). Release PR smith #73 (1.0.1) is open, and the
     tag is the user's. PXReprise was told #73 leaves getting-started.md at 1.0.0. The isobaric form of G107 is smith #72
