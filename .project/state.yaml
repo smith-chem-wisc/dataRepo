@@ -961,6 +961,10 @@ gaps:
             counts runs_keyed_on by key; the searches step gives provenance_raw_sha256s; the fixture is in the batch's
             grammar. They stopped the 4774695 rerun (began 17:17Z), and one from efe5b07 is under way. When its record
             lands, expect 1,228 runs keyed on sha256 and 42 later searches.
+          - The efe5b07 run keyed all 1,228 runs on sha256 and gave the same library sha256 (894c5e37...). But it marked
+            all 103 versions later, because the stage writes finished_utc after it registers the version. #94 7549013
+            tests started_utc instead (else the PSM table's write). We confirmed it independently: started_utc against
+            the .msp time gives the same 42. A rerun from 7549013 started 18:01:38Z; read its record when it lands.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
