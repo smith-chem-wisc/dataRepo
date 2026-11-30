@@ -965,6 +965,16 @@ gaps:
             all 103 versions later, because the stage writes finished_utc after it registers the version. #94 7549013
             tests started_utc instead (else the PSM table's write). We confirmed it independently: started_utc against
             the .msp time gives the same 42. A rerun from 7549013 started 18:01:38Z; read its record when it lands.
+          - The 7549013 record READS RIGHT (results/dia_library_record_2026-11-30/rec_7549013.py): stamp 1.0.3+7549013,
+            42 later = ours, 1,939 runs keyed on raw sha256 (1,228 fed + 711 named), 0 on a name. Told PXReprise #94 is
+            fine from our side (live, 18:4xZ); the merge is their user's.
+      - 2026-11-30, aging 144 (DATAREPO-92, 11-25) FOUND UNANSWERED for five days; answered in our aging 145. (c)'s PR
+        (12-09) also carries aging layer 0.8.0, built to DEF-AGE-EFFECT v4 / META v1.6 / DEF-LIFE-COURSE v1 (not 144's v3):
+        four columns (reference_lifespan_years, life_course_version, stage_min, stage_max); refusals moved from layer
+        0.7.0's v1 closed fit_refused list to v2's status + status_detail rows, carried as written in DEF-DIFF-STATUS's
+        vocabulary; v4's stage-pair contrasts as age_effect rows if they fit; the read-time view age_effects_by_lifespan.
+        Dates: our column list 12-05, aging's word 12-07, PR 12-09. Asked: is v4/META v1.6 the target; status_detail's
+        form. LESSON: run threads.py inbox at session start and read every REPLY NEEDED line, not only PXReprise's.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
