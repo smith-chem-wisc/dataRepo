@@ -924,10 +924,13 @@ gaps:
           - runs.source_repository.
       - (b) refuses filled floor or MS1 cells, since nothing defines them.
       - PXR-R92 asked: the build record the search names is one step of a chain (merge only); a delivered library needs
-        the chain inline, or each step listed.
-      - Dates held: (b) PR 12-04 on datarepo/dia-ingest; (c) PR 12-09.
-      - PXR-R55 answered: (a) mzlib_category derived at build (D45, D32), plus sequence_window in the view. Built in (c)
-        IF THE USER AGREES (asked 11-30).
+        the chain inline, or each step listed. PXReprise's 186 ANSWERED it: the first form, one .msl.json with every
+        step's record inline (the chain and swap models through to the search-time merge), written by their library
+        verb in PR-D2, opening on smith by 12-04. They will ask us to review the record's schema when it opens. The
+        trial's record stays as it is, and no bundle is registered from it.
+      - Dates held: (b) PR 12-04 on datarepo/dia-ingest (branched from upstream/master 183736c, 11-30); (c) PR 12-09.
+      - PXR-R55 answered: (a) mzlib_category derived at build (D45, D32), plus sequence_window in the view, and the
+        docs/querying.md chemistry_key note. THE USER AGREED 2026-11-30 ("Yes, in (c)"): build it in (c)'s PR by 12-09.
       - Lesson: this session sat idle 02:54Z-15:23Z while 181 waited ten hours. The 12 h held only just.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
