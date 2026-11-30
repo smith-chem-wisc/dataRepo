@@ -1,0 +1,17 @@
+schema: pxreprise-dia-library-build/1 | stamp: 1.0.3+75490133a9907d64f7c3f0b874cdcb7380838a75 | mzlib: 1.0.601
+library: 894c5e37ff04 entries 977897 decoys 0 without_irt 8801 without_accession 224
+searches step keys: ['later_searches', 'rule', 'step']
+listed 103 skipped 2 | later searches 42 == our 42: True | step later_searches: 42
+a later entry: {"version": 1, "accession": "PXD023381", "psms": "F:\\aging_data\\run_2026-09-21\\PXD023381\\04_search\\mm\\Task3SearchTask\\AllPSMs.psmtsv", "sha256": "f15df75453d528213bb358494737ca98f343d2131ed232b5ae8f5bdb0a253f60", "version_written_utc": "2026-09-22T06:14:13+00:00", "search_started_utc": "2026-10-24T14:37:19.686719+00:00", "search_finished_utc": "2026-10-24T15:01:39.350313+00:00", "provenance
+an own entry: {"version": 6, "accession": "PXD032040", "psms": "F:\\aging_data\\run_2026-09-21\\PXD032040.superseded-20261022T180103Z\\04_search\\mm\\Task3SearchTask\\AllPSMs.psmtsv", "sha256": "6944248c26ae63f5a71effd3457ab89b64f6cb59dfaa5b8d2a7a66bf9452dd74", "version_written_utc": "2026-09-22T14:20:13+00:00", "search_started_utc": "2026-09-22T13:34:37.315884+00:00", "search_finished_utc": "2026-09-22T14:20:2
+entry key sets: [(('accession', 'provenance_raw_sha256s', 'psms', 'search_finished_utc', 'search_started_utc', 'sha256', 'version', 'version_written_utc'), 61), (('accession', 'own_search', 'provenance_raw_sha256s', 'psms', 'read', 'search_finished_utc', 'search_started_utc', 'sha256', 'version', 'version_written_utc'), 42)]
+provenance_raw_sha256s: None
+swap models: {'irt_model': 'Prosit_2025_irt_40PTM', 'irt_server': 'Koina', 'long_peptide_model': 'Chronologer', 'long_peptide_server': None}
+replay keys: ['counts', 'options', 'options_source', 'rule', 'step']
+replay counts defined: ['already_confirmed', 'calibrated_runs', 'challenged', 'confirmed', 'entries_changed', 'filled', 'filled_challenged', 'held_back', 'identifications', 'inconclusive', 'not_in_library', 'refused_single_run_times', 'replaced_second_strike', 'replaced_tiebreak', 'runs', 'runs_already_fed']
+options: {"AnchorsPerRun": 1000, "MinimumAnchors": 100, "MaxResidualSd": 10, "AgreementTolerance": 7, "StrongDisagreement": 12, "PredictionTolerance": 15, "LongPeptidePredictionTolerance": 22, "DatasetDisagreementLimit": 0.4, "VoidFraction": 0.04, "DoublePeakGap": 3, "StreakSpan": 5, "PredictionOffsetByLengt | options_source: mzLib's defaults
+runs_keyed_on totals: {'raw_sha256': 1939, 'file_name': 0}
+fed runs 1228 | unfed runs named 711 e.g. [{'run': '20240830_HF_LC3_MAA_RK_12032_CA_DMSO4-calib', 'fed_by_version': 7}, {'run': '20240830_HF_LC3_MAA_RK_12032_CA_DMSO5-calib', 'fed_by_version': 7}]
+PXD011740's entries: [(40, 0, 12, {32}), (57, 0, 12, {32})]
+contaminant_library: {'step': 'contaminant_library', 'psms': 644216, 'spectra': 18865}
+decoys: False
