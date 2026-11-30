@@ -1,0 +1,59 @@
+=== step searches
+  step = "searches"
+  rule = "every version the chain's searches wrote or updated, in version order, up to the chain's version; less the deposits a repair took out; each read from the folder it ran in (the first folder moved aside after the version was written, or the folder named)"
+  listed: list of 103
+     {"version": 1, "accession": "PXD023381", "psms": "F:\\aging_data\\run_2026-09-21\\PXD023381\\04_search\\mm\\Task3SearchTask\\AllPSMs.psmtsv", "sha256": "f15df75453d528213bb358494737ca98f343d2131ed232b5ae8f5bdb0a253f60"}
+     {"version": 2, "accession": "PXD049018", "psms": "F:\\aging_data\\run_2026-09-21\\PXD049018\\04_search\\mm\\Task3SearchTask\\AllPSMs.psmtsv", "sha256": "816fe3dbf55deb0688723bfeeaf347b601f61494775a9ea2583d752d9d2a3830"}
+  skipped: list of 2
+     {"version": 39, "accession": "PXD044773", "reason": "its deposit was taken out of the chain by the repair that made v101"}
+     {"version": 92, "accession": "PXD020462", "reason": "its deposit was taken out of the chain by the repair that made v101"}
+=== step contaminant_library
+  step = "contaminant_library"
+  rule = "the searches' contaminant rows (Decoy/Contaminant/Target C) at QValue <= 0.01 with one full sequence, base sequence and mass, each run once (keyed on its File Name, in version order); the best-scoring PSM per full sequence and charge, made as PXReprise's LibraryFromPsms makes a spectrum (MetaMorpheus's own: the theoretical precursor m/z, the matched fragments, the scan's time)"
+  psms = 644216
+  spectra = 18865
+=== step targets
+  step = "targets"
+  rule = "the chain's .msp (mzLib MslConverter.FromMspFile) plus each contaminant spectrum whose full sequence and charge the chain lacks (the chain's entry is kept for a precursor in both); every entry marked as a measured spectrum of the chain's fragmentation type"
+  chain_entries = 959303
+  reader_warnings = 0
+  contaminant_entries = 18594
+  contaminant_in_chain = 271
+  contaminant_unconvertible = 0
+  entries = 977897
+  dissociation_type = "HCD"
+=== step swap
+  step = "swap"
+  rule = "every entry's time becomes its predicted iRT (ReplaceAll; up to 30 residues, any modification); then an unmodified peptide of 31-50 residues still without one takes the long-peptide predictor's (FillMissing). The .msp's minutes are discarded: each is one run's, from many runs (MSL 016)"
+  irt_model = "Prosit_2025_irt_40PTM on Koina, 4 batches a request (mzLib MslPredictedRetentionTimes.FromKoina)"
+  irt_entries = 818560
+  irt_sequences = 676024
+  long_peptide_model = "Chronologer, mapped onto the iRT scale by the library's own Prosit times (mzLib MslPredictedRetentionTimes.ChronologerOnIrtScale)"
+  long_peptide_entries = 22853
+  long_peptide_skipped = null
+  without_irt = 136484
+=== step replay
+  step = "replay"
+  rule = "each search, in version order, gives its runs' identifications (Decoy/Contaminant/Target T or C, QValue <= 0.01, one full sequence, base sequence and charge, grouped by File Name) to mzLib MslLibrary.UpdateRetentionTimesAndSave with the swap's predictors; a run another search already fed (by File Name alone) is not fed again (D104; MSL 017, 021, 024)"
+  options = "mzLib's defaults"
+  searches: list of 103
+     {"version": 1, "accession": "PXD023381", "runs": 20, "runs_already_fed": 0, "identifications": 50267, "calibrated_runs": 20, "filled": 14654, "filled_challenged": 294, "confirmed": 0, "already_confirmed": 0, "challenged": 0, "replaced_second_strike": 0, "replaced_tiebreak": 0, "inconclusive": 0, "refused_single_run_times": 0, "held_back": 0, "not_in_library": 370, "only_confirmations": false, ...
+     {"version": 2, "accession": "PXD049018", "runs": 20, "runs_already_fed": 0, "identifications": 114302, "calibrated_runs": 20, "filled": 21752, "filled_challenged": 594, "confirmed": 3984, "already_confirmed": 0, "challenged": 81, "replaced_second_strike": 3, "replaced_tiebreak": 2, "inconclusive": 306, "refused_single_run_times": 16, "held_back": 0, "not_in_library": 1345, "only_confirmations ...
+     key sets: [(('accession', 'already_confirmed', 'calibrated_runs', 'challenged', 'confirmed', 'entries_changed', 'filled', 'filled_challenged', 'held_back', 'identifications', 'inconclusive', 'not_in_library', 'only_confirmations', 'refused_single_run_times', 'replaced_second_strike', 'replaced_tiebreak', 'run_reports', 'runs', 'runs_already_fed', 'version'), 63), (('accession', 'runs', 'runs_ ...
+=== step accessions
+  step = "accessions"
+  rule = "each entry takes the union of the Accession values of its base sequence's identifications at QValue <= 0.01 in the listed searches, of its own class (chain entries from target rows, contaminant entries from contaminant rows; a row with one Base Sequence, whatever its Full Sequence), sorted and joined with '|'. An entry still without one takes every protein of the databases whose sequence ...
+  with_accession = 972274
+  shared_between_proteins = 61782
+  without_before_databases = 5623
+  filled_from_databases = 5399
+  still_without = 224
+  databases: list of 2
+     {"path": "F:\\aging_data\\db\\UP000005640_all_genecentric_2026_04_agingPTM-v10.xml", "sha256": "79c37c81dd43fba96be96e45afbd4f9c0b63587107c6f4f5ae2afe65d01e2c38"}
+     {"path": "F:\\aging_data\\db\\aging_isoforms_union_human_agingPTM-v10.xml", "sha256": "96a9ae78dbec9fd66be234362d70ef8222ee884a50ca4a3952a72be3c75f5c79"}
+  database_proteins = 20756
+=== step decoys
+  step = "decoys"
+  made = false
+  why = "the augmenter's decoys (mzLib #1631, D103) failed dia's entrapment benchmark (dia 032, 036): a decoy that carries its target's intensities is told from a false target. No DIA search reads these targets until a new recipe passes and its decoys are made for exactly this target set"
+=== absolute paths: 107 [('F:\\aging_dat', 106), ('F:\\aging_tri', 1)]

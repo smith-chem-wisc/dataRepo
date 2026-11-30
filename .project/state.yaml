@@ -932,6 +932,23 @@ gaps:
       - PXR-R55 answered: (a) mzlib_category derived at build (D45, D32), plus sequence_window in the view, and the
         docs/querying.md chemistry_key note. THE USER AGREED 2026-11-30 ("Yes, in (c)"): build it in (c)'s PR by 12-09.
       - Lesson: this session sat idle 02:54Z-15:23Z while 181 waited ten hours. The 12 h held only just.
+      - 2026-11-30, PXR-R93 ANSWERED in our 188 (results/dia_library_record_2026-11-30/README.md). PXReprise's 187 opened
+        PR-D2 as smith #94 (head 96a7c46) and HOLDS ITS MERGE for this review. Its record is
+        pxreprise-dia-library-build/1.
+          - (b) reads `schema` and `library.sha256`. The sha256 must equal the search's spectral_library input, else
+            refuse. An unknown schema is copied with a finding and nothing is read from it, which covers the trial's
+            merge record. The rest is copied for (c) to derive from (D32).
+          - FINDING: 42 of 103 listed versions name a search that finished after the version was written. Their own
+            searches were deleted 10-31 (PXReprise cleanup_2026-10-30-superseded). DiaLibrary.cs:193 falls back to the
+            live folder silently. We asked them to mark those entries; refusing is theirs.
+          - Requests: model names as fields; unfed runs named with their feeder, keyed on raw sha256 (PXD012985 = v32,
+            the excluded duplicate of PXD011740, fed the 12 shared runs); the stamp says 1.0.3+183736c, not the code
+            that ran; define the replay's `filled` (sums 911,241 against 127,683 entries given an iRT).
+          - PXR-R94 ASKED: the decoyed record keeps `schema` and `library.sha256` at the top, under a schema name we
+            are told before a search reads one.
+          - Also told: QuantProject 199's re-run under diff-1.1 needs no datarepo change unless its mzLib writes 60
+            columns (then G159 first), and each stage's old artefact must be moved out (#90).
+          - v1.0.3 (661509d, released 11-28) carries neither #90 nor #92.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).

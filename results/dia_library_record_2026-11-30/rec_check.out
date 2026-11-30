@@ -1,0 +1,15 @@
+library entries = chain + contaminant: 977897 977897
+contaminant spectra = added + in chain: 18865 18865
+swap without_irt - library without_irt: 127683  replay filled sum: 911241
+accessions: with + without_before = 977897  filled + still = 5623  library without: 224
+searches listed: 103  replay searches: 103
+replay totals: runs 1228  already fed 711  calibrated 1175
+== the 40 searches that fed nothing: their 'skipped' field
+   {"version": 8, "accession": "PXD067622", "runs": 0, "runs_already_fed": 24, "skipped": "every run was fed by an earlier search"}
+   {"version": 9, "accession": "PXD024803", "runs": 0, "runs_already_fed": 28, "skipped": "every run was fed by an earlier search"}
+   {"version": 10, "accession": "PXD028852", "runs": 0, "runs_already_fed": 20, "skipped": "every run was fed by an earlier search"}
+   key sets inside 'skipped': Counter({'str': 40})
+== run names fed: 1228
+   unfed runs first fed by the same deposit: 0 in 0 deposits
+   unfed runs first fed by ANOTHER deposit (or not listed): 0
+   run names reported by more than one deposit: 0
