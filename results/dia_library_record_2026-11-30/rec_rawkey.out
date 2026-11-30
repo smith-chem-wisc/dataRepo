@@ -1,0 +1,9 @@
+fed runs in the record: 1228  by suffix: {'-calib': 1216, 'other': 12}
+File Name found among the raw stems (sha256 key): 12
+File Name NOT found (falls back to the name): 1216  of which found once '-calib' is cut: 1216
+runs in searches with no provenance: 0
+   (1, 'PXD023381', 'MSB40881Band_01-calib', ['MSB40881Band_01', 'MSB40881Band_02'])
+   (1, 'PXD023381', 'MSB40881Band_02-calib', ['MSB40881Band_01', 'MSB40881Band_02'])
+   (1, 'PXD023381', 'MSB40881Band_03-calib', ['MSB40881Band_01', 'MSB40881Band_02'])
+   (1, 'PXD023381', 'MSB40881Band_04-calib', ['MSB40881Band_01', 'MSB40881Band_02'])
+   (1, 'PXD023381', 'MSB40881Band_05-calib', ['MSB40881Band_01', 'MSB40881Band_02'])
