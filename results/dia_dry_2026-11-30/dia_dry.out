@@ -1,0 +1,107 @@
+== precursors
+-- rows, runs, D/C/T
+   (989967, 25)
+-- D/C/T
+   ('C', 17518)
+   ('T', 972449)
+-- q ranges (run, global)
+   (5.778342771293193e-05, 0.01, 0.00022127565414615258, 0.00998915085602392, 0, 0)
+-- rows with run q > 0.01, global q > 0.01
+   (0, 0)
+-- distinct (Full Sequence, charge): all, T+C, global q<=0.01 T+C
+   (75582, 75582, 75582)
+-- is one (run, Full Sequence, charge) one row? (dupes)
+   (0,)
+-- one global q per precursor? (precursors with >1 distinct global q)
+   (0,)
+-- one D/C/T and one accession per precursor? (violations)
+   (0, 0)
+-- blank accession: rows, precursors, D/C/T
+   (78, 8, ['T'])
+-- accession cells with '|' or ';' (rows)
+   (131616, 0)
+-- Full Sequence with '[' (rows, precursors)
+   (482522, 32955)
+-- top modifications in Full Sequence
+   ('Common Variable:Oxidation on M', 133273)
+   ('Common Fixed:Carbamidomethyl on C', 74606)
+   ('Common Artifact:Deamidation on N', 58235)
+   ('Common Artifact:Deamidation on Q', 46868)
+   ('Common Artifact:Carbamyl on X', 36094)
+   ('Metal:Fe[III', 31008)
+   ('Common Artifact:Ammonia loss on N', 29860)
+   ('Common Biological:Hydroxylation on N', 21307)
+   ('Common Biological:Methylation on K', 17660)
+   ('Common Artifact:Carbamyl on M', 14349)
+   ('Metal:Sodium on E', 14157)
+   ('Metal:Fe[II', 12616)
+-- Full Sequence = Base Sequence where no '[' (violations)
+   (0,)
+-- Precursor Quantity: blank, zero, positive, unparsable
+   (3977, 0, 985990, 0)
+-- blank quantity by D/C/T
+   ('C', 29)
+   ('T', 3948)
+-- 'Quantity State' non-blank rows, distinct values (first 8)
+   (0, [None])
+-- 'Quantity Floor' non-blank rows, distinct values (first 8)
+   (0, [None])
+-- 'MS1 Quantity' non-blank rows, distinct values (first 8)
+   (0, [None])
+-- 'MS1 Quantity State' non-blank rows, distinct values (first 8)
+   (0, [None])
+-- 'MS1 Quantity Floor' non-blank rows, distinct values (first 8)
+   (0, [None])
+-- Score range
+   (0.03644159108647866, 3.3491867348701096)
+-- charge range
+   (1, 9)
+-- ApexScanNumber blank / non-int
+   (0, 0)
+-- per-run counts vs provenance dia_precursors.runs (T+C, run q<=0.01 | all T+C rows)
+   runs differing: 0 of 25
+-- File Name values vs 02_fetch/spectra: True 25
+== peptides
+-- rows, distinct Full Sequence, D/C/T
+   (55440, 55440, ['C', 'T'])
+-- D/C/T
+   ('C', 1199)
+   ('T', 54241)
+-- q range, > 0.01
+   (0.0002782221603950755, 0.009992784992784992, 0)
+-- blank accession
+   (8,)
+-- distinct File Name
+   (25,)
+-- peptide's (File Name, Full Sequence, charge) found among precursors (missing)
+   (0,)
+-- peptide Full Sequences with no global-1% precursor (T+C)
+   (0,)
+-- distinct base sequences among peptides
+   (30840,)
+== protein groups
+-- rows, D/C/T
+   (3812, ['T', 'C'])
+-- D/C/T
+   ('C', 50)
+   ('T', 3762)
+-- Protein QValue range, > 0.01
+   (0.0, 0.009971136184728419, 0)
+-- '|' in accession; Number of Proteins in Group > 1
+   (93, 93)
+-- 'Best Peptide PEP' blank rows, distinct count, sample
+   (0, 1, ['NaN'])
+-- 'Best Peptide Notch QValue' blank rows, distinct count, sample
+   (0, 123, ['0.002942825112107623', '0.003157700640759692', '0.0007018840044329516', '0.0012257833054293231', '0.00143590876456619'])
+-- 'Number of PSMs' blank rows, distinct count, sample
+   (0, 94, ['48', '69', '56', '44', '21'])
+-- 'Fragment Sequence Coverage' blank rows, distinct count, sample
+   (0, 3812, ['mitselpvlqdstnettahsdagseleetevkgkrkrgrpgrppstnkkprkspgeksrieagirgagrgranghpqqngegepvtlfevvklgksamqsvvddwiesykqdrdialldlinffiqcsgcrgtvriemfrnmqnaeiirkmteefdedsgdypltmpgpqwkkfrsnfcefigvlirqcqysiiydeymmdtvislltglsdsqvrafrhtstlaamklmtalvnvalnlsihqdntqrqyeaernkmigkranerlelllqkrkelqenqdeienmmnsifkgifvhryrdaiaeiraicieeigvwmkmysdaflndsylkyvgwtlhdrqgevrlkclkalqslytnrelfpklelftnrfkdrivsmtldk
+-- 'Gene' blank rows, distinct count, sample
+   (8, 3775, ['RUNDC3B', 'HIKESHI', 'ODF2', 'P3H2', 'AKT1'])
+-- 'Organism' blank rows, distinct count, sample
+   (0, 11, ['Oryctolagus cuniculus', 'Mus musculus', 'Equus caballus', 'Gallus gallus', 'Homo sapiens|Bos taurus'])
+-- 'Sequence Coverage Fraction' blank rows, distinct count, sample
+   (0, 3433, ['0.02088|0', '0.04209', '0.04082', '0.02209', '0.02473'])
+-- accessions (split on |) not found in precursors' accessions
+   (237,)

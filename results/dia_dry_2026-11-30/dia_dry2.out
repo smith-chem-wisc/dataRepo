@@ -1,0 +1,131 @@
+-- group accessions (split on |) absent from precursors' accessions (split on |): [(2, ['Q9TT36', 'Q9BYJ4'])]
+-- precursor accessions (split) absent from groups (split):  [(2303, ['Q9UL12', 'P06899', 'O60870', 'Q6PI47', 'Q02383'])]
+-- precursor accession cells: max parts, sorted? [(17, 0)]
+-- group accession cells not sorted: [(0,)]
+-- group '|' columns: cells whose part count differs from the accession's (Gene, Organism, Full Name, Mass, Coverage Fraction) [(0, 92, 3, 9, 0)]
+-- Fragment Sequence Coverage cells with an upper-case letter: [(0,)]
+-- Sequence Coverage cells with an upper-case letter: [(3812,)]
+-- Number of PSMs vs precursor rows per group (equal / differ), first 3 differences [(56, 1242, 1641, 3791, [('7', 231, 14, 10), ('58', 2038, 104, 75), ('22', 1176, 83, 62)])]
+-- contaminant precursors whose accession is not a contaminant group's, and C peptides: [(76,)]
+-- organism values: [('Homo sapiens', 3762), ('Bos taurus', 27), ('Mus musculus', 14), ('Ovis aries', 2), ('Sus scrofa', 1), ('Homo sapiens|Bos taurus', 1), ('Oryctolagus cuniculus', 1), ('Serratia marcescens', 1), ('Gallus gallus', 1), ('Staphylococcus aureus', 1), ('Equus caballus', 1)]
+== results.txt headline lines
+   All target precursors with q-value <= 0.01: 75582
+   All target peptides with q-value <= 0.01: 55440
+   All target protein groups with q-value <= 0.01: 3812
+   	UP000005640_all_genecentric_2026_04_agingPTM-v10.xml: 20652 Proteins
+   		20652 Target Proteins 	 0 Decoy Proteins
+   	MetaMorpheusContaminants_NoUPS.xml: 216 Proteins
+   		216 Target Proteins 	 0 Decoy Proteins
+   		Path: F:\aging_batch\pxreprise-661509d\pxreprise\profiles\lists\MetaMorpheusContaminants_NoUPS.xml
+   	aging_isoforms_union_human_agingPTM-v10.xml: 104 Proteins
+   		104 Target Proteins 	 0 Decoy Proteins
+   Total Proteins loaded: 20972
+   Total Proteins removed by sanitization: 68
+   Total Proteins renamed by sanitization: 0
+   Total decoy Proteins scrambled due to homology: 0
+   Total Proteins remaining: 20904
+   Engine type: ProteinParsimonyEngine
+   Engine type: ProteinScoringAndFdrEngine
+   Number of proteins with q-value <= 0.01: 3850
+== QC report
+   keys: ['20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_1.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_10.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_11.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_12.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_13.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_2.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_3.
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_1.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_10.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_11.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_12.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_13.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_2.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_3.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_4.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_5.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_6.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_7.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_8.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_9.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_1.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_10.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_11.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_12.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_2.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_3.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_4.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_5.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_6.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_7.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_8.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_9.raw dict keys: ['pass', 'fail_reasons', 'scans', 'ms2', 'fraction_orbitrap_hcd', 'ms2_analyzer_dissociation', 'run_minutes', 'charge_states', 'start_time', 'instrument_model', 'instrument_serial']
+== SDRF
+   columns: 32 rows: 25
+   data file column(s): ['comment[data file]']
+   data files == raws: True 25
+   source name: 25 values, e.g. ['PXD050610-Sample-1', 'PXD050610-Sample-10']
+   characteristics[organism]: ['Homo sapiens']
+   characteristics[organism part]: ['heart']
+   characteristics[cell type]: ['not available']
+   characteristics[disease]: ['normal']
+   characteristics[developmental stage]: ['adult']
+   characteristics[age]: ['not available']
+   characteristics[sex]: ['not available']
+   characteristics[ancestry category]: ['not available']
+   characteristics[individual]: 25 values, e.g. ['PXD050610-Individual-1', 'PXD050610-Individual-10']
+   characteristics[material type]: ['tissue']
+   characteristics[biological replicate]: 13 values, e.g. ['1', '10']
+   characteristics[phenotype]: ['older heart donor (>=50 years)', 'younger heart donor (<=25 years)']
+   assay name: 25 values, e.g. ['20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_1', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_10']
+   technology type: ['proteomic profiling by mass spectrometry']
+   comment[proteomics data acquisition method]: ['NT=data-independent acquisition;AC=PRIDE:0000450']
+   comment[instrument]: ['NT=Orbitrap Fusion Lumos;AC=MS:1002732']
+   comment[label]: ['NT=label free sample;AC=MS:1002038']
+   comment[cleavage agent details]: ['NT=Trypsin;AC=MS:1001251']
+   comment[modification parameters]: ['NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed']
+   comment[modification parameters]: ['NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable']
+   comment[dissociation method]: ['NT=beam-type collision-induced dissociation;AC=MS:1000422']
+   comment[fraction identifier]: ['1']
+   comment[technical replicate]: ['1']
+   comment[data file]: 25 values, e.g. ['20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_1.raw', '20200422_Eclipse_DH_150umCap_60min_BH_EXP1_old_10.raw']
+   comment[sdrf version]: ['v1.1.0']
+   comment[sdrf annotation tool]: ['NT=sdrf-skills;VV=v0.2.0']
+   comment[sdrf template]: ['NT=ms-proteomics;VV=v1.1.0']
+   comment[sdrf template]: ['NT=human;VV=v1.1.0']
+   comment[sdrf template]: ['NT=clinical-metadata;VV=v1.0.0']
+   comment[sdrf template]: ['NT=dia-acquisition;VV=v1.1.0']
+   factor value[phenotype]: ['older heart donor (>=50 years)', 'younger heart donor (<=25 years)']
+   fetch's community SDRF byte-identical to the trial SDRF: True
+== ExperimentalDesign.tsv
+   FileName	Condition	Biorep	Fraction	Techrep
+   20200422_Eclipse_DH_150umCap_60min_BH_EXP1_young_1.raw	younger heart donor (<=25 years)	1	1	1
+   rows 25
+   files == raws: True
+== 06_differential/dia
+   header columns: 57 ours: 57 equal: True
+   metadata keys: ['definition_version', 'analysis_id', 'software', 'inputs', 'settings', 'columns', 'strata', 'contrasts', 'models', 'normalization', 'families', 'design_warnings', 'row_count', 'cleaned_text_cells']
+   software: [{'name': 'mzLib', 'version': 'diff-1.0'}] definition_version: DEF-DIFF v1
+   summary.json: {
+  "prototype": "TRIAL ONLY, not the engine\u0027s stage and not delivered; pending QuantProject PXR-T35",
+  "task": "F:\\aging_trials\\dia-trial_2026-11-29\\PXD050610\\04_search\\mm\\Task1DiaLibrarySearchTask",
+  "sdrf": "F:\\aging_trials\\dia-trial_2026-11-29\\PXD050610\\04_search\\design\\ExperimentalDesign.tsv",
+  "condition_column": "Condition (04_search\\design\\ExperimentalDesign.tsv, from the SDRF by MakeDesign.cs)",
+  "runs": 25,
+  "samples": 25,
+  "precursor_rows": 989967,
+  "identified_not_quantified": 3977,
+  "blank_without_kind_read_as_not_looked": 3977,
+  "file_carried_kinds": false,
+  "target_rows_in_no_group": 51487,
+  "analysis_id": "8802a69fc976bcde",
+  "rows": 3762,
+  "by_status": {
+    "absent_in_denominator": 18,
+    "absent_in_numerator": 26,
+    "below_support:min_2_per_side": 141,
+    "below_support:no_unique_peptides": 72,
+    "fitted": 2809,
+    "fitted_single_peptide": 695,
+    "not_estimable:confounded": 1
+  },
+  "contrasts": 1,
+  "decisions": 1066,
+  "design_warnings": [
+    "No reference level was declared for factor \u0027condition\u0027, so every pair of its levels is compared (GR-14). Levels: older heart donor (\u003E=50 years), younger heart donor (\u003C=25 years)."
+  ]
+}
