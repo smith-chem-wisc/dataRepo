@@ -994,6 +994,16 @@ gaps:
         table 'curated_run_design' our layer lacks; check before (c)'s layer 0.8.0). They must be fixed or re-based before
         the release (the RealData run is the release check). PXReprise told live. STILL OWED before the release: the
         PXR-R86 count on real deposits (sites a PEP search gains, any a notch search loses), for the notes.
+      - 2026-12-01, #95's first CI run FAILED on PXReprise.Seam.Tests (catalog_checks 67 -> 71, catalog_tables 81 -> 82,
+        precursors: 0), which our local runs never ran: only PXReprise.Data.Tests was run. Fixed in 06984f4
+        (PXREPRISE_SEAM_WRITE_EXPECTED=1, each line read first). LESSON: CLAUDE.md's "No test crosses them yet (G139)"
+        is stale; the seam test exists since 8ccdf22. Run tests/PXReprise.Seam.Tests with any datarepo change.
+      - 2026-12-01, PXR-R86 scope: the serving catalog b0efaa500a190870 has 212 DDA deposits on q_value_and_notch and 8
+        on pep_q_value. q_value_and_notch adds a notch test to the plain q, so a re-ingest CAN LOSE sites on 212
+        deposits, not only gain on 8. Measured from the served psms.parquet (results/pxr_r86_2026-12-01/README.md):
+        notch rule, modified peptidoforms with a placing PSM 6,733,741 -> 6,632,859 (-100,882, -1.5%; 210 of 212
+        deposits lose some; PSMs -505,912); PEP rule 82,882 -> 96,181 (+16,733 -3,434). A bound, not a site count: the
+        exact count (re-ingest a sample of each rule on both paths) is still owed before the release.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
