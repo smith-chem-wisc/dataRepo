@@ -983,6 +983,17 @@ gaps:
         at F:/aging_trials/dia-predicted_2026-11-30/PXD050610/04_search_mzml_measured-library: .mzML run names, NO
         provenance.json or params.json, so (b) refuses it (no spectral_library input), correctly; do not fake a provenance.
         Cover .mzML File Names (Dia.RunStem) with a unit fixture instead. Nothing asked.
+      - 2026-12-01, (b) OPENED as smith #95 (board #16 In review), branch datarepo/dia-ingest at 8bec7b1 (master with #94
+        merged in). Added cd4bec1: DiaIngestTests (23 tests) on the engine's own tests/PXReprise.Tests/Fixtures/mm-1.1.16-dia
+        (real 1.1.16 tables, CRLF kept), plus ingest.md's DIA section and nine findings. b050168: CHANGELOG's Unreleased
+        lead had "No DDA ... ingest or bundle changes" / "No bundle id moves", which were false after (b); corrected.
+        Offline suite 1,089 passed, 4 skipped. RealData: 9 fail, and THE SAME 9 FAIL AT BASE 183736c (environmental):
+        RealRunFoldersMatchPython (PXD036557/04_search_dll gone), RealSearchDatabasesReadAsPythonReadThem (a 2026-09-22
+        db gone), 4x RealPsmtsvMatchesPyMzLib (column order of today's files), 2x RealSdrfReadAndParseMatchPython
+        (PXD008934, PXD021762 re-curated), and AgingsSampleAgesDeliveryGivesTheStoredBundle (aging's study.yaml names a
+        table 'curated_run_design' our layer lacks; check before (c)'s layer 0.8.0). They must be fixed or re-based before
+        the release (the RealData run is the release check). PXReprise told live. STILL OWED before the release: the
+        PXR-R86 count on real deposits (sites a PEP search gains, any a notch search loses), for the notes.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
