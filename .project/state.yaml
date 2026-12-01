@@ -975,6 +975,14 @@ gaps:
         vocabulary; v4's stage-pair contrasts as age_effect rows if they fit; the read-time view age_effects_by_lifespan.
         Dates: our column list 12-05, aging's word 12-07, PR 12-09. Asked: is v4/META v1.6 the target; status_detail's
         form. LESSON: run threads.py inbox at session start and read every REPLY NEEDED line, not only PXReprise's.
+      - 2026-11-30, (b)'s trial ingest reported in our PXReprise 192 (branch datarepo/dia-ingest 25aef89; every count equal to
+        the search's). #94 merged as 9b2305f (their 191; PXR-R93 closed).
+      - 2026-12-01, PXReprise 193: the trial search is ABOUT A QUARTER SHORT (mzLib's Thermo reader moves DIA isolation
+        centres; 1.1.16 keys windows by exact range, so 20 windows read as ~9,200). (b)'s code is fine, but never quote
+        the trial's counts as a result (docs, tests' comments, release notes). A corrected 25-run mzML search lands ~22:30Z
+        at F:/aging_trials/dia-predicted_2026-11-30/PXD050610/04_search_mzml_measured-library: .mzML run names, NO
+        provenance.json or params.json, so (b) refuses it (no spectral_library input), correctly; do not fake a provenance.
+        Cover .mzML File Names (Dia.RunStem) with a unit fixture instead. Nothing asked.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
