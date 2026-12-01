@@ -2,14 +2,14 @@
 
 <!-- BEGIN GENERATED -- render_resume.py owns this block; edit state.yaml, not here -->
 
-**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-11-23
+**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-01
 
 | | |
 |---|---|
-| Commits | 1057 |
+| Commits | 1141 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
-| Locked decisions | 78 |
-| Open gaps | 153 |
+| Locked decisions | 79 |
+| Open gaps | 159 |
 | Gate items skipped | 5 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -25,7 +25,7 @@
 | `code/_wt_ai_contrib` | feat/ai-contributions | `1db8a535` | `1db8a535` | at pin |
 | `code/_wt_mzlib_sumo` | fix/sumo-remnant-target-lysine | `6974a4d4` | `6974a4d4` | at pin |
 
-> **`CLAUDE.md` is 59 KB, over its 25 KB budget** (it loads into every session). Keep standing rules and traps; move dated status entries word for word to `.project/status-log_<from>_to_<to>.md` (close-the-chat, step 5).
+> **`CLAUDE.md` is 60 KB, over its 25 KB budget** (it loads into every session). Keep standing rules and traps; move dated status entries word for word to `.project/status-log_<from>_to_<to>.md` (close-the-chat, step 5).
 
 <!-- END GENERATED -->
 
@@ -37,60 +37,58 @@ reanalyses. The results cover search, quant, provenance, design and organelle an
 use it, but AI agents are the main users. The question it serves is how organelle proteomes change
 with age.
 
-## Where it stands (2026-11-23)
+## Where it stands (2026-12-01)
 
-- **dataRepo's code lives in smith-chem-wisc/PXReprise** (since #4, 2026-11-13; G136). This repository is the project's record:
-  design, threads, results, `.project`, and the frozen Python.
-  - Code work happens in `E:\GitClones\PXReprise-dataRepo`, one `datarepo/<topic>` branch from `upstream/master` per change,
-    with a PR to smith on board #16 (`code/PINNED.md`).
-  - smith master is `0cbd6c1` (#55's merge, 2026-11-23); CI is green. **No datarepo PR is open.**
-- **One release for the engine and datarepo (D73, D74).** The first joint release is **PXReprise 1.0.0**, not yet out.
-  - The latest released datarepo is still v1.4.5; 1.5.0 was never released.
-  - Schema 0.0.17 and catalog format 17 are unreleased working versions (`schemas/datarepo/releases/README.md`), so an
-    addition before the release does not bump them. Master's ingest path is `cs-1.5.0`.
-  - aging adopts when it chooses, at about 7.5 h of re-ingest (our 129). Releasing is the user's word.
-- **Merged since the 2026-11-20 close, all Shipped on board #16:**
-  - #42, PEP-trained decided per search (G148);
-  - #47, the seam test (G139 (a));
-  - #48, missing search databases or settings are findings (cs-1.4.0; G152, G153);
-  - #53, the tutorial names v1.0.0 and can be followed from source until then (G139 (b));
-  - #54, R81 (**D78, reversing D55**): a bundle's 1% rule is the search's own identification filter, on the predicate ptmQtl's
-    S7 shares (cs-1.5.0). On 215 served bundles, served 1% peptidoforms do not move; S7's target PSMs go 129.3 M -> 105.3 M.
-  - ptmQtl's #50 (S7 on that predicate) and #55 (type A is DEF-PTM-PAIR v3; ptmQtl 074).
-- **Schema 1.0.0 is planned (PXReprise D78, our 129) as six PRs, A to F; none has a branch.**
-  - D waits on the user's rulings on #24 (U41) and #25 (U42). Both are open; #25's last comment is from 2026-11-23.
-  - Partner comments reach the issues through PXReprise's session: we write a `## Comment for #N` section in our PXReprise
-    thread, and they post it word for word.
-- **Owed by us:**
-  - **G144:** aging's DATAREPO-91 table, with ptmQtl's v3 engines timed. It is unblocked by #55. `PtmQtlBundle.Read` takes 0.0.17
-    bundles only, so time it on scratch bundles ingested by master's datarepo (G145). Send it to aging, and to #25 through PXReprise.
-  - **G139:** the release commit's three tutorial edits: remove the pre-release note, rerun the two ids, set the ingest path to
-    `cs-1.5.0`. They go as a PR on PXReprise's release branch when PXReprise says it exists (their G127).
-  - G149 (the 1% definitions' v2 under option A), G151 (measure both notch clauses on every served search), G143, G147.
-  - `datarepo/go-cross-file-tests` (G146's follow-up), G137's five holes then porting `feat/ai-contributions-v2`, and G141.
-- **Waiting on others:**
-  - **G155, PXReprise's:** `datarepo-binaries` fails on osx-arm64 on every master push since #43. The engine's Microsoft.ML
-    supports x64 and x86 only, and `release.yml` uses the same build, so 1.0.0's release would stop there. Told in our 155.
-  - G150 (the differential layer) waits on PXR-R79's real output, due about 11-28.
-  - ptmQtl: site-trait v2, and whether S7 reads `datasets.confidence_rule` (theirs).
-  - go GO-D14, pep DATAREPO-89, pyMzLib DATAREPO-70.
-  - U43: bridge's query package (default: published from PXReprise after 1.0.0).
-- **Held by the user, do not re-raise:** U32 (keeping the databases, no default), U37 and PXR-R55 (with Alex), U38.
-- **For the user, whose call deleting is:** these checkouts are merged and can go.
-  - `code/_wt_ptmqtl`: its `nuget.config` names `E:\x\feed`, which PXReprise's cleanup deleted on 2026-11-23.
-  - `code/_wt_141`, `_wt_142` and `_wt_tmt` (released). `_wt_150` waits until 1.0.0 is out (PINNED).
-  - `E:\GitClones\PXReprise-dataRepo-tut`.
+- **dataRepo's code lives in smith-chem-wisc/PXReprise.** This repository is the project's record: design, threads,
+  results, `.project`, and the frozen Python.
+  - Code work happens in `E:\GitClones\PXReprise-dataRepo`: one `datarepo/<topic>` branch from `upstream/master` per
+    change, and a PR to smith on board #16 (`code/PINNED.md`).
+  - smith master is `9b2305f` (#94's merge, 2026-11-30).
+- **Releases:** PXReprise 1.0.0 to 1.0.3 are out; 1.0.3 is the latest (2026-11-28). Schema 0.0.17 and catalog format 18
+  are released. Our #90 (merged 11-29) and #92 are in no release yet. Tell PXReprise when one carries them.
+- **G158, the DIA ingest, is the work in hand.** PXReprise's tracker holds our dates:
+  - the dry ingest (done 11-30);
+  - **(b), the ingest PR, by 12-04;**
+  - **(c), the catalog PR, by 12-09;**
+  - (d), the release, on the user's word.
 
-  Command: `git -C E:\CodeReview\dataRepo worktree remove code/<name>`.
+  The user's rulings: DIA's quantitative output is like LFQ's, and DIA occupancy comes only from MetaMorpheus's DIA
+  writer (D79).
+  - **(b) is open as smith #95** (`datarepo/dia-ingest` at `5329610`; board #16 In review, also PXReprise's board #29).
+    - It carries schema 0.0.18 (0.0.17 frozen and served, so no re-ingest), ingest path `cs-1.6.0`, PXR-R86 and PXR-R87.
+    - Its required check is green. **codecov/patch fails: 85.52% of the diff, target 90%.** PXReprise counts #95 not
+      ready until it passes.
+    - PXReprise's review has no blocking findings. The merge is the user's.
+  - **PXR-R86 removes sites on a re-ingest of the 212 notch-rule deposits** (-1.5% of modified peptidoforms' site
+    support), and adds them on the 8 PEP-rule ones (`results/pxr_r86_2026-12-01/`). #95's Adopting lead says so.
+  - **(c) carries:**
+    - the catalog's DIA views, checks and docs;
+    - PXR-R55 (`mzlib_category`, `sequence_window` and the querying.md note; agreed by the user 11-30);
+    - aging layer 0.8.0, to aging's DEF-AGE-EFFECT v4 / META v1.6 / LIFE-COURSE v1, read at aging `b5546ef68c` or later.
+      It has six columns (aging 146): `reference_lifespan_years`, `life_course_version`, `stage_min`, `stage_max`,
+      `effect_kind`, `stage_pair`. The last two go on `age_effect_meta` too. Refusals become v2 status rows, with
+      `status_detail` as free text.
+    - **We owe aging 0.8.0's column list on 12-05**; their word by 12-07; the PR on 12-09.
+- **Owed before the release, not before #95's merge:**
+  - **the exact PXR-R86 site count:** re-ingest a sample of each rule on both paths;
+  - **G161:** 9 RealData tests fail on today's F: and aging's tree (the same at #95's base). Re-base or retire each.
+- **Owed, older:** G159 (accept mzLib #1632's 60-column differential results, before the engine moves to it), G160
+  (MetaMorpheus #3009's quantity kinds, before the engine moves to it), G144, G149, G156, the 159/160 review, the
+  DEF-DIFF text on release day, the `peptidoform_ions` rename. Each is in `state.yaml`.
+- **Waiting on others:** PXReprise's corrected PXD050610 search on mzML, then a predicted-library one (their 193;
+  neither has a provenance, so (b) refuses them). dia's DIA-PEP investigation (DATAREPO-96), after their Q2.
+- **Held by the user, do not re-raise:** U32 (keeping the databases, no default), U38.
+- **For the user, whose call deleting is:** merged worktrees `code/_wt_ptmqtl`, `_wt_141`, `_wt_142`, `_wt_tmt`
+  (released), `_wt_150`, and `E:\GitClones\PXReprise-dataRepo-tut`. Command:
+  `git -C E:\CodeReview\dataRepo worktree remove code/<name>`.
 - **Pick up at:**
-  1. Run `threads.py inbox` (ptmQtl 074 and PXReprise 154 are read; our last is PXReprise 155).
-  2. Check G155 with `gh run list --repo smith-chem-wisc/PXReprise --workflow datarepo-binaries.yml --limit 3`, and read
-     PXReprise's reply to our 155.
-  3. **G144:** ingest aging's largest deposit by MS2 count with master's datarepo into a scratch store (0.0.17). Time ptmQtl's
-     v3 engines on it, and on the pooled scope. Then send aging the table, and send PXReprise a `## Comment for #25`.
-  4. Then G149 and PR A of the schema 1.0.0 plan. Check #24 and #25 for rulings:
-     `gh api repos/smith-chem-wisc/PXReprise/issues/25/comments --jq '.[] | "\(.id) \(.user.login) \(.created_at)"'`.
-  5. When PXReprise names 1.0.0's release branch, do G139's three tutorial edits as a PR on it.
+  1. Run `threads.py inbox`. Our last are PXReprise 192 and aging 145; theirs, PXReprise 193 and aging 146, are read.
+  2. **#95's codecov/patch.** In `E:\GitClones\PXReprise-dataRepo` on `datarepo/dia-ingest`, score it with
+     `tools/ops/PatchCoverage.ps1`. Add tests for the lines it reports uncovered. Not yet measured; likely
+     `Ingester.Dia.cs`'s missing-table and missing-record findings, and the PXR-R87 checksum path. Run
+     `PXReprise.Data.Tests` and `PXReprise.Seam.Tests`, then push. Check with `gh pr checks 95 --repo smith-chem-wisc/PXReprise`.
+  3. When #95 merges: board #16 Shipped (item `PVTI_lADOAPP8Gs4BksMrzhNd5TU`), and a thread to PXReprise.
+  4. By 12-05: aging 0.8.0's column list (six columns, aging 146). Then (c) on a new `datarepo/` branch, by 12-09.
 
 
 ## Design documents
@@ -111,4 +109,4 @@ with age.
 - `design/NOTE_FROM_CodeReview_2026-10-06_dq2-talk-directly.md` and
   `design/NOTE_FROM_USER_2026-10-21_github-actions-minutes.md`: two notes from the user (settle DATAREPO-Q2 directly with sdrf
   and QuantProject; keep private-repository CI cheap).
-- Older status sections, word for word: `.project/status-log_2026-09-19_to_2026-11-17.md`, `.project/status-log_2026-11-17_to_2026-11-19.md`, `.project/status-log_2026-11-19_to_2026-11-20.md` and `.project/status-log_2026-11-20_to_2026-11-23.md`.
+- Older status sections, word for word: `.project/status-log_2026-09-19_to_2026-11-17.md`, `.project/status-log_2026-11-17_to_2026-11-19.md`, `.project/status-log_2026-11-19_to_2026-11-20.md`, `.project/status-log_2026-11-20_to_2026-11-23.md` and `.project/status-log_2026-11-23_to_2026-12-01.md`.

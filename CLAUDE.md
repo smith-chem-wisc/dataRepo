@@ -577,8 +577,14 @@ This folder is a `/project`-managed research project. **You are de facto working
   `v*`) that nobody put to the user; asked, the user ruled one release (D73). When a peer's PR settles something that is the
   user's (versions, releases, what ships), name it to the user before building on it.
 - **The engine and datarepo meet in four places:** the manifest, the search output folder, datarepo's command line and JSON reply,
-  and the shared `PXReprise.Storage` code. A change to any of them changes both programs. No test crosses them yet (G139), and they
-  had already drifted once (engine 0.4.48 writes `split_reason: tissue`; datarepo 1.4.5 refuses it).
+  and the shared `PXReprise.Storage` code. A change to any of them changes both programs. They had already drifted once (engine
+  0.4.48 writes `split_reason: tissue`; datarepo 1.4.5 refuses it). **`tests/PXReprise.Seam.Tests` crosses them (G139):** it
+  compares what datarepo makes of the engine's fixture search with a committed text. A new table or check moves that text, so run
+  it with every datarepo change, not only `PXReprise.Data.Tests`. Read the diff, then rewrite with `PXREPRISE_SEAM_WRITE_EXPECTED=1`.
+  #95's first CI run failed on it.
+- **smith's master has a ruleset of 90% patch coverage (`codecov/patch`; admins may bypass).** It is not the "required" check,
+  and a PR is not ready until it passes. Score it before opening with `tools/ops/PatchCoverage.ps1`, which counts a partly
+  covered line as a miss, as codecov does. This was learned on #83 and recorded only in memory, so #95 missed it again.
 - **On smith-chem-wisc/PXReprise, green CI is not a release check.** The required check builds everything and runs both test
   projects (all but `Category=ExternalService`). But the 18 `RealData` tests skip themselves on GitHub, a release tag runs no test
   suite (one end-to-end run per platform), and `datarepo-binaries.yml` runs on no pull request. Run the RealData tests on this

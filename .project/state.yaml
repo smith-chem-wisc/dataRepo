@@ -1004,6 +1004,17 @@ gaps:
         notch rule, modified peptidoforms with a placing PSM 6,733,741 -> 6,632,859 (-100,882, -1.5%; 210 of 212
         deposits lose some; PSMs -505,912); PEP rule 82,882 -> 96,181 (+16,733 -3,434). A bound, not a site count: the
         exact count (re-ingest a sample of each rule on both paths) is still owed before the release.
+      - 2026-12-01 close: #95's required check is GREEN at 5329610 (run 46685660417), but codecov/patch FAILS (85.52%
+        of the diff, target 90%). PXReprise (live): #95 is not ready until it passes. Score it locally with
+        tools/ops/PatchCoverage.ps1, which counts partly covered lines as misses as codecov does, then add tests for the
+        uncovered lines. PXReprise's review (issuecomment-7317059304): no blocking findings; PXR-R86 and R87 as asked;
+        they agree with the notch shrink. #95 is also on their board #29. Nothing to send until it merges, then a thread.
+      - 2026-12-01, aging 146 (DATAREPO-92 follow-up answered). Build layer 0.8.0 to DEF-AGE-EFFECT v4 / META v1.6 /
+        LIFE-COURSE v1, read at aging b5546ef68c or later (sections 4 and 5.1). Its new status not_estimable:unoriented
+        is covered by the open vocabulary. 0.8.0 is SIX columns: our four plus effect_kind (slope | stage_contrast) and
+        stage_pair (younger|older, contrast rows only, NULL for a slope). Both go on age_effect AND age_effect_meta,
+        since contrasts pool only within one stage_pair, never with slopes. status_detail is free text. The age rows'
+        producer is PXReprise's age-trait step (D245), not mzLib. Dates hold: list 12-05, their word 12-07, PR 12-09.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
@@ -1074,6 +1085,19 @@ gaps:
         are minor under D75, so no re-ingest. dia (live message, 2026-11-29): the user scheduled it after Q2, as an
         investigation first: what a PEP delivers beyond the q-values, whether Percolator or mokapot are used on DIA
         results today, and whether DIA-NN computes a post-search PEP. Building follows from that.
+  - >-
+    G160 NEW 2026-12-01: MetaMorpheus #3009 (unreleased) fills Quantity State and Quantity Floor in AllDiaPrecursors.tsv
+    (PXReprise, live). (b) refuses any filled kind, floor or MS1 cell (Dia.KindColumns), so a DIA search from that
+    release is refused until a schema stores them (QuantProject DEF-DIA-KIND, DEF-DIA-MS1). They are additions, minor
+    under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
+    (PXReprise checked 105,039 rows).
+  - >-
+    G161 NEW 2026-12-01: 9 RealData tests fail on this machine, the same at #95's base 183736c, so from today's F: and
+    aging's tree, not from code: RealRunFoldersMatchPython (F:/aging_data/run_2026-09-18/PXD036557/04_search_dll gone),
+    RealSearchDatabasesReadAsPythonReadThem (a 2026-09-22 database gone), 4x RealPsmtsvMatchesPyMzLib (PXD048658 and
+    PXD028282: other columns in today's files), 2x RealSdrfReadAndParseMatchPython (PXD008934, PXD021762 re-curated),
+    AgingsSampleAgesDeliveryGivesTheStoredBundle (aging's ages delivery study.yaml). They are the release check, so
+    re-base each fixture on what is there now, or retire it, before the next release.
   - >-
     G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
     v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
