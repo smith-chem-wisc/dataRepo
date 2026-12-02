@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Commits | 1141 |
+| Commits | 1146 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
 | Locked decisions | 79 |
-| Open gaps | 159 |
+| Open gaps | 160 |
 | Gate items skipped | 5 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -56,9 +56,13 @@ with age.
   writer (D79).
   - **(b) is open as smith #95** (`datarepo/dia-ingest` at `5329610`; board #16 In review, also PXReprise's board #29).
     - It carries schema 0.0.18 (0.0.17 frozen and served, so no re-ingest), ingest path `cs-1.6.0`, PXR-R86 and PXR-R87.
-    - Its required check is green. **codecov/patch fails: 85.52% of the diff, target 90%.** PXReprise counts #95 not
-      ready until it passes.
+    - **Ready: required check green and codecov/patch 93.96%** at `2a1690f` (DIA tests for every finding and refusal no
+      test reached, 12-01). Our 195 told PXReprise.
     - PXReprise's review has no blocking findings. The merge is the user's.
+- **PXR-R95 (PXReprise 194) is smith #96** (`datarepo/corrected-sdrf-binds` at `3a56c9f`, worktree
+  `E:\GitClones\PXReprise-dataRepo-r95`; board #16 In review, item `PVTI_lADOAPP8Gs4BksMrzhNmLBQ`). A stage's
+  `corrected_sdrf` binds to the bundle's `sdrf` source when name and sha256 match. Required check green, codecov/patch
+  92.30%. No bundle changes. The merge is the user's; then the six refused deposits re-register by hand (PXReprise's).
   - **PXR-R86 removes sites on a re-ingest of the 212 notch-rule deposits** (-1.5% of modified peptidoforms' site
     support), and adds them on the 8 PEP-rule ones (`results/pxr_r86_2026-12-01/`). #95's Adopting lead says so.
   - **(c) carries:**
@@ -82,13 +86,13 @@ with age.
   (released), `_wt_150`, and `E:\GitClones\PXReprise-dataRepo-tut`. Command:
   `git -C E:\CodeReview\dataRepo worktree remove code/<name>`.
 - **Pick up at:**
-  1. Run `threads.py inbox`. Our last are PXReprise 192 and aging 145; theirs, PXReprise 193 and aging 146, are read.
-  2. **#95's codecov/patch.** In `E:\GitClones\PXReprise-dataRepo` on `datarepo/dia-ingest`, score it with
-     `tools/ops/PatchCoverage.ps1`. Add tests for the lines it reports uncovered. Not yet measured; likely
-     `Ingester.Dia.cs`'s missing-table and missing-record findings, and the PXR-R87 checksum path. Run
-     `PXReprise.Data.Tests` and `PXReprise.Seam.Tests`, then push. Check with `gh pr checks 95 --repo smith-chem-wisc/PXReprise`.
-  3. When #95 merges: board #16 Shipped (item `PVTI_lADOAPP8Gs4BksMrzhNd5TU`), and a thread to PXReprise.
-  4. By 12-05: aging 0.8.0's column list (six columns, aging 146). Then (c) on a new `datarepo/` branch, by 12-09.
+  1. Run `threads.py inbox`. Our last are PXReprise 195 and aging 145; theirs, PXReprise 194, QuantProject 116 (mzLib
+     #1636 `diff-1.1`: `differential.register` checks columns, not the version, so nothing to do) and aging 146, are read.
+  2. When #95 or #96 merges: board #16 Shipped (#95 item `PVTI_lADOAPP8Gs4BksMrzhNd5TU`, #96 above), and a thread to
+     PXReprise. Remove the `-r95` worktree after #96 merges.
+  3. By 12-05: aging 0.8.0's column list (six columns, aging 146). Then (c) on a new `datarepo/` branch, by 12-09.
+  - Patch coverage: `E:\CodeReview\PXReprise\tools\ops\PatchCoverage.ps1` (not in the clone) scores ONE cobertura file,
+    and codecov merges every test project's. Run it on `PXReprise.Data.Tests`' file, which holds the datarepo lines.
 
 
 ## Design documents

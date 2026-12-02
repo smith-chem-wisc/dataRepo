@@ -1092,6 +1092,13 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G162 NEW 2026-12-01, BUILT: PXR-R95 (PXReprise 194). differential.register bound a metadata input only to a bundle
+    source of the same role, and the stage names the operator's SDRF corrected_sdrf where the ingest keeps it as sdrf
+    (G107), so every stage run with --sdrf was refused, six deposits on aging's store. smith #96
+    (datarepo/corrected-sdrf-binds, 3a56c9f): DifferentialEngine.BundleRoleOf binds corrected_sdrf to the sdrf source
+    when name and sha256 match. No bundle changes. Required check green, codecov/patch 92.30%; told in our 195. Open
+    until #96 merges; then PXReprise re-registers the six by hand (the batch does not retry a recorded refusal).
+  - >-
     G161 NEW 2026-12-01: 9 RealData tests fail on this machine, the same at #95's base 183736c, so from today's F: and
     aging's tree, not from code: RealRunFoldersMatchPython (F:/aging_data/run_2026-09-18/PXD036557/04_search_dll gone),
     RealSearchDatabasesReadAsPythonReadThem (a 2026-09-22 database gone), 4x RealPsmtsvMatchesPyMzLib (PXD048658 and
