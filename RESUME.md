@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Commits | 1152 |
+| Commits | 1155 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
-| Locked decisions | 79 |
-| Open gaps | 161 |
+| Locked decisions | 80 |
+| Open gaps | 162 |
 | Gate items skipped | 5 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -79,20 +79,32 @@ with age.
 - **Owed, older:** G159 (accept mzLib #1632's 60-column differential results, before the engine moves to it), G160
   (MetaMorpheus #3009's quantity kinds, before the engine moves to it), G144, G149, G156, the 159/160 review, the
   DEF-DIFF text on release day, the `peptidoform_ions` rename. Each is in `state.yaml`.
-- **Waiting on others:** PXReprise's corrected PXD050610 search on mzML, then a predicted-library one (their 193;
-  neither has a provenance, so (b) refuses them). dia's DIA-PEP investigation (DATAREPO-96), after their Q2.
+- **D80: we will ingest DIA site occupancy** (the user, 12-02: "you will ingest dia occupancy. so prepare").
+  - Prepared, not built: `design/DIA_OCCUPANCY.md`, G164, U44.
+  - The rows come from MetaMorpheus's `AllDiaSiteOccupancy.tsv` (QuantProject `DEF-OCC-DIA` v3.43). We store what the
+    writer computes (D79).
+  - **Our default for U44:** `ptm_stoichiometry`, with DIA's own columns.
+  - **We build when QuantProject's mzLib PR opens** (the format and its reader).
+  - **The trap found:** the ptmQtl engines refuse DIA's states, so every reader of the table must choose its definition.
+  - Asked QuantProject DATAREPO-97/98/99 in our 120.
+- **Waiting on others:**
+  - PXReprise's PXD050610 search on mzML is done: `F:\aging_trials\dia-predicted_2026-11-30\PXD050610\04_search_mzml_measured-library`.
+    Their 198 says to use it for any DIA ingest test; the first trial's raw search carries the split windows.
+  - Their predicted-library search follows, about 12-05. Neither search has a provenance, so (b) refuses it (their 193).
+  - dia's DIA-PEP investigation (DATAREPO-96), after their Q2.
 - **Held by the user, do not re-raise:** U32 (keeping the databases, no default), U38.
 - **For the user, whose call deleting is:** merged worktrees `code/_wt_ptmqtl`, `_wt_141`, `_wt_142`, `_wt_tmt`
   (released), `_wt_150`, and `E:\GitClones\PXReprise-dataRepo-tut`. Command:
   `git -C E:\CodeReview\dataRepo worktree remove code/<name>`.
 - **Pick up at:**
-  1. Run `threads.py inbox`. Our last are QuantProject 119 and aging 145. Theirs are read: PXReprise 196 and 197 (merged,
-     released, the swap), QuantProject 117 (DEF-OCC-DIA, notice) and 118 (answered), aging 146.
+  1. Run `threads.py inbox`. Our last are QuantProject 120 (asks DATAREPO-97/98/99) and aging 145. Theirs are read:
+     PXReprise 196 to 198, QuantProject 117 and 118, aging 146.
   2. By 12-05: aging 0.8.0's column list (six columns, aging 146). Then (c) on a new `datarepo/` branch, by 12-09, with
      G163.
   3. Watch for PXReprise's report on the first 0.0.18 bundle and the six PXR-R95 registrations.
-  - Our `datarepo` MCP entry serves with datarepo 1.4.5 (`served_by` in any answer), and aging has published a newer
-    catalog. Repoint it to 1.1.0 from Bash when the user agrees (`claude mcp get datarepo`).
+  4. When QuantProject's mzLib PR for the site-occupancy format opens: build G164 (`design/DIA_OCCUPANCY.md`).
+  - Our `datarepo` MCP entry runs datarepo 1.1.0 since 12-02 (`F:\aging_batch\pxreprise-ee781ab\datarepo\datarepo.exe`,
+    aging's pin from the release archive). Repoint it at the next release the same way, from Bash.
   - Patch coverage: `E:\CodeReview\PXReprise\tools\ops\PatchCoverage.ps1` (not in the clone) scores ONE cobertura file,
     and codecov merges every test project's. Run it on `PXReprise.Data.Tests`' file, which holds the datarepo lines.
 
@@ -107,6 +119,8 @@ with age.
 - `design/SCHEMA_V0.md` and `design/SCHEMA_COVERAGE.md`: schema v0, and aging's benchmark questions mapped against it
   (2026-09-19).
 - `design/RUNNER.md`: how an operator runs a released engine on stored data (G64, D28).
+- `design/DIA_OCCUPANCY.md`: preparing the DIA site-occupancy ingest (D80, G164, U44). It covers what must exist first,
+  where the rows go, and what filling the contract found.
 - `design/PTMQTL_ENGINE.md`: the ptmQtl engines in `datarepo run`, released in 1.4.0.
 - `design/PUBLIC_DATA.md`: dataRepo's part of the public-data contract (D48). Steps 1 and 2 were released as 1.3.5 and 1.3.6.
 - `design/RELEASE_1.4.1.md`: 1.4.1's contents (released 2026-11-01).

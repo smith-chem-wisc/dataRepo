@@ -123,6 +123,12 @@ depends on it is marked as such.
 |---|---|---|
 | U29 | The review of `feat/ai-contributions` says not to take it as it stands (PXReprise, our reply to R37-R39). Four choices are the user's. (a) Which release carries contributions? (b) What may a contribution claim? Today `reproduced: true` came back for a result citing `SELECT 1`, so `observed` and `reproduced` can only mean "this call happened" and "these rows came back", and the grant wording has to match. (c) Does hosting go ahead now? D16 says hosted MCP only on evidence of demand, and PXReprise 064 says the user has chosen to host. (d) The design's four "Open for the user" items: grant wording, who may submit, contributions on a working build, who reviews before the next model is told to build on one. | **Answered in part, 2026-11-07 (D57).** (a) Not held for 1.5.0: a result keeps pointing at the data it used, and the build carries old results across a re-ingest. Which release, and whether before or after 1.5.0, is still open. (c) No host for now; the users are the user and Alex. (d) Results come in through the operator's inbox and a person reviews them, but nobody fills anything in: the server records what it can itself. **Still open, with defaults:** (b) the narrow meanings above. When hosting comes: rebuilt, last, read-only, under an account that cannot write the data, with limits and a stage-two sandbox. |
 
+### DIA site occupancy (D80, G164; `design/DIA_OCCUPANCY.md`), 2026-12-02
+
+| ID | Question | Default (work proceeds on it) |
+|---|---|---|
+| U44 | Which table holds DIA site occupancy (QuantProject's `AllDiaSiteOccupancy.tsv`, `DEF-OCC-DIA`)? (a) `ptm_stoichiometry`, the DDA table, with DIA's own columns: a fragment-area fraction, the two sums, the floor and bound, and evidence counted in peptidoforms. (b) A table of its own. | **(a)**, following the user's 11-29 ruling that DIA is like LFQ (same tables, its own definitions). DDA's coming site table, in the same format, lands there too. Keeping DIA's quantities in their own columns means an average over one column can never mix DIA with DDA. (b) is safer against pooling, but puts occupancy in two places. Nothing is built until QuantProject's mzLib PR fixes the format. |
+
 ## Waiting on aging (thread `design/threads/aging/`)
 
 | ID | Question | Status |

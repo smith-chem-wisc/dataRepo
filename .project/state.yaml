@@ -856,6 +856,15 @@ decisions:
       - Until the writer ships, a DIA bundle has no ptm_stoichiometry rows and no peptide or protein-group quant_values.
       - Told in PXReprise 178, ptmQtl 075 and dia 011 (which also answers DATAREPO-Q6: (b), a Contaminants Assessed
         column, with the old line still read).
+  - id: D80
+    date: 2026-12-02
+    text: >-
+      dataRepo ingests DIA site occupancy. The user, 2026-12-02: "Note that you will ingest dia occupancy. so prepare." The
+      rows are QuantProject's DEF-OCC-DIA (v3.43), read from MetaMorpheus's AllDiaSiteOccupancy.tsv. D79 stands: the search
+      computes and the ingest only stores, computing nothing from AllDiaPrecursors.tsv. One part of D79 is replaced by
+      QuantProject's v3.43 ruling 1: the rows come in a file of their own, not "in the DDA cells' shape". They are stored
+      only under the catalog gate's four conditions (11-29). Preparation: design/DIA_OCCUPANCY.md, G164, U44 (which table;
+      default ptm_stoichiometry with DIA's own columns).
 gaps:
   - >-
     G158 NEW 2026-11-29: DIA ingest, agreed with PXReprise (our 177; their D102, D105). The user, 2026-11-29: "dia should
@@ -1096,6 +1105,19 @@ gaps:
     release is refused until a schema stores them (QuantProject DEF-DIA-KIND, DEF-DIA-MS1). They are additions, minor
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
+  - >-
+    G164 NEW 2026-12-02: ingest DIA site occupancy (D80). Prepared, nothing built: design/DIA_OCCUPANCY.md. Waits on, in
+    order: QuantProject's mzLib PR (the format, with mzLib's reader), MetaMorpheus's writer (dia's Q2) and its release, then
+    the gate's four conditions. Build our PR once the mzLib PR opens, against a locally packed mzLib with the writer's own
+    output as the fixture. Merge it after an mzLib release. Default for U44: ptm_stoichiometry, citing DEF-OCC-DIA, with DIA's
+    own columns. That means three new OccupancyState values and new columns: fraction, two sums, ceiling, floor, bound,
+    forms evidence, isomer. All are additions (minor, no re-ingest); the ingest path moves. Found by trying to fill it:
+    PtmQtlCore.StateOf throws on below_floor and identified_only, so every reader of ptm_stoichiometry must choose its
+    definition (engines DDA only). Run names: #95 strips with GetFileNameWithoutExtension, then RunNameMap. Every occupancy
+    site should be in #95's ptm_sites; check on the first file. Asked QuantProject DATAREPO-97 (reader and a real file),
+    -98 (Run's text), -99 (how the review condition reaches the ingest; default: the operator holds the ingest).
+    Also: move read_occupancy to the mzLib release that accepts empty segments (117's cell fix) before ingesting
+    MetaMorpheus output that carries it.
   - >-
     G163 NEW 2026-12-02: OCCZERO-Q1 (QuantProject 118, v3.44). The user's ruling there: a DDA covered-zero (0/N) is a bound,
     not a measured zero. ANSWERED yes in our 119; planned, not built. In (c), core schema 0.0.19 (0.0.18 released in
