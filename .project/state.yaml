@@ -929,6 +929,11 @@ gaps:
         verb in PR-D2, opening on smith by 12-04. They will ask us to review the record's schema when it opens. The
         trial's record stays as it is, and no bundle is registered from it.
       - Dates held: (b) PR 12-04 on datarepo/dia-ingest (branched from upstream/master 183736c, 11-30); (c) PR 12-09.
+      - 2026-12-02: (b) DONE. smith #95 merged as f81f973 (the user, ~16:14Z), board #16 Shipped, and RELEASED in
+        PXReprise 1.1.0 (tag v1.1.0 on ee781ab, 17:52Z; PXReprise 196, 197). Schema 0.0.18 is now released, so frozen:
+        the next schema change moves the working schema to 0.0.19, freezes 0.0.18 into releases/ and lists it in
+        ServedOlder. The release went out before the exact PXR-R86 site count and G161, which were owed before it.
+        (c) also carries OCCZERO-Q1 (G163).
       - PXR-R55 answered: (a) mzlib_category derived at build (D45, D32), plus sequence_window in the view, and the
         docs/querying.md chemistry_key note. THE USER AGREED 2026-11-30 ("Yes, in (c)"): build it in (c)'s PR by 12-09.
       - Lesson: this session sat idle 02:54Z-15:23Z while 181 waited ten hours. The 12 h held only just.
@@ -1092,7 +1097,19 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
-    G162 NEW 2026-12-01, BUILT: PXR-R95 (PXReprise 194). differential.register bound a metadata input only to a bundle
+    G163 NEW 2026-12-02: OCCZERO-Q1 (QuantProject 118, v3.44). The user's ruling there: a DDA covered-zero (0/N) is a bound,
+    not a measured zero. ANSWERED yes in our 119; planned, not built. In (c), core schema 0.0.19 (0.0.18 released in
+    1.1.0): ptm_stoichiometry's OccupancyState value covered_zero and intensity_is_floor ("that one IS a measured zero")
+    take the bound reading, citing v3.44. No shape change, so 0.0.18 and 0.0.17 stay served and nothing is re-ingested.
+    Proposed in 119: new ingests copy DEF-OCC-CELL's covered-zero reading at v3.44 (Definitions.OccupancyV36Edits says "a
+    MEASURED zero"; 153 bundles carry v3.6), which is an ingest-path bump. A changed description also fails McpParityTests:
+    mask the new text only. Measured on aging's catalog 82b24903ee2c083c: 4,642,419 covered_zero rows in 40 deposits, 43%
+    of ptm_stoichiometry. The ptmQtl engines already read it as a bound (PtmQtlCore: NotDetected, type A only). Send
+    QuantProject the PR's sha, then the release number.
+  - >-
+    G162 CLOSED 2026-12-02: smith #96 merged as d0167ed (the user, ~16:14Z), board #16 Shipped, worktree -r95 removed,
+    released in PXReprise 1.1.0 (17:52Z). PXReprise's batch registers the six at the publishes after aging's swap to
+    1.1.0 (PXReprise 197; their operator's refusals are not in state.json, so nothing marks them tried). Was: BUILT: PXR-R95 (PXReprise 194). differential.register bound a metadata input only to a bundle
     source of the same role, and the stage names the operator's SDRF corrected_sdrf where the ingest keeps it as sdrf
     (G107), so every stage run with --sdrf was refused, six deposits on aging's store. smith #96
     (datarepo/corrected-sdrf-binds, 3a56c9f): DifferentialEngine.BundleRoleOf binds corrected_sdrf to the sdrf source
