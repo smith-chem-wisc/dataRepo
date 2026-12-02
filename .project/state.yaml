@@ -1389,7 +1389,8 @@ gaps:
     with an isoform file; 32 target sets, 42 files); GO's member table in the GO layer; the GO layer at 0.x with today's
     tables and the mzLib #1497 shape as its 1.0.0; `trait_effects`/`ptm_pairs` out of the core, the engines idle.
   - >-
-    G142 NEW 2026-11-17: CLAUDE.md is about 58 KB against its 25 KB budget, and it loads into every turn. At the 2026-11-17 close
+    G142 NEW 2026-11-17 (UPDATED 2026-12-02: 13 Python-era and old-dotnet/ traps moved word for word to
+    .project/claude-md-archive_python-era.md, 61 -> 56.5 KB with two new traps; the rest is still owed): CLAUDE.md is about 58 KB against its 25 KB budget, and it loads into every turn. At the 2026-11-17 close
     its dated pick-up block (40 KB) and RESUME's 40 stacked status sections moved word for word to
     `.project/status-log_2026-09-19_to_2026-11-17.md`. What is left is the "Things that will bite you here" list, about 51 KB of
     standing rules. Consolidate it in a working session, not a close: retire the Python-era traps (pyMzLib windows, `build_tables.py`,

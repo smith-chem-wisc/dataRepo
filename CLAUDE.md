@@ -48,11 +48,8 @@ This folder is a `/project`-managed research project. **You are de facto working
 
 ## Things that will bite you here
 
-- **Validating is not loading.** Croissant's per-table FileSet form PASSED `mlcroissant validate` and
-  then loaded **zero records** from an HTTP-served store, with no error: a loader cannot list a web
-  directory. Test a published format by consuming it (`mlcroissant` `Dataset(...).records(...)`,
-  with `mlcroissant[parquet]`, since without pyarrow it also fails), not by validating it. Same shape
-  as "reviewing asks is it right, filling asks what goes here".
+Traps true only of the frozen Python 0.32.0 and the old `dotnet/` tree here are in `.project/claude-md-archive_python-era.md` (moved word for word 2026-12-02).
+
 - **The public site lives in another repo.** `datarepo site` output is served from the orphan
   `gh-pages` branch of `trishorts/aging-pipeline` (D25). Regenerate by pointing `--out` at a clone of
   that branch: the generator deletes only files its `.datarepo-site.json` marker lists, so `.git` and
@@ -74,13 +71,6 @@ This folder is a `/project`-managed research project. **You are de facto working
   for). Read the new messages before writing. Never hand-edit a template's `reply_to_digest`.
 - **Test a static-file limit on the real corpus, not the fixture.** A fixed two-character protein
   shard passed every test and was 3.6 MB on aging's data, which is the truncation it was built to avoid.
-- **aging's store holds 54 bundles on schema 0.0.13 (ingester 0.20.0, 2026-09-29)**, beside older
-  ones. A scratch catalog builds on current code if you name those bundles (`--latest`). **Read the
-  store before telling aging to re-ingest:** 079 told them to build from a commit after they had
-  already re-ingested, and only reading `bundle.json` versions caught it before 080.
-- **A windowed pyMzLib read re-parses the whole file per window** (~55 s for 1.8 GB). Windows are
-  512 MiB of source (1.24 GB is known to read whole, 1.83 GB not). A proven-identical reader change
-  does not bump `INGESTER_VERSION` (D26); a probably-identical one does.
 
 - **mzLib's `DashToNullOrDoubleConverter` reads a BLANK cell as 0.0, not null** (the `TryParse`
   fallback). A reviewer on PR E proposed it for the PIP columns, which are blank on every MSMS peak,
@@ -122,27 +112,6 @@ This folder is a `/project`-managed research project. **You are de facto working
   shows master ahead of origin; push it with our next commit.
 - **Never global-replace a version number in docs.** `operating.md` keeps historical prose ("1.3.5 added ..."); a
   sed over it rewrote history (1.4.1). Edit the lines that describe the current install.
-- **Old (Python-era) note: schema edits need TWO regenerations:** `python tools/build_docs.py` **and** `python tools/build_tables.py`
-  (the ingester's Arrow schemas), or CI fails on drift. If the change affects what the ingester writes,
-  also `python tools/build_example_bundle.py`. Lint with `--config .linkmllint.yaml`: enum values like
-  DDA and TMT are kept on purpose. LinkML isn't installed globally; use `pip install -r requirements-dev.txt`
-  in a venv.
-- **pyMzLib is `mzlib` on PyPI**, and imports as `pymzlib`. Its wheels are per-platform and carry
-  the mzLib bridge, so `pip install mzlib` is all it takes and **`PYMZLIB_BRIDGE` is not needed**.
-  That variable is only for a source checkout, which ships no bridge — this machine ran an editable
-  install of the `_wt_pymzlib_585` worktree for a while, which is where the old warning came from.
-  `datarepo doctor` prints the version and the bridge path it resolved.
-- **Reading mzLib's resource files is not the same as asking mzLib's loader.** `modlist.py` parses
-  `Mods/*.txt` and `Data/ptmlist.txt` itself, never reads `Data/unimod.xml`, and prefers `Mods.txt`
-  where the loader prefers Unimod. It agrees with the loader on all 100 modification names that have
-  actually reached `ptm_sites`, and differs on two that have not (`Decarboxylation on D`/`on E`, a
-  real mzLib defect). The authority is QuantProject's loader-generated
-  `IdWithMotif-to-Unimod.<mzlib>.tsv`; replacing the registry with it is G26.
-- **Parsing producer formats is pyMzLib's job.** Where the ingester reads one itself the reason is in
-  `src/datarepo/readers.py` and in each bundle's reader log, with the request that lets it be deleted
-  (G14). Don't add an in-house parser for a format pyMzLib covers, and **re-test the gaps against the
-  current release before repeating them** — SDRF was fixed upstream while we were still reporting it.
-  For an SDRF use `pymzlib.sdrf.read`, never the generic `read_records`, which is still lossy on one.
 - **PowerShell `Set-Content -Encoding utf8` writes a BOM,** and linkml-validate then rejects the file (the first key reads as `ï»¿datasets`). Write YAML fixtures with the Write tool or `[IO.File]::WriteAllText` using UTF-8 without a BOM.
 - **COMMIT, THEN ANNOUNCE. Never write "shipped" for code that is only in the working tree.**
   It happened twice on 2026-09-21 and aging caught it both times (their 029). Thread 028 said "we
@@ -351,9 +320,6 @@ This folder is a `/project`-managed research project. **You are de facto working
     aging accepted (055, their D45). Charter v0.2 still reads the D24 way until v0.3 is written.
     dataRepo still makes scratch runs on real data to TEST its software, never to serve. Who does
     what is in `design/CHARTER.md`, which is **not in force until all eight parties sign**.
-- **`datarepo run` refuses THIS tree, by design** (editable install; aging 063). To test the runner on
-  real data, call `engines.logs.run(..., install={...stand-in...})` from Python and say it is a scratch
-  run, or install a clean clone at a commit into a venv. Never soften the refusal to make a test pass.
 - **A fixture that does not follow the producer's grammar hides the whole path.** The test fixture's
   occupancy cells were `0.5` placeholders, so pyMzLib refused them, no occupancy test ever ran, and
   the first real one found a false label within minutes (0.21.0). Fixture cells must be in the
@@ -381,9 +347,6 @@ This folder is a `/project`-managed research project. **You are de facto working
 - **A zip loses the Unix executable bit.** The first CI run of the binaries failed on Linux and both
   macOS builds with `Permission denied` on pyMzLib's `mzlib-bridge`. Unix builds ship `.tar.gz`,
   and the workflow unpacks WITHOUT chmod, so a lost bit still fails the smoke test.
-- **A catalog id hashes the package version; a bundle id does not.** So every release makes a
-  printed catalog id stale. `tests/test_getting_started.py` fails until the tutorial's version and
-  ids are rerun; update the page, never the test.
 - **Hand any user-facing page to an agent with nothing else.** The tutorial passed every review;
   a stranger with only the page and a fresh clone found a dozen faults in 2.5 minutes.
 - **Repo moves and remote repoints are the user's.** The agent's `git remote set-url` was denied
@@ -406,24 +369,8 @@ This folder is a `/project`-managed research project. **You are de facto working
   and our writing its body, replied to an empty message, and nearly swapped to the wrong release (2026-10-19). Write the
   body to a scratch file FIRST, then allocate the number and fill both copies in the same command.
 - **The .gitignore template ignores `bin/`.** Add a `!/<dir>/bin/` exception before putting code in any bin folder (G4).
-- **C# port: parity is measured against what Python WROTE, never against what we expect it wrote.** Every
-  port in `dotnet/` was checked by running the Python on the same inputs (scratch scripts, never shipped) and
-  comparing rows, bytes or JSON. `dotnet/PORTING.md` is the convention; `DataRepo.Parity` is the tool
-  (`roundtrip`, `ingest`, `compare`, `build`, `site`, `site-compare`, `study`). `IngestRules.Python0320` keeps
-  0.32.0's rows reproducible forever and hashes ids from `parity-python-0.32.0`, so a parity bundle can
-  never pass for a real one.
-- **The ports surfaced platform-dependent Python.** pathlib sorted `Mods/*.txt` case-SENSITIVELY on Linux and
-  case-insensitively on Windows, so the same search resolved modifications differently by OS (the C# pins the
-  Windows order every stored bundle used). `dataset_databases.database` is `Path(p).name` of a Windows path.
-  DuckDB renders TIMESTAMPTZ in the session's zone (Chicago here, UTC on CI). **CI on Linux is what finds
-  these; never call a port done on a Windows-only run.**
-- **`*.parquet` is gitignored repo-wide (D8).** The C# test fixtures need the `!/dotnet/tests/...` exception
-  that exists; a new fixture folder elsewhere would silently not be committed and CI fails (it did, once).
 - **Python `Path.write_text` writes CRLF on Windows**, which compounds the heredoc-backslash trap: a `\r\n`
   written by a Python patch script came out as CR CR LF. Patch C# with the Edit tool, or byte-level Python.
-- **One version for the whole C# solution** (`dotnet/Directory.Build.props`, `0.0.0-dev` until CI stamps a
-  release with `-p:Version` and `-p:SourceRevisionId`). It reaches bundle.json, `catalog_id` and the site's
-  generator; three projects once read three different values. `datarepo run` refuses a `-dev` build.
 - **Name no C# class after its namespace** (`DataRepo.Site.Site`): it cannot be reached by short name from
   other `DataRepo.*` namespaces. Hence `SiteGenerator`, `StudyWriter`, `CatalogBuilder`.
 - **PXReprise rewrites the live `F:/aging_data/batch/manifest.yaml` non-atomically**: a reader caught it
@@ -602,6 +549,12 @@ This folder is a `/project`-managed research project. **You are de facto working
 - **`E:\x` is shared scratch, and other sessions clear it on the user's word.** Our feed and mzLib worktree vanished
   mid-listing on 2026-11-23: PXReprise's session was deleting them. Before calling something there lost, read PXReprise's
   `results/cleanup_*` lists.
+- **A release can follow a merge within two hours, on the user's word in PXReprise's session.** So whatever we owe
+  "before the release" is owed before the merge: do it first, or name it to the user when they merge. PXReprise 1.1.0 went
+  out 1 h 38 min after #95 merged, with the exact PXR-R86 site count and G161 still owed.
+- **The MCP tools serve column descriptions from the program that runs them, not from the catalog file.** A description
+  fix reaches readers only when the server runs a release that carries it. `served_by` in any answer names that program.
+  Our entry ran 1.4.5 against catalogs built by 1.0.3 until it was repointed.
 
 **Sibling project: `E:\CodeReview\aging`** (the NCEMS pipeline). aging *produces* results under
 `F:\aging_data\<run>\<PXD>\` with `provenance.json` (schema `aging-provenance/2`). dataRepo *ingests and serves*
