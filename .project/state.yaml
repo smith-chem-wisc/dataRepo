@@ -1134,6 +1134,13 @@ gaps:
         investigation first: what a PEP delivers beyond the q-values, whether Percolator or mokapot are used on DIA
         results today, and whether DIA-NN computes a post-search PEP. Building follows from that.
   - >-
+    G160 BUILT 2026-12-07 in smith #106 (open; datarepo/dia-quantity-kinds, 5bd1f38). Five columns of precursors, in the
+    unreleased schema 0.0.19: quantity_kind, quantity_floor (a floor of 0 is NULL, unknown by v3.41), ms1_quantity,
+    ms1_quantity_kind, ms1_quantity_floor. MS1 stays out of quant_values, so nothing mixes it with fragment areas.
+    Built before G164, because any MetaMorpheus that writes occupancy writes the kinds. IF A RELEASE GOES OUT BEFORE #106
+    MERGES, move the working schema to 0.0.20 on its branch first. Tried on dia's real file (F:/DiaBenchmark/PXD071205/
+    mm_q1screen, 227,518 rows): every kind and MS1 quantity equals the file's. Left: DEF-DIA-PREC's copied text
+    describes 1.1.16's sum, until QuantProject takes dia's final fragment rule.
     G160 NEW 2026-12-01: MetaMorpheus #3009 (unreleased) fills Quantity State and Quantity Floor in AllDiaPrecursors.tsv
     (PXReprise, live). (b) refuses any filled kind, floor or MS1 cell (Dia.KindColumns), so a DIA search from that
     release is refused until a schema stores them (QuantProject DEF-DIA-KIND, DEF-DIA-MS1). They are additions, minor
@@ -1179,6 +1186,11 @@ gaps:
     bundles and 7.3 GB of ptmqtl.site_pairs have another hard link (PXReprise: F:/aging_data/s3-push-staging), so they free
     nothing until that goes too; go.annotate_groups (30.6 GB) has none.
   - >-
+    G164 UPDATE 2 2026-12-07: after G160 (#106). Found by trying to fill it: with protein inference off (MetaMorpheus #3015,
+    which the user wants for now) DEF-OCC-DIA has no proteins to place a site on, and mzLib #1639's reader refuses a blank
+    Protein Group. Asked QuantProject as DATAREPO-103 (our 124); dia told live, and will read the ruling before it builds
+    the writer (its own MetaMorpheus PR, after Q2). Ours: ptm_stoichiometry.protein_group_id becomes optional, for that
+    case and for D81's leave_out.
     G164 UPDATE 2026-12-07: the mzLib PR it waited on is open (smith mzLib #1639, trishorts feat/site-occupancy-table at
     d9d1ceabb, not merged; QuantProject 122), so we can build after (c). Reader: Readers.SiteOccupancyFile. File:
     mzLib/Test/FileReadingTests/TestData/SiteOccupancy/Example_AllSiteOccupancy.tsv (23 rows, the format's, not the

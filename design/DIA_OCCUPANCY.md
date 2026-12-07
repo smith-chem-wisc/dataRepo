@@ -1,7 +1,7 @@
 # DIA site occupancy: preparing the ingest (D80, G164)
 
-2026-12-02. Nothing here is built. It says what the ingest will need, what has to exist first, and what we found when we
-tried to fill our tables from QuantProject's contract.
+2026-12-02, updated 2026-12-07. Nothing here is built. It says what the ingest will need, what has to exist first, and what
+we found when we tried to fill our tables from QuantProject's contract.
 
 ## What the user said
 
@@ -45,7 +45,8 @@ Each step waits on the one before:
    - a released MetaMorpheus writes the kinds and this table;
    - the deposit is searched on that release;
    - QuantProject has reviewed that run.
-5. **Our ingest PR**, then a PXReprise release carrying it.
+5. **Our ingest PR**, then a PXReprise release carrying it. DIA's quantity kinds come first (G160, smith #106): any
+   MetaMorpheus that writes occupancy writes the kinds, and until #106 the ingest refuses a file with them.
 
 **We can build our PR once step 1 opens.**
 - We would build against a locally packed mzLib, as we did for #1430.
@@ -109,7 +110,11 @@ Each step waits on the one before:
    - So every occupancy site should already be in `ptm_sites`. A row whose site is not there becomes a finding. Check it on
      the first real file.
 4. **Protein groups.** `Protein Group` must name a group the bundle stores from `AllDiaProteinGroups.tsv`. A row naming any
-   other group becomes a finding.
+   other group becomes a finding. **But a DIA dataset may have no groups** (2026-12-07), in two ways:
+   - The operator leaves them out (`leave_out`, D81). The file still names groups that the bundle does not store, so
+     `protein_group_id` must become optional.
+   - The search infers none (MetaMorpheus #3015, `DoParsimony` off). `DEF-OCC-DIA` then has no proteins to place a site
+     on, and mzLib #1639 refuses a blank `Protein Group`. Asked QuantProject (DATAREPO-103).
 5. **The gate's last condition is in no file.**
    - The ingest can check a search's MetaMorpheus version against a list of releases that pass.
    - "QuantProject has reviewed that run" is in no file.
