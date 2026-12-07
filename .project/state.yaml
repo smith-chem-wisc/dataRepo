@@ -1140,6 +1140,15 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G168 NEW 2026-12-07: what aging must do at the next release, in order (our aging 151, PXReprise 209; the user: "be sure you
+    give aging clear instructions. i likely won't remember"). aging's layer moves to 0.8.0, and --study-latest takes the newest
+    delivery in the store, so a new program with the old delivery fails AND 1.1.0 with a new delivery fails (both tried). So
+    datarepo study and the publish script's $DataRepo change together, with no publish running, after the pin folder exists
+    and before PXReprise's new driver. Our 149 and 203 said only half of it. WHEN THE USER SAYS RELEASE: (1) message aging and
+    PXReprise live and point both at 151; (2) on the release branch, correct CHANGELOG's Adopting paragraph, which says the
+    half too; (3) check aging did it. Waiting on DATAREPO-101 (aging) and -102 (PXReprise): that each has recorded it. Later,
+    so the order stops mattering: --study-latest takes the newest delivery of the build's OWN layer version.
+  - >-
     G167 NEW 2026-12-07: DIA without protein groups (PXReprise 205, PXR-R98; U45; our 206). The user, through aging:
     "i'd like to proceed without protein parsimony yet", and DIA libraries predicted only. Tested on the first trial at
     a946e3b: with no AllDiaProteinGroups.tsv it ingests and builds, with the same peptides, precursors, sites and quantities,
