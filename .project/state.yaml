@@ -1191,6 +1191,11 @@ gaps:
     when name and sha256 match. No bundle changes. Required check green, codecov/patch 92.30%; told in our 195. Open
     until #96 merges; then PXReprise re-registers the six by hand (the batch does not retry a recorded refusal).
   - >-
+    G161 2026-12-07: all nine FIXED or retired in smith #102 (datarepo/realdata-tests at eada69c, tests only, In review).
+    RealData here: 40 pass, 17 skipped, none fails. STILL OPEN after it merges: 7 of the 17 skips are the big ones (the
+    whole-catalog, ptmQtl-bundle, gene-resolution and site-corpus tests), which need a catalog, store or setting that is not
+    set up here (e.g. the old one-file F:/aging_data/repo/catalog.duckdb; one says aging's store is not on this machine), so a
+    green RealData run says less than it seems to. Set each up or retire it.
     G161 NEW 2026-12-01: 9 RealData tests fail on this machine, the same at #95's base 183736c, so from today's F: and
     aging's tree, not from code: RealRunFoldersMatchPython (F:/aging_data/run_2026-09-18/PXD036557/04_search_dll gone),
     RealSearchDatabasesReadAsPythonReadThem (a 2026-09-22 database gone), 4x RealPsmtsvMatchesPyMzLib (PXD048658 and
