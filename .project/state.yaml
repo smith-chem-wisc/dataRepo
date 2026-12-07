@@ -1042,6 +1042,17 @@ gaps:
       - 2026-12-07, aging runs 1.1.0 since 12-03. Catalog 00439922a24b7c39 holds 14 bundles on 0.0.18, all DDA. For the
         owed PXR-R86 count: PXD006815, PXD011741-cortex, -striatum and PXD013708 were re-ingested on 1.1.0, so compare
         ptm_sites with their older bundles in the store, once each pair is shown to be of the same search.
+      - 2026-12-07, (c) OPENED as smith #101 (datarepo/catalog-dia at 6ce84e9; board #16 In review, item
+        PVTI_lADOAPP8Gs4BksMrzhPRx3M). It holds: catalog format 19 (1.1.0's peptidoforms_1pct named no DIA rule, so a DIA
+        dataset served 0 peptides; quant_scale dia_fragment_area; precursors_1pct; four dia checks; site and MCP), PXR-R55
+        (modification_categories, mzlib_category, mzlib_categories), schema 0.0.19 and cs-1.7.0 (G163), aging layer 0.8.0,
+        and two faults an outside reader found: PEP-filtered searches read `unexplained` (18 deposits), and a contaminant
+        share of 0 nobody computed (88). Offline 1,151 pass, seam 6, patch coverage 99.1 percent. Told PXReprise 203 (asks
+        PXR-R97), aging 149, QuantProject 123. GitHub Actions was down when it opened, so its checks had not run.
+        ADOPTING: aging must run `datarepo study` with the new binary before its first publish, or that publish fails.
+        Scratch for a rerun: never quote PXD050610's trial counts in public text (PXReprise 193).
+      - 2026-12-07, the exact PXR-R86 site count is DONE (results/pxr_r86_2026-12-01/README.md, our PXReprise 203): notch
+        rule 806,259 -> 804,214 over four deposits (-0.25 percent, none gained); PEP rule PXD036557 1,993 -> 2,424.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
@@ -1118,6 +1129,17 @@ gaps:
     release is refused until a schema stores them (QuantProject DEF-DIA-KIND, DEF-DIA-MS1). They are additions, minor
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
+  - >-
+    G166 NEW 2026-12-07: what an outside reader (an agent with only the MCP tools) found on #101's catalog that #101 does not
+    fix. (1) No check that age_effects.organism is the dataset's own, or that n_samples does not exceed its samples: a false
+    delivery passed all 219 checks (the rows were invented for the test). Build it before aging's first age rows. (2) The
+    study layer's own definitions (aging:DEF-AGE-EFFECT) and QuantProject:DEF-DIA-KIND are cited and cannot be described.
+    (3) Several texts point at metrics name='peptides' scope='dataset', which 5 of 8 datasets there lacked. (4)
+    catalog_reconciliation has no description. (5) Old definition texts say "Verified on PXD036557: 5,541 peptides", which
+    reads as a contradiction now that it was re-searched. (6) Descriptions open with history and ticket ids; describe answers
+    are long. (7) low_core_use, about compute, counts in n_open_findings. (8) A bad regex in SQL gets an irrelevant hint. (9)
+    A DIA bundle has no finding that says it holds no peptide or protein quantity (the precursors_1pct text now says it).
+    Also: 88 stored bundles keep a false contaminant share of 0 until re-ingested (PXR-R97 asks PXReprise to stop).
   - >-
     G165 NEW 2026-12-07: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
     kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
