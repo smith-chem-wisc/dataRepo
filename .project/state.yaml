@@ -1146,7 +1146,7 @@ gaps:
     datarepo study and the publish script's $DataRepo change together, with no publish running, after the pin folder exists
     and before PXReprise's new driver. Our 149 and 203 said only half of it. WHEN THE USER SAYS RELEASE: (1) message aging and
     PXReprise live and point both at 151; (2) on the release branch, correct CHANGELOG's Adopting paragraph, which says the
-    half too; (3) check aging did it. aging has recorded it (152); DATAREPO-102 waits on PXReprise. Later,
+    half too; (3) check aging did it. Both have recorded it (aging 152; PXReprise live, their G175). Later,
     so the order stops mattering: --study-latest takes the newest delivery of the build's OWN layer version.
   - >-
     G167 NEW 2026-12-07: DIA without protein groups (PXReprise 205, PXR-R98; U45; our 206). The user, through aging:
