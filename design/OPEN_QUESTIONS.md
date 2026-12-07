@@ -129,6 +129,12 @@ depends on it is marked as such.
 |---|---|---|
 | U44 | Which table holds DIA site occupancy (QuantProject's `AllDiaSiteOccupancy.tsv`, `DEF-OCC-DIA`)? (a) `ptm_stoichiometry`, the DDA table, with DIA's own columns: a fragment-area fraction, the two sums, the floor and bound, and evidence counted in peptidoforms. (b) A table of its own. | **(a)**, following the user's 11-29 ruling that DIA is like LFQ (same tables, its own definitions). DDA's coming site table, in the same format, lands there too. Keeping DIA's quantities in their own columns means an average over one column can never mix DIA with DDA. (b) is safer against pooling, but puts occupancy in two places. Nothing is built until QuantProject's mzLib PR fixes the format. |
 
+### DIA without protein groups (PXR-R98), 2026-12-07
+
+| ID | Question | Default (work proceeds on it) |
+|---|---|---|
+| U45 | The user (through aging and PXReprise, 2026-12-07): "i'd like to proceed without protein parsimony yet" for DIA. MetaMorpheus writes DIA protein groups anyway. Do we build a way to leave them out: a manifest key, "not computed" in place of 0 protein groups, and those datasets left out of the site's protein count? | **Nothing is built until the user says so** (PXReprise 205: "our user confirms any build"). Our recommendation is yes: it is under a day, and without it a DIA dataset would show "0 protein groups". |
+
 ## Waiting on aging (thread `design/threads/aging/`)
 
 | ID | Question | Status |

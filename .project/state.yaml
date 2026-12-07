@@ -1134,6 +1134,13 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G167 NEW 2026-12-07: DIA without protein groups (PXReprise 205, PXR-R98; U45; our 206). The user, through aging:
+    "i'd like to proceed without protein parsimony yet", and DIA libraries predicted only. Tested on the first trial at
+    a946e3b: with no AllDiaProteinGroups.tsv it ingests and builds, with the same peptides, precursors, sites and quantities,
+    and a dia_protein_groups_missing warning. Missing: a way to leave out a file that IS there (a manifest key, content),
+    n_protein_groups_1pct NULL instead of 0, and the site's "Proteins identified" leaving those datasets out (without
+    parsimony, accessions are not proteins). NOT BUILT until the user says so.
+  - >-
     G166 NEW 2026-12-07: what an outside reader (an agent with only the MCP tools) found on #101's catalog that #101 does not
     fix. (1) No check that age_effects.organism is the dataset's own, or that n_samples does not exceed its samples: a false
     delivery passed all 219 checks (the rows were invented for the test). Build it before aging's first age rows. (2) The
@@ -1191,8 +1198,8 @@ gaps:
     when name and sha256 match. No bundle changes. Required check green, codecov/patch 92.30%; told in our 195. Open
     until #96 merges; then PXReprise re-registers the six by hand (the batch does not retry a recorded refusal).
   - >-
-    G161 2026-12-07: all nine FIXED or retired in smith #102 (datarepo/realdata-tests at eada69c, tests only, In review).
-    RealData here: 40 pass, 17 skipped, none fails. STILL OPEN after it merges: 7 of the 17 skips are the big ones (the
+    G161 2026-12-07: all nine FIXED or retired in smith #102 (MERGED 20:22Z as 88fe331, board Shipped; tests only).
+    RealData here: 40 pass, 17 skipped, none fails. STILL OPEN: 7 of the 17 skips are the big ones (the
     whole-catalog, ptmQtl-bundle, gene-resolution and site-corpus tests), which need a catalog, store or setting that is not
     set up here (e.g. the old one-file F:/aging_data/repo/catalog.duckdb; one says aging's store is not on this machine), so a
     green RealData run says less than it seems to. Set each up or retire it.
