@@ -865,6 +865,12 @@ decisions:
       QuantProject's v3.43 ruling 1: the rows come in a file of their own, not "in the DDA cells' shape". They are stored
       only under the catalog gate's four conditions (11-29). Preparation: design/DIA_OCCUPANCY.md, G164, U44 (which table;
       default ptm_stoichiometry with DIA's own columns).
+  - id: D81
+    date: 2026-12-07
+    text: >-
+      DIA datasets can be stored without protein groups (U45, PXR-R98). The user, 2026-12-07: "yes, build those two pieces".
+      A manifest key on a DIA entry, leave_out: {protein_groups: <reason>}, is content; a dataset with no groups counts them as
+      NULL, never 0, and the site's protein counts leave it out. Turning parsimony on later is a re-ingest, not a search.
 gaps:
   - >-
     G158 NEW 2026-11-29: DIA ingest, agreed with PXReprise (our 177; their D102, D105). The user, 2026-11-29: "dia should
@@ -1139,7 +1145,10 @@ gaps:
     a946e3b: with no AllDiaProteinGroups.tsv it ingests and builds, with the same peptides, precursors, sites and quantities,
     and a dia_protein_groups_missing warning. Missing: a way to leave out a file that IS there (a manifest key, content),
     n_protein_groups_1pct NULL instead of 0, and the site's "Proteins identified" leaving those datasets out (without
-    parsimony, accessions are not proteins). NOT BUILT until the user says so.
+    parsimony, accessions are not proteins). The user said yes (D81): BUILT 2026-12-07 in smith #104 (open). Trying it on the
+    trial found what our 206 missed: only AllDiaProteinGroups.tsv named a DIA protein's gene and species, so without it none
+    had either. #104 takes both from the searched databases' entries. PXReprise told (207): write the key only where a release
+    with #104 ingests; 1.1.0 ignores it.
   - >-
     G166 NEW 2026-12-07: what an outside reader (an agent with only the MCP tools) found on #101's catalog that #101 does not
     fix. (1) No check that age_effects.organism is the dataset's own, or that n_samples does not exceed its samples: a false

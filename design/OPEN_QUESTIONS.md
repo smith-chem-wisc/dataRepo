@@ -133,7 +133,7 @@ depends on it is marked as such.
 
 | ID | Question | Default (work proceeds on it) |
 |---|---|---|
-| U45 | The user (through aging and PXReprise, 2026-12-07): "i'd like to proceed without protein parsimony yet" for DIA. MetaMorpheus writes DIA protein groups anyway. Do we build a way to leave them out: a manifest key, "not computed" in place of 0 protein groups, and those datasets left out of the site's protein count? | **Nothing is built until the user says so** (PXReprise 205: "our user confirms any build"). Our recommendation is yes: it is under a day, and without it a DIA dataset would show "0 protein groups". |
+| U45 | The user (through aging and PXReprise, 2026-12-07): "i'd like to proceed without protein parsimony yet" for DIA. MetaMorpheus writes DIA protein groups anyway. Do we build a way to leave them out: a manifest key, "not computed" in place of 0 protein groups, and those datasets left out of the site's protein count? | **Answered 2026-12-07: yes** ("yes, build those two pieces"; D81). Built in smith #104. |
 
 ## Waiting on aging (thread `design/threads/aging/`)
 
