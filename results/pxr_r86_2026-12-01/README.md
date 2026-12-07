@@ -43,3 +43,26 @@ It counts the same for distinct modified peptidoforms that keep at least one pla
 - "Adopting" must say that a re-ingest of a notch-rule deposit **removes** sites, not only that a PEP deposit gains them.
 - No stored bundle moves until it is re-ingested (0.0.17 is served as written). So the served store keeps its
   plain-q sites until then, and a mixed store holds both rules' sites until every deposit is re-ingested.
+
+## The exact site count, on a sample (2026-12-07)
+
+**Method.** `ptm_sites` of two bundles of one search, one written on `cs-1.5.0` and one on `cs-1.6.0`. They are the same
+search when its PSM, peptide, protein-group, results.txt and database files have the same sha256.
+- The four notch-rule pairs are in aging's store: PXReprise re-ingested those deposits on 1.1.0 for their corrected SDRFs.
+  `count_sites.py` compares them, read-only.
+- The PEP-rule pair is PXD036557: its served bundle (`0fd8caa0d78998d4`), and a scratch re-ingest on 1.1.0
+  (`6ec0013f749d223f`).
+
+| rule | deposit | sites before | sites after | lost | gained |
+|---|---|---:|---:|---:|---:|
+| `q_value_and_notch` | PXD006815 | 40,002 | 39,428 | 574 (1.43%) | 0 |
+| | PXD011741-cortex | 270,253 | 270,148 | 105 (0.04%) | 0 |
+| | PXD011741-striatum | 287,638 | 287,459 | 179 (0.06%) | 0 |
+| | PXD013708 | 208,366 | 207,179 | 1,187 (0.57%) | 0 |
+| | **all four** | **806,259** | **804,214** | **2,045 (0.25%)** | **0** |
+| `pep_q_value` | PXD036557 | 1,993 | 2,424 | 8 (0.4%) | 439 (22%) |
+
+- **A notch-rule deposit loses few sites and gains none.** The -1.5% above, of peptidoforms, was the upper bound it claimed
+  to be.
+- **A PEP-rule deposit can gain many.** This is one small deposit, so its 22% is not the other PEP deposits' figure.
+- The sample is five deposits, chosen because their pairs exist or are small, not at random.
