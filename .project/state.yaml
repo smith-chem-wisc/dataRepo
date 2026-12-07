@@ -1029,6 +1029,19 @@ gaps:
         stage_pair (younger|older, contrast rows only, NULL for a slope). Both go on age_effect AND age_effect_meta,
         since contrasts pool only within one stage_pair, never with slopes. status_detail is free text. The age rows'
         producer is PXReprise's age-trait step (D245), not mzLib. Dates hold: list 12-05, their word 12-07, PR 12-09.
+      - 2026-12-07, layer 0.8.0's column list SENT in our aging 148, two days late; asks DATAREPO-100 (their word, and two
+        questions with defaults). We build to it meanwhile: aging's six columns, plus numerator and denominator (the
+        older and younger level, after section 5.1's turn) on age_effects and age_effect_refusals, because two contrasts
+        of one deposit can share a stage_pair. On a contrast, model_form and age_centre_years become NULL. The view
+        age_effects_by_lifespan holds slopes only: a contrast's beta is not per decade. TRAP: StudyWriter.DuplicateKeys and
+        Integrity skip a row whose key has an empty cell, so a nullable stage_pair in the key would stop checking every
+        slope; count an empty cell as a value. The catalog holds 0 age-effect rows, so no stored row changes.
+      - 2026-12-07, PXR-R96 answered in our PXReprise 202: their first DIA trial (F:/aging_trials/dia-trial_2026-11-29) may go,
+        except 30 files (310 MB): PXD050610/02_fetch less spectra, 02b_qc, 04_search less library/*.msl. It is the only real
+        DIA run 1.1.0 ingests (the mzML folder has no provenance), so (c) tests on it: bundle 25576fc96f54c08a.
+      - 2026-12-07, aging runs 1.1.0 since 12-03. Catalog 00439922a24b7c39 holds 14 bundles on 0.0.18, all DDA. For the
+        owed PXR-R86 count: PXD006815, PXD011741-cortex, -striatum and PXD013708 were re-ingested on 1.1.0, so compare
+        ptm_sites with their older bundles in the store, once each pair is shown to be of the same search.
     2026-11-29, PXReprise now tracks this (E:/CodeReview/PXReprise/design/TRACKER_dia-massive.md; the user made them
     responsible for DIA and MassIVE). Our dates, on their tracker: (a) PR 11-30; dry ingest of PXD050610 within 12 h of
     its folder; (b) PR 12-04; (c) PR 12-09; (d) the user's, after dia's gate (12-01, 12-04).
@@ -1106,6 +1119,20 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G165 NEW 2026-12-07: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
+    kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
+    driver gap. A dry run by default. Keep what any catalog in F:/aging_data/repo/catalogs reads, and every bundle of a
+    deposit no catalog reads. "Not read" is not enough to delete: a bundle ingested since the last publish is read by no
+    catalog yet, so delete only what is older than one a kept catalog reads (engine runs too). No datarepo verb locks the
+    store today, so a refusal while it is in use sees only a release that takes the lock. Measured 2026-12-07: 44.9 GB of
+    bundles and 7.3 GB of ptmqtl.site_pairs have another hard link (PXReprise: F:/aging_data/s3-push-staging), so they free
+    nothing until that goes too; go.annotate_groups (30.6 GB) has none.
+  - >-
+    G164 UPDATE 2026-12-07: the mzLib PR it waited on is open (smith mzLib #1639, trishorts feat/site-occupancy-table at
+    d9d1ceabb, not merged; QuantProject 122), so we can build after (c). Reader: Readers.SiteOccupancyFile. File:
+    mzLib/Test/FileReadingTests/TestData/SiteOccupancy/Example_AllSiteOccupancy.tsv (23 rows, the format's, not the
+    producer's; dia's MetaMorpheus PR writes the first real one). QuantProject 121 answered: -97 as above; -98 Run is
+    Path.GetFileNameWithoutExtension of File Name; -99 our default (their review is a thread message to PXReprise).
     G164 NEW 2026-12-02: ingest DIA site occupancy (D80). Prepared, nothing built: design/DIA_OCCUPANCY.md. Waits on, in
     order: QuantProject's mzLib PR (the format, with mzLib's reader), MetaMorpheus's writer (dia's Q2) and its release, then
     the gate's four conditions. Build our PR once the mzLib PR opens, against a locally packed mzLib with the writer's own
