@@ -871,6 +871,14 @@ decisions:
       DIA datasets can be stored without protein groups (U45, PXR-R98). The user, 2026-12-07: "yes, build those two pieces".
       A manifest key on a DIA entry, leave_out: {protein_groups: <reason>}, is content; a dataset with no groups counts them as
       NULL, never 0, and the site's protein counts leave it out. Turning parsimony on later is a re-ingest, not a search.
+  - id: D82
+    date: 2026-12-08
+    text: >-
+      DIA site occupancy in a search without protein inference (DATAREPO-103). The user, 2026-12-08: "yes to the question about
+      when protein inference is off". The question: should a site be listed under every protein in the search database that
+      contains the peptide, and under a sequence variant only when the main protein does not contain it? So Protein Group is
+      blank on those rows, and a count of rows is not a count of sites. The definition is QuantProject's to write (DEF-OCC-DIA,
+      and mzLib #1639 before it merges). Told: QuantProject 127; dia, live.
 gaps:
   - >-
     G158 NEW 2026-11-29: DIA ingest, agreed with PXReprise (our 177; their D102, D105). The user, 2026-11-29: "dia should
@@ -1146,10 +1154,10 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
-    G170 NEW 2026-12-07: an agent reading numbers was never told of dataset_restrictions or run_exclusions (91 datasets and 3
+    G170 MERGED 2026-12-08 as smith #109 (fdf10a9), unreleased; aging told (157), PXReprise (212), QuantProject (127). An agent reading numbers was never told of dataset_restrictions or run_exclusions (91 datasets and 3
     runs on aging's catalog), which filter nothing (D19's class). Found from QuantProject 126 (DEF-TMT-LAYOUT v3.47: in 19
-    TMT deposits age follows the channel; aging flags them as age_analysis restrictions whose reason gives the terms). Being
-    built: smith #109 (open; b29105b), datarepo_sql's restricted_datasets and excluded_runs.
+    TMT deposits age follows the channel; aging flagged them, 20 records with one reason that gives the terms). Built as
+    datarepo_sql's restricted_datasets and excluded_runs.
   - >-
     G169 MERGED 2026-12-07 as smith #108 (8b5651e), unreleased: aging 153, DATAREPO-104 (one study, one vote;
     aging:DEF-AGE-EFFECT-META v1.7), and 155, DATAREPO-106. age_effect_meta requires n_studies, study_ids and
@@ -1205,6 +1213,8 @@ gaps:
     bundles and 7.3 GB of ptmqtl.site_pairs have another hard link (PXReprise: F:/aging_data/s3-push-staging), so they free
     nothing until that goes too; go.annotate_groups (30.6 GB) has none.
   - >-
+    G164 UPDATE 3 2026-12-08: the user ruled (D82): yes, QuantProject's 125 version. Waits on QuantProject's DEF-OCC-DIA text
+    and mzLib #1639. Ours besides: the table's text and the query tool say a count of these rows is not a count of sites.
     G164 UPDATE 2 2026-12-07: after G160 (#106). Found by trying to fill it: with protein inference off (MetaMorpheus #3015,
     which the user wants for now) DEF-OCC-DIA has no proteins to place a site on, and mzLib #1639's reader refuses a blank
     Protein Group. Asked QuantProject as DATAREPO-103 (our 124). Their 125 RECOMMENDS our option 1 (rows with Protein Group

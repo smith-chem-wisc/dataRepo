@@ -1,6 +1,6 @@
 # DIA site occupancy: preparing the ingest (D80, G164)
 
-2026-12-02, updated 2026-12-07. Nothing here is built. It says what the ingest will need, what has to exist first, and what
+2026-12-02, updated 2026-12-08. Nothing here is built. It says what the ingest will need, what has to exist first, and what
 we found when we tried to fill our tables from QuantProject's contract.
 
 ## What the user said
@@ -114,7 +114,10 @@ Each step waits on the one before:
    - The operator leaves them out (`leave_out`, D81). The file still names groups that the bundle does not store, so
      `protein_group_id` must become optional.
    - The search infers none (MetaMorpheus #3015, `DoParsimony` off). `DEF-OCC-DIA` then has no proteins to place a site
-     on, and mzLib #1639 refuses a blank `Protein Group`. Asked QuantProject (DATAREPO-103).
+     on, and mzLib #1639 refuses a blank `Protein Group`. **Ruled by the user, 2026-12-08 (D82):** the site is listed under
+     every target protein in the search's databases that contains the peptide, and under a sequence variant only when its
+     parent does not. `Protein Group` is blank. A count of these rows is not a count of sites, so the table's text must say
+     so. QuantProject amends `DEF-OCC-DIA` and #1639.
 5. **The gate's last condition is in no file.**
    - The ingest can check a search's MetaMorpheus version against a list of releases that pass.
    - "QuantProject has reviewed that run" is in no file.
