@@ -1134,11 +1134,10 @@ gaps:
         investigation first: what a PEP delivers beyond the q-values, whether Percolator or mokapot are used on DIA
         results today, and whether DIA-NN computes a post-search PEP. Building follows from that.
   - >-
-    G160 BUILT 2026-12-07 in smith #106 (open; datarepo/dia-quantity-kinds, 5bd1f38). Five columns of precursors, in the
+    G160 BUILT 2026-12-07 in smith #106 (merged b1b55b8, unreleased; PXReprise told, 210). Five columns of precursors, in the
     unreleased schema 0.0.19: quantity_kind, quantity_floor (a floor of 0 is NULL, unknown by v3.41), ms1_quantity,
     ms1_quantity_kind, ms1_quantity_floor. MS1 stays out of quant_values, so nothing mixes it with fragment areas.
-    Built before G164, because any MetaMorpheus that writes occupancy writes the kinds. IF A RELEASE GOES OUT BEFORE #106
-    MERGES, move the working schema to 0.0.20 on its branch first. Tried on dia's real file (F:/DiaBenchmark/PXD071205/
+    Built before G164, because any MetaMorpheus that writes occupancy writes the kinds. Tried on dia's real file (F:/DiaBenchmark/PXD071205/
     mm_q1screen, 227,518 rows): every kind and MS1 quantity equals the file's. Left: DEF-DIA-PREC's copied text
     describes 1.1.16's sum, until QuantProject takes dia's final fragment rule.
     G160 NEW 2026-12-01: MetaMorpheus #3009 (unreleased) fills Quantity State and Quantity Floor in AllDiaPrecursors.tsv
@@ -1147,6 +1146,9 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G168 UPDATE 2026-12-07: WHEN. The user to PXReprise (their G175): "i can wait. why don't you recommend an opportune moment
+    when it arises." So PXReprise recommends the release, once mzLib 1.0.602 with DIFFSLOW is out (first mzLib #1636, open) and
+    the batch is between groups. Do not ask the user for it. Real-data tests: rerun after each merge.
     G168 NEW 2026-12-07: what aging must do at the next release, in order (our aging 151, PXReprise 209; the user: "be sure you
     give aging clear instructions. i likely won't remember"). aging's layer moves to 0.8.0, and --study-latest takes the newest
     delivery in the store, so a new program with the old delivery fails AND 1.1.0 with a new delivery fails (both tried). So
@@ -1177,7 +1179,7 @@ gaps:
     A DIA bundle has no finding that says it holds no peptide or protein quantity (the precursors_1pct text now says it).
     Also: 88 stored bundles keep a false contaminant share of 0 until re-ingested (PXR-R97 asks PXReprise to stop).
   - >-
-    G165 NEW 2026-12-07: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
+    G165 NEXT BUILD (F: is short of space, 2026-12-07). `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
     kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
     driver gap. A dry run by default. Keep what any catalog in F:/aging_data/repo/catalogs reads, and every bundle of a
     deposit no catalog reads. "Not read" is not enough to delete: a bundle ingested since the last publish is read by no
@@ -1188,7 +1190,9 @@ gaps:
   - >-
     G164 UPDATE 2 2026-12-07: after G160 (#106). Found by trying to fill it: with protein inference off (MetaMorpheus #3015,
     which the user wants for now) DEF-OCC-DIA has no proteins to place a site on, and mzLib #1639's reader refuses a blank
-    Protein Group. Asked QuantProject as DATAREPO-103 (our 124); dia told live, and will read the ruling before it builds
+    Protein Group. Asked QuantProject as DATAREPO-103 (our 124). Their 125 RECOMMENDS our option 1 (rows with Protein Group
+    blank), but with the proteins from the search's databases, not the rows' list, and a variant entry only for a form its
+    parent cannot yield. THE USER RULES, before #1639 merges (it has review fixes owed). dia told live, and will read the ruling before it builds
     the writer (its own MetaMorpheus PR, after Q2). Ours: ptm_stoichiometry.protein_group_id becomes optional, for that
     case and for D81's leave_out.
     G164 UPDATE 2026-12-07: the mzLib PR it waited on is open (smith mzLib #1639, trishorts feat/site-occupancy-table at
