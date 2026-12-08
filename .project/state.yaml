@@ -1173,7 +1173,7 @@ gaps:
     give aging clear instructions. i likely won't remember"). aging's layer moves to 0.8.0, and --study-latest takes the newest
     delivery in the store, so a new program with the old delivery fails AND 1.1.0 with a new delivery fails (both tried). So
     datarepo study and the publish script's $DataRepo change together, with no publish running, after the pin folder exists
-    and before PXReprise's new driver. Our 149 and 203 said only half of it. WHEN THE USER SAYS RELEASE: (1) message aging and
+    and before PXReprise's new driver (the later fix is smith #110, open 2026-12-08, with G166 (1)). Our 149 and 203 said only half of it. WHEN THE USER SAYS RELEASE: (1) message aging and
     PXReprise live and point both at 151; (2) on the release branch, correct CHANGELOG's Adopting paragraph, which says the
     half too; (3) check aging did it. Both have recorded it (aging 152; PXReprise live, their G175). Later,
     so the order stops mattering: --study-latest takes the newest delivery of the build's OWN layer version.
@@ -1189,7 +1189,8 @@ gaps:
     release with #104 ingests; 1.1.0 ignores it. Left: the release.
   - >-
     G166 NEW 2026-12-07: what an outside reader (an agent with only the MCP tools) found on #101's catalog that #101 does not
-    fix. (1) No check that age_effects.organism is the dataset's own, or that n_samples does not exceed its samples: a false
+    fix. (1) BUILT in smith #110 (open 2026-12-08; bounded by assays, since PXD036532 rightly has 34 samples and fits of 68):
+    No check that age_effects.organism is the dataset's own, or that n_samples does not exceed its samples: a false
     delivery passed all 219 checks (the rows were invented for the test). Build it before aging's first age rows. (2) The
     study layer's own definitions (aging:DEF-AGE-EFFECT) and QuantProject:DEF-DIA-KIND are cited and cannot be described.
     (3) Several texts point at metrics name='peptides' scope='dataset', which 5 of 8 datasets there lacked. (4)
@@ -1202,9 +1203,10 @@ gaps:
     G165 MERGED 2026-12-07 as smith #107 (0998c48), unreleased. Dry run on aging's store: 458 replaced bundles
     (69.2 GB) and 502 go.annotate_groups runs (30.6 GB), 99.8 GB, of which 3.3 GB is hard-linked elsewhere, so about 96 GB
     frees at once (the 44.9 GB of linked bundles below are nearly all ones a catalog reads). Other engines' leftovers are
-    about 0.3 GB, so they are kept. LEFT: run it. aging's checks are clear (their 155); PXReprise owes DATAREPO-107 (our 211:
-    the test server's own copy, and anything that names a bundle by id). PXReprise runs it, at a driver gap, on the user's word
-    in PXReprise's session. Before the release that means CI's build of master. Was: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
+    about 0.3 GB, so they are kept. LEFT: run it. aging's checks are clear (their 155), and so are PXReprise's (DATAREPO-107,
+    their 213, our 214: the test server has its own copy, and the prune takes no registered statistics: of 553, none is listed,
+    and no listed bundle is served). PXReprise asks the user after the release, in its own session: F: has about 700 GB free
+    since its cleanup of 2026-12-08, so nothing is urgent. Do not raise it. Was: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
     kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
     driver gap. A dry run by default. Keep what any catalog in F:/aging_data/repo/catalogs reads, and every bundle of a
     deposit no catalog reads. "Not read" is not enough to delete: a bundle ingested since the last publish is read by no
@@ -1271,6 +1273,10 @@ gaps:
     AgingsSampleAgesDeliveryGivesTheStoredBundle (aging's ages delivery study.yaml). They are the release check, so
     re-base each fixture on what is there now, or retire it, before the next release.
   - >-
+    G159 BUILDING 2026-12-08: branch datarepo/covariate-columns. It must be in the release, because PXReprise times that by mzLib
+    1.0.602, which may carry #1632 (still open). Both headers are read (57, or 60 with all three); differential_results
+    gains the three columns, NULL from an artefact without them. The fixture is mzLib's own golden at #1632's b9e4335; if
+    #1632 changes its columns before it merges, change ours.
     G159 NEW 2026-11-29: differential.register refuses the 60-column results mzLib #1632 will write (QuantProject 114,
     v3.39: n_covariate_values, covariate_min, covariate_max after n_samples_total, slope rows only; method_version
     stays diff-1.0). ReadTsv requires exactly CatalogBuilder.DifferentialResultColumns (57). So once a release carries
