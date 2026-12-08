@@ -1158,9 +1158,11 @@ gaps:
     60 served analyses (20 label-free, in 12 of 20 label-free datasets, and 1 TMT) every peptide_mixed_model row has one df (792 to
     1,642,113), because the prior is infinite: every protein takes one variance. Psap in PXD002467, 3 against 3, has p = 4.7e-9 on
     intensities 48, 24, 5 against 37, 51, 59 million. QuantProject's method (GR-21) and mzLib's code, not ours: asked as DATAREPO-108
-    (our QuantProject 130); aging warned (159). Ours if it stands: say so on differential_results until a fix is re-run.
+    (our QuantProject 130); aging warned (159), and confirmed it on its catalog: no age effect will use a label-free error until
+    QuantProject answers (their S125, G175). Ours if it stands: say so on differential_results until a fix is re-run.
   - >-
-    G174 NEW 2026-12-08: the rest of that reader's report, on smith #112's catalog with G171's program. To build: (a) 88 bundles'
+    G174 NEW 2026-12-08: the rest of that reader's report, on smith #112's catalog with G171's program. Built on G171's branch: (a), (b),
+    (c), (d), (e), (f), (g) and (h). Left: (i) to (l). The list: (a) 88 bundles'
     false contaminant share of 0 can be dropped at build, now that metrics is copied (no re-ingest; G166's last line). (b) search
     phosphorylation finds 194 of 1,776 phosphosites (UniProt's Phosphoserine etc. are other names of UNIMOD:21). (c) ptm_sites'
     best_q_value is PSM-level and does not say so; 906 of PXD002467's 1,501 phosphosites have no phosphopeptide at 1% (the reader's
@@ -1168,7 +1170,7 @@ gaps:
     SDRFs). (f) a definition's newest text is printed twice. (g) quant_scale implies one scale is poolable. (h) n_ptm_sites counts
     reagents. (i) the direction of a contrast. (j) DEF-DIFF-ABUNDANCE has no text. (k) ticket ids in descriptions. (l) citation
     advice conflicts (catalog_id is the citation; cite a release; there is none). Told aging: PXD002467's MBR note, PXD036557's
-    replicates (159).
+    replicates (159). Both were right, and both are restrictions now (their S126; PXReprise is asked for PXD036557's SDRF).
   - >-
     G172 NEW 2026-12-08: MetaMorpheus #3017 (open; dia, live) will write AllDiaCoElutingModifiedForms.tsv: modified DIA forms
     that are their unmodified form's signal (co-eluting within 0.1 min, no MS1 of their own). One row per flagged precursor,
