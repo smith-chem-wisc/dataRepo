@@ -1154,6 +1154,8 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G175 OUR HALF MERGED 2026-12-08 as smith #119 (2d3a03e), unreleased: differential.register --replace. PXReprise asked for the
+    batch's half (DATAREPO-109, our 220; merge notice 221). Waits on that, on mzLib #1648's release and on ours.
     G175 NEW 2026-12-08: the statistics rerun. The user ruled in QuantProject's session (their 132: "yes, make it the standard"):
     MSstats's method with DEqMS's shared variances for label-free, DIA and TMT (mzLib #1648, open; diff-1.2; v3.50), then one rerun
     after that mzLib's release. Served today: 209 stages, 40 of them with an analysis, all 40 with peptide_mixed_model p-values. No
@@ -1551,7 +1553,9 @@ gaps:
   - >-
     G144 ANSWERED 2026-12-08 (our aging 162): DATAREPO-91's times, read from aging's own stored runs. Pairs take seconds to 11 min a dataset
     and up to 15 min pooled; site-trait v3 (smith #65, ptmQtl's draft) took 93 min on PXD008934. Left: #25's public comment, through
-    PXReprise. ptmQtl wrote DEF-PTM-PAIR v4 and D96 today (a site seen modified in 3 spectra); our engines compute v3 until they build it.
+    PXReprise. ptmQtl wrote DEF-PTM-PAIR v4 and D96 today (a site seen modified in 3 spectra), and built it: smith #118, MERGED
+    2026-12-08 (b73378d), unreleased. Read for a clash at the build: none. A v4 run on the same lists writes schema 0.0.19, so the
+    build skips that bundle's v3 artefact (164 stored, 0.0.17 and 0.0.18).
     G144 UPDATED 2026-11-23 (close): ptmQtl's #50 and #55 (`ptmqtl/run-depth`, DEF-PTM-PAIR v3) are both merged, so the v3
     timing below is unblocked.
     G144 UPDATED 2026-11-23: answered in part in our aging 142 (the availability table) and 143 (a correction: ptmQtl's 069
