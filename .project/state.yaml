@@ -1184,8 +1184,7 @@ gaps:
     a modified form like any other. To decide once it is in a release: store it (a column of precursors, NULL without the file)
     and say so beside DIA ptm_sites.
   - >-
-    G171 IN REVIEW 2026-12-08: smith #113, branch datarepo/reader-answers (worktree E:/GitClones/PXReprise-dataRepo-reader); 1,251
-    tests pass. When it merges, tell PXReprise and aging. Found by measuring on the real catalog: describe() with no target was 171,000
+    G171 MERGED 2026-12-08 as smith #113 (7cfba73), unreleased; PXReprise told (217), aging (161). Found by measuring on the real catalog: describe() with no target was 171,000
     characters (138,000 of them one object per dataset), past what Claude Code lets a tool return (about 25,000 tokens), so the
     first call every agent is told to make failed on aging's catalog. Now 17,000: over 25 datasets it groups them. It also
     carries G166 (2), (4), (6, describe('tables') 56,000 to 21,000), (7), (8) and (9).
