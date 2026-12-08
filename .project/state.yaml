@@ -1184,8 +1184,8 @@ gaps:
     a modified form like any other. To decide once it is in a release: store it (a column of precursors, NULL without the file)
     and say so beside DIA ptm_sites.
   - >-
-    G171 BUILT 2026-12-08: branch datarepo/reader-answers at 7646b2b (worktree E:/GitClones/PXReprise-dataRepo-reader), stacked on
-    smith #112, not pushed; 1,251 tests pass. Open its PR after #112 merges (rebase it on upstream/master first). Found by measuring on the real catalog: describe() with no target was 171,000
+    G171 IN REVIEW 2026-12-08: smith #113, branch datarepo/reader-answers (worktree E:/GitClones/PXReprise-dataRepo-reader); 1,251
+    tests pass. When it merges, tell PXReprise and aging. Found by measuring on the real catalog: describe() with no target was 171,000
     characters (138,000 of them one object per dataset), past what Claude Code lets a tool return (about 25,000 tokens), so the
     first call every agent is told to make failed on aging's catalog. Now 17,000: over 25 datasets it groups them. It also
     carries G166 (2), (4), (6, describe('tables') 56,000 to 21,000), (7), (8) and (9).
@@ -1455,10 +1455,9 @@ gaps:
     only (`count_mismatch`, G93), never a metric. Next: measure both rules over every served search, per release, before
     choosing; change it in 1.0.0's re-ingest path, keeping `IngestRules.Python0320` as it is so parity holds.
   - >-
-    G149 IN REVIEW 2026-12-08: smith #112 (datarepo/filter-counts). 21 stored deposits (18 served), and every new one, have no PSM,
+    G149 MERGED 2026-12-08 as smith #112 (2307a90), unreleased; PXReprise told (216), aging (160). 21 stored deposits (18 served), and every new one, have no PSM,
     peptide or protein-group count and no ID rate in metrics; the build now files them under v2, with metrics.definition_version.
-    In a folder catalog metrics and definitions are copied, not views (12 MB, 2 s over 303 bundles). When it merges, tell PXReprise
-    (PXR-R84, our 167) and aging.
+    In a folder catalog metrics and definitions are copied, not views (12 MB, 2 s over 303 bundles).
     G149 NEW 2026-11-21: the 1% definitions' v2 under option A (our 145, PXR-R77; QuantProject and PXReprise chose A). Ours:
     (1) MCP `DescribeDefinition` (`CatalogServer.cs:703-723`) returns the newest version's text for every number, sorted as
     a string; answer per version and sort numerically; (2) the catalog adds `definition_version` to `metrics`, derived at
