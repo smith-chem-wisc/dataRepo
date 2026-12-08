@@ -1154,6 +1154,19 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G172 NEW 2026-12-08: MetaMorpheus #3017 (open; dia, live) will write AllDiaCoElutingModifiedForms.tsv: modified DIA forms
+    that are their unmodified form's signal (co-eluting within 0.1 min, no MS1 of their own). One row per flagged precursor,
+    joined to AllDiaPrecursors.tsv on File Name, Full Sequence and Precursor Charge; nothing is removed from that file. The user
+    chose a side table over a column. The ingest ignores it today, so nothing breaks, but a flagged precursor is then served as
+    a modified form like any other. To decide once it is in a release: store it (a column of precursors, NULL without the file)
+    and say so beside DIA ptm_sites.
+  - >-
+    G171 BUILDING 2026-12-08: branch datarepo/reader-answers (worktree E:/GitClones/PXReprise-dataRepo-reader), stacked on
+    smith #112; open its PR after #112 merges. Found by measuring on the real catalog: describe() with no target was 171,000
+    characters (138,000 of them one object per dataset), past what Claude Code lets a tool return (about 25,000 tokens), so the
+    first call every agent is told to make failed on aging's catalog. Now 17,000: over 25 datasets it groups them. It also
+    carries G166 (2), (4), (6, describe('tables') 56,000 to 21,000), (7), (8) and (9).
+  - >-
     G170 MERGED 2026-12-08 as smith #109 (fdf10a9), unreleased; aging told (157), PXReprise (212), QuantProject (127). An agent reading numbers was never told of dataset_restrictions or run_exclusions (91 datasets and 3
     runs on aging's catalog), which filter nothing (D19's class). Found from QuantProject 126 (DEF-TMT-LAYOUT v3.47: in 19
     TMT deposits age follows the channel; aging flagged them, 20 records with one reason that gives the terms). Built as
@@ -1419,8 +1432,10 @@ gaps:
     only (`count_mismatch`, G93), never a metric. Next: measure both rules over every served search, per release, before
     choosing; change it in 1.0.0's re-ingest path, keeping `IngestRules.Python0320` as it is so parity holds.
   - >-
-    G149 BUILDING 2026-12-08: branch datarepo/reader-fixes. 21 stored deposits (18 served), and every new one, have no PSM,
-    peptide or protein-group count and no ID rate in metrics.
+    G149 IN REVIEW 2026-12-08: smith #112 (datarepo/filter-counts). 21 stored deposits (18 served), and every new one, have no PSM,
+    peptide or protein-group count and no ID rate in metrics; the build now files them under v2, with metrics.definition_version.
+    In a folder catalog metrics and definitions are copied, not views (12 MB, 2 s over 303 bundles). When it merges, tell PXReprise
+    (PXR-R84, our 167) and aging.
     G149 NEW 2026-11-21: the 1% definitions' v2 under option A (our 145, PXR-R77; QuantProject and PXReprise chose A). Ours:
     (1) MCP `DescribeDefinition` (`CatalogServer.cs:703-723`) returns the newest version's text for every number, sorted as
     a string; answer per version and sort numerically; (2) the catalog adds `definition_version` to `metrics`, derived at
