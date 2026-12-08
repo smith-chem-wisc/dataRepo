@@ -1340,6 +1340,8 @@ gaps:
     operator_sdrf. PXReprise merges #72 on green; a release is the user's call, then PXReprise re-ingests the ten. Close
     when #72 merges (move board #16 to Shipped).
   - >-
+    G156 BUILT 2026-12-08: branch datarepo/empty-channels (worktree E:/GitClones/PXReprise-dataRepo-reader), stacked on smith #113, not
+    pushed. Open its PR after #113 merges. 18 of the 21 served findings count empty channels alone; the build leaves those out too.
     G156 NEW 2026-11-26: the finding `isobaric_channels_not_in_sdrf` counts channels the design marks `empty`, and says
     they "sit on the design's own sample", which they do not: they have no sample (PXD077152: all 240 of the 432 flagged
     are empty). Correcting the text changes the finding rows of every isobaric bundle with an empty channel, so it rides
