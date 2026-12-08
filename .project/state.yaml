@@ -1154,7 +1154,7 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
-    G173 CONFIRMED 2026-12-08 by QuantProject (live; a thread message follows): the label-free peptide model does not hold its error
+    G173 CONFIRMED 2026-12-08 by QuantProject (their 131, DATAREPO-108 answered; our warning is built on G171's branch, as p_values_too_small): the label-free peptide model does not hold its error
     rate. On 633 random splits of 42 label-free deposits, p < 0.05 in 10.6% (should be 5%) and p < 0.01 in 5.1% (1%). Finite priors
     fail too (10.9%), so EVERY label-free peptide_mixed_model row is affected: 95% of the 488,067 label-free rows with a p-value, in all
     20 datasets. moderated_t rows hold. MSstats's method holds on the same splits (5.0%, 1.1%). The fix is the user's to rule, in
@@ -1184,8 +1184,8 @@ gaps:
     a modified form like any other. To decide once it is in a release: store it (a column of precursors, NULL without the file)
     and say so beside DIA ptm_sites.
   - >-
-    G171 BUILDING 2026-12-08: branch datarepo/reader-answers (worktree E:/GitClones/PXReprise-dataRepo-reader), stacked on
-    smith #112; open its PR after #112 merges. Found by measuring on the real catalog: describe() with no target was 171,000
+    G171 BUILT 2026-12-08: branch datarepo/reader-answers at 7646b2b (worktree E:/GitClones/PXReprise-dataRepo-reader), stacked on
+    smith #112, not pushed; 1,251 tests pass. Open its PR after #112 merges (rebase it on upstream/master first). Found by measuring on the real catalog: describe() with no target was 171,000
     characters (138,000 of them one object per dataset), past what Claude Code lets a tool return (about 25,000 tokens), so the
     first call every agent is told to make failed on aging's catalog. Now 17,000: over 25 datasets it groups them. It also
     carries G166 (2), (4), (6, describe('tables') 56,000 to 21,000), (7), (8) and (9).
