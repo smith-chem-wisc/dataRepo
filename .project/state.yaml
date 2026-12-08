@@ -1154,6 +1154,11 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G173 CONFIRMED 2026-12-08 by QuantProject (live; a thread message follows): the label-free peptide model does not hold its error
+    rate. On 633 random splits of 42 label-free deposits, p < 0.05 in 10.6% (should be 5%) and p < 0.01 in 5.1% (1%). Finite priors
+    fail too (10.9%), so EVERY label-free peptide_mixed_model row is affected: 95% of the 488,067 label-free rows with a p-value, in all
+    20 datasets. moderated_t rows hold. MSstats's method holds on the same splits (5.0%, 1.1%). The fix is the user's to rule, in
+    QuantProject's session: do not ask it here. Ours, before the release: an answer that reads differential_results says it (D19).
     G173 NEW 2026-12-08: label-free p-values look far too small (found by an outside reader of the catalog, then checked). In 21 of
     60 served analyses (20 label-free, in 12 of 20 label-free datasets, and 1 TMT) every peptide_mixed_model row has one df (792 to
     1,642,113), because the prior is infinite: every protein takes one variance. Psap in PXD002467, 3 against 3, has p = 4.7e-9 on
