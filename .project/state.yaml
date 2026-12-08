@@ -1178,6 +1178,8 @@ gaps:
     advice conflicts (catalog_id is the citation; cite a release; there is none). Told aging: PXD002467's MBR note, PXD036557's
     replicates (159). Both were right, and both are restrictions now (their S126; PXReprise is asked for PXD036557's SDRF).
   - >-
+    G172 RELATED 2026-12-08: predictSpectra (their 001) tests whether a modified peptide's elution time, against its unmodified form in
+    the same run, shows which sites are wrong. Early; they would propose a column beside ptm_sites. Nothing asked of us.
     G172 NEW 2026-12-08: MetaMorpheus #3017 (open; dia, live) will write AllDiaCoElutingModifiedForms.tsv: modified DIA forms
     that are their unmodified form's signal (co-eluting within 0.1 min, no MS1 of their own). One row per flagged precursor,
     joined to AllDiaPrecursors.tsv on File Name, Full Sequence and Precursor Charge; nothing is removed from that file. The user
