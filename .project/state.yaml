@@ -1146,6 +1146,12 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G169 NEW 2026-12-07: aging 153, DATAREPO-104 (one study, one vote; aging:DEF-AGE-EFFECT-META v1.7). BUILT in smith #108
+    (open; datarepo/study-votes, b755f86): age_effect_meta requires n_studies and study_ids, in the unreleased layer 0.8.0, so
+    G168's steps stand. Found: n_source_groups, promised in our aging 032 (2026-09-22), was never added, and as aging's 6.2
+    words it, it can never be below n_datasets (a group id belongs to one dataset). Asked aging as DATAREPO-105 (our 154);
+    default: left out until aging says what it counts.
+  - >-
     G168 UPDATE 2026-12-07: WHEN. The user to PXReprise (their G175): "i can wait. why don't you recommend an opportune moment
     when it arises." So PXReprise recommends the release, once mzLib 1.0.602 with DIFFSLOW is out (first mzLib #1636, open) and
     the batch is between groups. Do not ask the user for it. Real-data tests: rerun after each merge.
