@@ -1154,6 +1154,13 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G175 NEW 2026-12-08: the statistics rerun. The user ruled in QuantProject's session (their 132: "yes, make it the standard"):
+    MSstats's method with DEqMS's shared variances for label-free, DIA and TMT (mzLib #1648, open; diff-1.2; v3.50), then one rerun
+    after that mzLib's release. Served today: 209 stages, 40 of them with an analysis, all 40 with peptide_mixed_model p-values. No
+    column changes, so registration reads it. But #90 refuses a second stage per bundle, so branch datarepo/replace-stage adds
+    differential.register --replace (025d347). PXReprise must make the batch pass it, and clear differential_register_rc (their
+    G154). Our warning (SmallPValues) goes quiet by itself: diff-1.2 writes no peptide_mixed_model row.
+  - >-
     G173 CONFIRMED 2026-12-08 by QuantProject (their 131, DATAREPO-108 answered; our warning is built on G171's branch, as p_values_too_small): the label-free peptide model does not hold its error
     rate. On 633 random splits of 42 label-free deposits, p < 0.05 in 10.6% (should be 5%) and p < 0.01 in 5.1% (1%). Finite priors
     fail too (10.9%), so EVERY label-free peptide_mixed_model row is affected: 95% of the 488,067 label-free rows with a p-value, in all
