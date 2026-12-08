@@ -1,7 +1,7 @@
 # Our scratch data on F:, 2026-12-07
 
-PXReprise's session asked every project to free space on F:. Deleting scratch data is the user's decision. **Nothing had been
-deleted when this was written.**
+PXReprise's session asked every project to free space on F:. **The user told us to delete these ("i'd like you to delete it if
+possible"), and we did, on 2026-12-07.** The table was made before the deletion.
 
 | folder | files | GB | what it is | why it is not needed |
 |---|---:|---:|---|---|
