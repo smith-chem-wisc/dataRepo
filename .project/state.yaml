@@ -1179,7 +1179,12 @@ gaps:
     A DIA bundle has no finding that says it holds no peptide or protein quantity (the precursors_1pct text now says it).
     Also: 88 stored bundles keep a false contaminant share of 0 until re-ingested (PXR-R97 asks PXReprise to stop).
   - >-
-    G165 NEXT BUILD (F: is short of space, 2026-12-07). `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
+    G165 BUILT 2026-12-07 in smith #107 (open; datarepo/prune-store, bfe227b). Dry run on aging's store: 458 replaced bundles
+    (69.2 GB) and 502 go.annotate_groups runs (30.6 GB), 99.8 GB, of which 3.3 GB is hard-linked elsewhere, so about 96 GB
+    frees at once (the 44.9 GB of linked bundles below are nearly all ones a catalog reads). Other engines' leftovers are
+    about 0.3 GB, so they are kept. LEFT: merge; then tell aging and PXReprise. PXReprise runs it, at a driver gap; running it
+    before the release means running CI's build of master, which is the user's and aging's call. First ask PXReprise whether
+    anything of theirs names a bundle by its id. Was: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
     kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
     driver gap. A dry run by default. Keep what any catalog in F:/aging_data/repo/catalogs reads, and every bundle of a
     deposit no catalog reads. "Not read" is not enough to delete: a bundle ingested since the last publish is read by no
