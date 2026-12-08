@@ -1146,11 +1146,17 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
-    G169 NEW 2026-12-07: aging 153, DATAREPO-104 (one study, one vote; aging:DEF-AGE-EFFECT-META v1.7). BUILT in smith #108
-    (open; datarepo/study-votes, b755f86): age_effect_meta requires n_studies and study_ids, in the unreleased layer 0.8.0, so
+    G170 NEW 2026-12-07: an agent reading numbers was never told of dataset_restrictions or run_exclusions (91 datasets and 3
+    runs on aging's catalog), which filter nothing (D19's class). Found from QuantProject 126 (DEF-TMT-LAYOUT v3.47: in 19
+    TMT deposits age follows the channel; aging flags them as age_analysis restrictions whose reason gives the terms). Being
+    built: branch datarepo/restricted-datasets, datarepo_sql's restricted_datasets and excluded_runs.
+  - >-
+    G169 MERGED 2026-12-07 as smith #108 (8b5651e), unreleased: aging 153, DATAREPO-104 (one study, one vote;
+    aging:DEF-AGE-EFFECT-META v1.7), and 155, DATAREPO-106. age_effect_meta requires n_studies, study_ids and
+    n_studies_shared, in the unreleased layer 0.8.0, so
     G168's steps stand. Found: n_source_groups, promised in our aging 032 (2026-09-22), was never added, and as aging's 6.2
     words it, it can never be below n_datasets (a group id belongs to one dataset). Asked aging as DATAREPO-105 (our 154);
-    default: left out until aging says what it counts.
+    answered: dropped, for n_studies_shared. Real-data tests pass on 8b5651e (40 passed, 17 skipped).
   - >-
     G168 UPDATE 2026-12-07: WHEN. The user to PXReprise (their G175): "i can wait. why don't you recommend an opportune moment
     when it arises." So PXReprise recommends the release, once mzLib 1.0.602 with DIFFSLOW is out (first mzLib #1636, open) and
@@ -1185,12 +1191,12 @@ gaps:
     A DIA bundle has no finding that says it holds no peptide or protein quantity (the precursors_1pct text now says it).
     Also: 88 stored bundles keep a false contaminant share of 0 until re-ingested (PXR-R97 asks PXReprise to stop).
   - >-
-    G165 BUILT 2026-12-07 in smith #107 (open; datarepo/prune-store, bfe227b). Dry run on aging's store: 458 replaced bundles
+    G165 MERGED 2026-12-07 as smith #107 (0998c48), unreleased. Dry run on aging's store: 458 replaced bundles
     (69.2 GB) and 502 go.annotate_groups runs (30.6 GB), 99.8 GB, of which 3.3 GB is hard-linked elsewhere, so about 96 GB
     frees at once (the 44.9 GB of linked bundles below are nearly all ones a catalog reads). Other engines' leftovers are
-    about 0.3 GB, so they are kept. LEFT: merge; then tell aging and PXReprise. PXReprise runs it, at a driver gap; running it
-    before the release means running CI's build of master, which is the user's and aging's call. First ask PXReprise whether
-    anything of theirs names a bundle by its id. Was: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
+    about 0.3 GB, so they are kept. LEFT: run it. aging's checks are clear (their 155); PXReprise owes DATAREPO-107 (our 211:
+    the test server's own copy, and anything that names a bundle by id). PXReprise runs it, at a driver gap, on the user's word
+    in PXReprise's session. Before the release that means CI's build of master. Was: `datarepo prune` (aging 147, DATAREPO-93; their user's D251: GO runs and superseded bundles that no
     kept catalog reads, about 55 GB). Answered yes in our aging 148; not built, no date, after (c). PXReprise runs it, at a
     driver gap. A dry run by default. Keep what any catalog in F:/aging_data/repo/catalogs reads, and every bundle of a
     deposit no catalog reads. "Not read" is not enough to delete: a bundle ingested since the last publish is read by no
