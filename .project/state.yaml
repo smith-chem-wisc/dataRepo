@@ -1149,7 +1149,7 @@ gaps:
     G170 NEW 2026-12-07: an agent reading numbers was never told of dataset_restrictions or run_exclusions (91 datasets and 3
     runs on aging's catalog), which filter nothing (D19's class). Found from QuantProject 126 (DEF-TMT-LAYOUT v3.47: in 19
     TMT deposits age follows the channel; aging flags them as age_analysis restrictions whose reason gives the terms). Being
-    built: branch datarepo/restricted-datasets, datarepo_sql's restricted_datasets and excluded_runs.
+    built: smith #109 (open; b29105b), datarepo_sql's restricted_datasets and excluded_runs.
   - >-
     G169 MERGED 2026-12-07 as smith #108 (8b5651e), unreleased: aging 153, DATAREPO-104 (one study, one vote;
     aging:DEF-AGE-EFFECT-META v1.7), and 155, DATAREPO-106. age_effect_meta requires n_studies, study_ids and
