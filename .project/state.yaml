@@ -1342,8 +1342,7 @@ gaps:
     operator_sdrf. PXReprise merges #72 on green; a release is the user's call, then PXReprise re-ingests the ten. Close
     when #72 merges (move board #16 to Shipped).
   - >-
-    G156 MERGED 2026-12-08 as smith #115 (def3bb5), unreleased, with G174 (i) and (l); PXReprise told (219), aging to be told in our next
-    message. 18 of the 21 served findings count empty channels alone; the build leaves those out too.
+    G156 MERGED 2026-12-08 as smith #115 (def3bb5), unreleased, with G174 (i) and (l); PXReprise told (219), aging (162). 18 of the 21 served findings count empty channels alone; the build leaves those out too.
     G156 NEW 2026-11-26: the finding `isobaric_channels_not_in_sdrf` counts channels the design marks `empty`, and says
     they "sit on the design's own sample", which they do not: they have no sample (PXD077152: all 240 of the 432 flagged
     are empty). Correcting the text changes the finding rows of every isobaric bundle with an empty channel, so it rides
@@ -1543,6 +1542,9 @@ gaps:
     never come from `HashCode.Combine`, output checksum and counts by status). Our public position (#25, 131): the `ptmqtl`
     layer is added after 1.0.0, when the engine computes ptmQtl's current method.
   - >-
+    G144 ANSWERED 2026-12-08 (our aging 162): DATAREPO-91's times, read from aging's own stored runs. Pairs take seconds to 11 min a dataset
+    and up to 15 min pooled; site-trait v3 (smith #65, ptmQtl's draft) took 93 min on PXD008934. Left: #25's public comment, through
+    PXReprise. ptmQtl wrote DEF-PTM-PAIR v4 and D96 today (a site seen modified in 3 spectra); our engines compute v3 until they build it.
     G144 UPDATED 2026-11-23 (close): ptmQtl's #50 and #55 (`ptmqtl/run-depth`, DEF-PTM-PAIR v3) are both merged, so the v3
     timing below is unblocked.
     G144 UPDATED 2026-11-23: answered in part in our aging 142 (the availability table) and 143 (a correction: ptmQtl's 069
