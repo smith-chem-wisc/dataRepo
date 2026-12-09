@@ -1155,7 +1155,7 @@ gaps:
     (PXReprise checked 105,039 rows).
   - >-
     G175 OUR HALF MERGED 2026-12-08 as smith #119 (2d3a03e), unreleased: differential.register --replace. PXReprise asked for the
-    batch's half (DATAREPO-109, our 220; merge notice 221). Waits on that, on mzLib #1648's release and on ours.
+    batch's half (DATAREPO-109, our 220; merge notice 221), and it took it (its 222: its G183, in the release with #119). Waits on that, on mzLib #1648's release and on ours.
     G175 NEW 2026-12-08: the statistics rerun. The user ruled in QuantProject's session (their 132: "yes, make it the standard"):
     MSstats's method with DEqMS's shared variances for label-free, DIA and TMT (mzLib #1648, open; diff-1.2; v3.50), then one rerun
     after that mzLib's release. Served today: 209 stages, 40 of them with an analysis, all 40 with peptide_mixed_model p-values. No
@@ -1187,6 +1187,10 @@ gaps:
     advice conflicts (catalog_id is the citation; cite a release; there is none). Told aging: PXD002467's MBR note, PXD036557's
     replicates (159). Both were right, and both are restrictions now (their S126; PXReprise is asked for PXD036557's SDRF).
   - >-
+    G172 RELATED, LATER 2026-12-08: predictSpectra's 002 and 003 post the list by modification class (003 replaces 002's numbers;
+    read E:/CodeReview/predictSpectra/results/M2_elution/README.md, do not copy them). Nothing asked of us. 003 reports the user agreed
+    to take several modifications out of the agingPTM XML; PXReprise and aging hold that list. So sites already served may come from
+    a class a later search drops: ask PXReprise for the list before saying anything about it on ptm_sites.
     G172 RELATED 2026-12-08: predictSpectra (their 001) tests whether a modified peptide's elution time, against its unmodified form in
     the same run, shows which sites are wrong. Early; they would propose a column beside ptm_sites. Nothing asked of us.
     G172 NEW 2026-12-08: MetaMorpheus #3017 (open; dia, live) will write AllDiaCoElutingModifiedForms.tsv: modified DIA forms
