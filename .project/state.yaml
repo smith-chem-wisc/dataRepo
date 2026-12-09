@@ -1154,6 +1154,8 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G175 RELATED 2026-12-08: QuantProject 133, DEF-DIFF-SET v2 (v3.51; the user's ruling there): set-level tests use one value per
+    sample. No set result is written yet, so nothing to do. When we plan a set table, keep SetTestReport.md with its rows.
     G175 OUR HALF MERGED 2026-12-08 as smith #119 (2d3a03e), unreleased: differential.register --replace. PXReprise asked for the
     batch's half (DATAREPO-109, our 220; merge notice 221), and it took it (its 222: its G183, in the release with #119). Waits on that, on mzLib #1648's release and on ours.
     G175 NEW 2026-12-08: the statistics rerun. The user ruled in QuantProject's session (their 132: "yes, make it the standard"):
@@ -1218,7 +1220,7 @@ gaps:
     answered: dropped, for n_studies_shared. Real-data tests pass on 8b5651e (40 passed, 17 skipped).
   - >-
     G168 UPDATE 2026-12-07: WHEN. The user to PXReprise (their G175): "i can wait. why don't you recommend an opportune moment
-    when it arises." So PXReprise recommends the release, once mzLib 1.0.602 with DIFFSLOW is out (first mzLib #1636, open) and
+    when it arises." So PXReprise recommends the release, once mzLib 1.0.602 with DIFFSLOW is out (first mzLib #1636: closed, checked 2026-12-08; #1648 is the open one) and
     the batch is between groups. Do not ask the user for it. Real-data tests: rerun after each merge.
     G168 NEW 2026-12-07: what aging must do at the next release, in order (our aging 151, PXReprise 209; the user: "be sure you
     give aging clear instructions. i likely won't remember"). aging's layer moves to 0.8.0, and --study-latest takes the newest
@@ -1585,14 +1587,8 @@ gaps:
     with an isoform file; 32 target sets, 42 files); GO's member table in the GO layer; the GO layer at 0.x with today's
     tables and the mzLib #1497 shape as its 1.0.0; `trait_effects`/`ptm_pairs` out of the core, the engines idle.
   - >-
-    G142 NEW 2026-11-17 (UPDATED 2026-12-02: 13 Python-era and old-dotnet/ traps moved word for word to
-    .project/claude-md-archive_python-era.md, 61 -> 56.5 KB with two new traps; the rest is still owed): CLAUDE.md is about 58 KB against its 25 KB budget, and it loads into every turn. At the 2026-11-17 close
-    its dated pick-up block (40 KB) and RESUME's 40 stacked status sections moved word for word to
-    `.project/status-log_2026-09-19_to_2026-11-17.md`. What is left is the "Things that will bite you here" list, about 51 KB of
-    standing rules. Consolidate it in a working session, not a close: retire the Python-era traps (pyMzLib windows, `build_tables.py`,
-    editable installs, `INGESTER_VERSION`), re-point paths that moved to smith-chem-wisc/PXReprise (`dotnet/src/DataRepo.*` ->
-    `src/PXReprise.*`), and shorten the incident stories to the rule each one taught. Move removed text word for word to a log;
-    do not delete it.
+    G142 MOSTLY DONE 2026-12-08: CLAUDE.md is 23 KB, inside its 25 KB budget; 88 traps moved word for word to design/TRAPS.md. Left, and
+    not urgent: in TRAPS.md, retire the Python-era traps and re-point paths that moved to smith-chem-wisc/PXReprise.
   - >-
     G141 NEW 2026-11-17: D63's item 10 (every sample sheet kept and labelled beside the bundle) is unblocked: sdrf 039 answered
     SDRF-D14/D15 and pride 008 answered PRIDE-D1. sdrf: with an input SDRF (MetaMorpheus 1.1.14 `InputSdrfPath`) the search's
