@@ -17,6 +17,13 @@ can be retired. No mzLib release carries either yet (1.0.591 is latest).
 after the PRs shipped in **mzLib 1.0.592** / pyMzLib 0.2.0. The branches remain on `origin`
 (trishorts/mzLib). No worktree is active.
 
+## Retired 2026-12-10 (the user's workspace cleanup)
+
+Removed with `git worktree remove` (no `--force`), each clean with nothing unpushed; every branch stays on its remote:
+`code/_wt_ptmqtl`, `code/_wt_141`, `code/_wt_tmt`, `code/_wt_142`, `code/_wt_150`, `code/_wt_mzlib_sumo` (smith mzLib#1432
+merged 2026-10-08) and `E:\GitClones\PXReprise-dataRepo-tut` (smith #53). Still here: `code/_wt_ai` and
+`code/_wt_ai_contrib` (unmerged). The rows below are the history.
+
 ## Active since 2026-10-06
 
 | repo | worktree | branch | base clone | pinned commit |

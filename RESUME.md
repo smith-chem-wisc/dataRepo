@@ -2,11 +2,11 @@
 
 <!-- BEGIN GENERATED -- render_resume.py owns this block; edit state.yaml, not here -->
 
-**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-08
+**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-10
 
 | | |
 |---|---|
-| Commits | 1248 |
+| Commits | 1250 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
 | Locked decisions | 82 |
 | Open gaps | 173 |
@@ -16,14 +16,8 @@
 
 | Worktree | Branch | HEAD | Pin | Status |
 |---|---|---|---|---|
-| `code/_wt_ptmqtl` | feat/ptmqtl-engine | `ec584c73` | `ec584c73` | at pin |
-| `code/_wt_141` | feat/1.4.1 | `e41c4af8` | `e41c4af` | at pin |
-| `code/_wt_tmt` | feat/tmt | `9e18c4dc` | `9e18c4d` | at pin |
-| `code/_wt_142` | feat/1.4.2 | `3447228b` | `3447228` | at pin |
-| `code/_wt_150` | feat/1.5.0 | `91901d0a` | `91901d0` | at pin |
 | `code/_wt_ai` | feat/ai-contributions-v2 | `e5918297` | `e591829` | at pin |
 | `code/_wt_ai_contrib` | feat/ai-contributions | `1db8a535` | `1db8a535` | at pin |
-| `code/_wt_mzlib_sumo` | fix/sumo-remnant-target-lysine | `6974a4d4` | `6974a4d4` | at pin |
 
 <!-- END GENERATED -->
 
@@ -72,8 +66,10 @@ with age.
   - `gh pr view 120 --repo smith-chem-wisc/PXReprise`: PXReprise's, dropping some modifications from the agingPTM database.
     Later searches may lose sites we serve now (G172's note).
 - **Held by the user, do not re-raise:** U32 (keeping the databases), U38.
-- **For the user, whose call deleting is:** old worktrees `code/_wt_ptmqtl`, `_wt_141`, `_wt_142`, `_wt_tmt`, `_wt_150`,
-  `_wt_mzlib_sumo`, and `E:\GitClones\PXReprise-dataRepo-tut`. They are small now.
+- **Workspace cleaned 2026-12-10 at the user's request:** the old worktrees `code/_wt_ptmqtl`, `_wt_141`, `_wt_142`, `_wt_tmt`,
+  `_wt_150`, `_wt_mzlib_sumo` and `E:\GitClones\PXReprise-dataRepo-tut` are removed (branches kept), as are 11,939 `datarepo-*`
+  test leftovers in `%TEMP%`. Kept: `code/_wt_ai`, `code/_wt_ai_contrib` (unmerged), and `F:\datarepo_scratch_150\stranger`
+  (10 MB, G137's evidence).
 - **Pick up at:**
   1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 133, predictSpectra 003. Our last:
      PXReprise 221, aging 162.

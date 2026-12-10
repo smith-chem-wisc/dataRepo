@@ -3135,38 +3135,11 @@ skip_log:
       were not read (their aging mirrors were committed unread, identical to aging's copies).
 
 repos:  # PR D and PR E worktrees retired 2026-09-24: both merged, in mzLib 1.0.592
-  - name: dataRepo
-    worktree: code/_wt_ptmqtl
-    branch: feat/ptmqtl-engine
-    base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
-    pinned: ec584c73be1e962d96537bac74cede50ae712cac
-  - name: dataRepo
-    worktree: code/_wt_141
-    branch: feat/1.4.1
-    base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
-    # Merged (via feat/tmt, cb73f74) and released as 1.4.1 on 2026-11-01; can be retired.
-    pinned: e41c4af
-  - name: dataRepo
-    worktree: code/_wt_tmt
-    branch: feat/tmt
-    base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
-    # Merged as cb73f74 and released in 1.4.1 on 2026-11-01; can be retired.
-    pinned: 9e18c4d
-  - name: dataRepo
-    worktree: code/_wt_142
-    branch: feat/1.4.2
-    base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
-    # 1.4.2 (DEF-TMT v3.22, #2941 finding and verdict, matched_ion descriptions). Merged as 1248c17 and released
-    # 2026-11-03 (tag v1.4.2); can be retired.
-    pinned: 3447228
-  - name: dataRepo
-    worktree: code/_wt_150
-    branch: feat/1.5.0
-    base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
-    # 1.5.0, built, measured and release-prepped (CHANGELOG undated; tutorial 88a2166ec0d33563); NOT merged or released.
-    # Since PXReprise#4 (2026-11-13) the code lives in smith-chem-wisc/PXReprise. Checked 2026-11-17: every code commit of this
-    # branch is on PXReprise master (G136). Never released as 1.5.0: its content ships in PXReprise 1.0.0 (D74).
-    pinned: 91901d0
+  # Retired 2026-12-10 at the user's request (workspace cleanup), each clean with nothing unpushed, branches kept on
+  # their remotes: code/_wt_ptmqtl (feat/ptmqtl-engine ec584c7), _wt_141 (feat/1.4.1 e41c4af), _wt_tmt (feat/tmt
+  # 9e18c4d), _wt_142 (feat/1.4.2 3447228), _wt_150 (feat/1.5.0 91901d0), _wt_mzlib_sumo (mzLib
+  # fix/sumo-remnant-target-lysine 6974a4d, smith mzLib#1432 merged 2026-10-08), and E:/GitClones/PXReprise-dataRepo-tut
+  # (datarepo/tutorial-one-release 42bded4, smith #53).
   - name: dataRepo
     worktree: code/_wt_ai
     branch: feat/ai-contributions-v2
@@ -3180,12 +3153,6 @@ repos:  # PR D and PR E worktrees retired 2026-09-24: both merged, in mzLib 1.0.
     base_clone: "E:/CodeReview/dataRepo (origin = smith-chem-wisc/dataRepo)"
     # Built by PXReprise on our repo for our review (PXReprise 064, PXR-R37..R39; unanswered). Not merged.
     pinned: 1db8a53584a361346930af98bd473f338319ef85
-  - name: mzLib
-    worktree: code/_wt_mzlib_sumo
-    branch: fix/sumo-remnant-target-lysine
-    base_clone: "E:/GitClones/mzLib (origin = trishorts/mzLib)"
-    pinned: 6974a4d4cede89b84a1409411593e391ecbd252a
-    pr: "https://github.com/smith-chem-wisc/mzLib/pull/1432"
 
 github:
   remote: "https://github.com/smith-chem-wisc/dataRepo"
