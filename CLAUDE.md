@@ -74,7 +74,8 @@ This folder is a `/project`-managed research project. **You are de facto working
 - **An unexpected number from `threads.py new` means the peer posted since you last looked**
   (sdrf 021 came back when 019 was expected; 019/020 had already built what we were about to ask
   for). Read the new messages before writing. Never hand-edit a template's `reply_to_digest`.
-- **After editing `.project/state.yaml`, parse it:** `python -c "import yaml;yaml.safe_load(open('.project/state.yaml',encoding='utf-8'))"`. A broken file makes render_resume silently count 0 gaps. It happened on 2026-09-19.
+- **After editing `.project/state.yaml`, parse it:** `python -c "import yaml;yaml.safe_load(open('.project/state.yaml',encoding='utf-8'))"`. A broken file makes render_resume silently count 0 gaps. It happened on 2026-09-19. Likewise "Commits | 0" in the
+  rendered block means its git call timed out (git on E: took 22 s for `rev-list --count` on 2026-12-10): render again.
 - **Since the C# port, a schema edit regenerates `SchemaDocs.g.cs` (SchemaGen) and `docs/schema/` (`tools/build_docs.py`)
   ONLY.** `tools/build_tables.py` rewrites the FROZEN Python's `_tables.py`/`_schema_docs.py` at the new schema version:
   revert its output (1.4.2). A changed column description also fails `McpParityTests` (they compare against 0.32.0's
