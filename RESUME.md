@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Commits | 1256 |
+| Commits | 1261 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
 | Locked decisions | 82 |
 | Open gaps | 176 |
@@ -33,8 +33,8 @@ with age.
 
 - **No peer is owed an answer.** DATAREPO-M1 (G177) was answered in our 136 (12-13), **proposed, not built**: the bundle keeps
   `sources/QuantificationMethods.md`, the catalog derives a `quantification_methods` table from it, and every `sql` answer that
-  reads `quant_values` names that table. **Built as smith #127** (open, In review on board #16; branch
-  `datarepo/quantification-methods` in `E:\GitClones\PXReprise-dataRepo-reader`). Nothing waits on the user but its merge.
+  reads `quant_values` names that table. **Built and merged as smith #127** (12-13, `0d1c811`, Shipped on board #16);
+  QuantProject (137) and PXReprise (223) told. Nothing of ours is open on GitHub.
 - **Merged upstream 12-12, in no release yet** (MetaMorpheus 1.1.16 and mzLib 1.0.601 are the latest): MetaMorpheus #3019
   (`QuantificationMethods.md`, G177), #3028 (DIA tables list decoys by default, G178 NEW), #3009, #3015 and #3017 (G172), and
   mzLib #1639 (DIA occupancy: G164, D80, D82). Build G177 and G178 before the engine moves to a MetaMorpheus release that
@@ -42,7 +42,7 @@ with age.
 - **Code:** smith-chem-wisc/PXReprise, worked on in `E:\GitClones\PXReprise-dataRepo` (on master `2d3a03e`, smith #119).
   The worktree `E:\GitClones\PXReprise-dataRepo-reader` is free for the next change: branch `datarepo/<topic>` from
   `upstream/master`. Build output was deleted on 12-08, so the first build is slower.
-- **The latest release is PXReprise 1.1.0 (checked 12-10).** Thirteen PRs of ours have merged since, all unreleased: catalog
+- **The latest release is PXReprise 1.1.0 (checked 12-13).** Fourteen PRs of ours have merged since, all unreleased: catalog
   format 19, schema 0.0.19, ingest path `cs-1.7.0`, aging study layer 0.8.0.
 
 | smith PR | what it does |
@@ -55,6 +55,7 @@ with age.
 | #109, #113 | an agent is told of restricted datasets (G170) and of p-values that are too small (G171, G173) |
 | #111, #112, #115 | mzLib #1632's columns (G159); 1% counts for MetaMorpheus 1.1.15+ (G149); empty TMT channels (G156) |
 | #119 | `differential.register --replace`, for the statistics rerun (G175) |
+| #127 | a search's `QuantificationMethods.md` kept in the bundle and served as `quantification_methods` (G177, DATAREPO-M1) |
 
 - **The release waits, by the user's choice. Do not ask for it.** PXReprise recommends the moment: once mzLib 1.0.602 is
   out and the batch is between groups.
@@ -84,9 +85,8 @@ with age.
   `code/_wt_ai`, `code/_wt_ai_contrib` (unmerged), and `F:\datarepo_scratch_150\stranger` (10 MB, G137's evidence).
 - **Pick up at:**
   1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 135, dia 016, pride 009,
-     predictSpectra 003. Our last: QuantProject 136, PXReprise 221, aging 162.
-  2. **#127 (G177):** read its CI and codecov; when the user merges it, do the after-merge steps and tell QuantProject (our 136
-     promised it) and PXReprise. Then **G178**: decoy quantities stay, as DDA's already do (measured 12-13: 4,972,971 decoy
+     predictSpectra 003. Our last: QuantProject 137, PXReprise 223, aging 162.
+  2. **G178** (asked of the user 12-13, no answer yet: ask again): decoy quantities stay, as DDA's already do (measured 12-13: 4,972,971 decoy
      protein-group rows served); say so in `quant_values`' description and fix PrecursorsOnePercentDoc.
   3. `gh release list --repo smith-chem-wisc/PXReprise`: if it is past 1.1.0, do the release steps above that remain.
   4. With nothing new, build **G174 (k)**: take ticket ids and long history out of the catalog's column descriptions.

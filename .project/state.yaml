@@ -1169,6 +1169,8 @@ gaps:
     Proposed: a sentence in QuantValue's description (schema 0.0.19 is unreleased; regenerate SchemaDocs.g.cs and docs/schema;
     mask the new text in McpParityTests), plus PrecursorsOnePercentDoc's "the search writes no row that fails".
   - >-
+    G177 MERGED 2026-12-13 (0d1c811, unreleased; Shipped on board #16). QuantProject told (our 137), PXReprise told (223).
+    After the merge: RealData 40 passed, 17 skipped (as 12-08); master CI, datarepo-binaries and pages green on 0d1c811.
     G177 BUILT 2026-12-13 as smith-chem-wisc/PXReprise#127 (branch datarepo/quantification-methods, 190b80c; open, on board #16 In
     review), as our 136 proposed it. New: Sources/QuantificationMethods.cs (Keep, in the DDA ingest under IngestRules.Current
     and in the DIA ingest), CatalogQuantificationMethods.cs (table, doc, QuantificationMethodsMean), the pointer in AddRulings
