@@ -2,14 +2,14 @@
 
 <!-- BEGIN GENERATED -- render_resume.py owns this block; edit state.yaml, not here -->
 
-**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-10
+**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-13
 
 | | |
 |---|---|
-| Commits | 1251 |
+| Commits | 1256 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
 | Locked decisions | 82 |
-| Open gaps | 175 |
+| Open gaps | 176 |
 | Gate items skipped | 5 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -29,11 +29,15 @@ reanalyses. The results cover search, quant, provenance, design and organelle an
 use it, but AI agents are the main users. The question it serves is how organelle proteomes change
 with age.
 
-## Where it stands (2026-12-10)
+## Where it stands (2026-12-13, mid-session; the 12-10 text below still holds unless this says otherwise)
 
-- **One peer is owed an answer: QuantProject 134 asks DATAREPO-M1 (G177).** MetaMorpheus #3019 (open) will write
-  `QuantificationMethods.md` beside every search's quantities. QuantProject asks where we will keep and serve it, and whether
-  a query of a deposit's quantities can point to it. Nothing of ours is open on GitHub and nothing waits on the user.
+- **No peer is owed an answer.** DATAREPO-M1 (G177) was answered in our 136 (12-13), **proposed, not built**: the bundle keeps
+  `sources/QuantificationMethods.md`, the catalog derives a `quantification_methods` table from it, and every `sql` answer that
+  reads `quant_values` names that table. Nothing of ours is open on GitHub and nothing waits on the user.
+- **Merged upstream 12-12, in no release yet** (MetaMorpheus 1.1.16 and mzLib 1.0.601 are the latest): MetaMorpheus #3019
+  (`QuantificationMethods.md`, G177), #3028 (DIA tables list decoys by default, G178 NEW), #3009, #3015 and #3017 (G172), and
+  mzLib #1639 (DIA occupancy: G164, D80, D82). Build G177 and G178 before the engine moves to a MetaMorpheus release that
+  carries them.
 - **Code:** smith-chem-wisc/PXReprise, worked on in `E:\GitClones\PXReprise-dataRepo` (on master `2d3a03e`, smith #119).
   The worktree `E:\GitClones\PXReprise-dataRepo-reader` is free for the next change: branch `datarepo/<topic>` from
   `upstream/master`. Build output was deleted on 12-08, so the first build is slower.
@@ -78,11 +82,10 @@ with age.
   `code/PINNED.md`), as are 11,939 `datarepo-*` test leftovers in `%TEMP%`. Our tests leak those folders: G176. Kept:
   `code/_wt_ai`, `code/_wt_ai_contrib` (unmerged), and `F:\datarepo_scratch_150\stranger` (10 MB, G137's evidence).
 - **Pick up at:**
-  1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 134, predictSpectra 003. Our last:
-     PXReprise 221, aging 162.
-  2. Answer QuantProject 134's DATAREPO-M1 (G177). Read
-     `design/threads/QuantProject/134_QuantProject_2026-12-09.md` and MetaMorpheus #3019's diff first. Answer with what we
-     would build, marked "proposed" until it is in the schema. Send with `.project/tools/send_thread.py`.
+  1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 135, dia 016, pride 009,
+     predictSpectra 003. Our last: QuantProject 136, PXReprise 221, aging 162.
+  2. Build **G177** as our 136 proposed it (one `datarepo/` PR), then **G178** (DIA decoy quantities). Tell QuantProject and
+     PXReprise when each merges. Fast-forward the clone first (it was 18 behind on 12-13).
   3. `gh release list --repo smith-chem-wisc/PXReprise`: if it is past 1.1.0, do the release steps above that remain.
   4. With nothing new, build **G174 (k)**: take ticket ids and long history out of the catalog's column descriptions.
      `SchemaContract.IsPython0320` gates any text McpParityTests compares. Then G174 (j) (DEF-DIFF-ABUNDANCE's text), once

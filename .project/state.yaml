@@ -1154,6 +1154,22 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G178 NEW 2026-12-13: MetaMorpheus #3028 (merged 12-12, unreleased; dia 016) makes the DIA task's three tables list the decoys
+    that pass, labelled D, by default (DiaLibrarySearchTaskParameters.WriteDecoys = false gives the old tables). Read 12-13:
+    precursors stores target_decoy per row and precursors_1pct, peptidoforms_1pct and protein_groups_1pct keep targets only, so
+    the 1% views and counts hold. But Dia.Read adds a quant_values row for every quantified precursor, decoys included, so
+    decoy quantities would be served beside targets'; and PrecursorsOnePercentDoc says the search writes no row that fails.
+    Default: keep decoy rows in precursors (as DDA keeps decoy PSMs), load no decoy quantity into quant_values, add a catalog
+    check, fix the doc. Check first what DDA's protein-group quant does with decoy groups (Quant.cs TargetDecoy). Build before
+    the engine moves to a MetaMorpheus release carrying #3028, or confirm PXReprise sets WriteDecoys = false.
+  - >-
+    G177 ANSWERED 2026-12-13 in our 136 (proposed, not built): ingest copies the file into the bundle as
+    sources/QuantificationMethods.md (role quantification_methods; a "Not quantified" file too); the catalog derives a table
+    quantification_methods (dataset_id, text verbatim, sha256) from it at build (D32: no bundle column, no re-ingest), in
+    catalog format 19 (unreleased); every sql answer that reads quant_values names the table when it has rows (AddRulings in
+    CatalogServer.Rulings.cs, D19), and describe on quant_values names it. #3019 merged 12-12 (368de97f); file written to
+    Parameters.OutputFolder, the folder ingest reads results.txt from. Build before the engine moves to the first MetaMorpheus
+    release carrying #3019 (1.1.16 does not). Measure the answer's size on aging's catalog.
     G177 NEW 2026-12-10: QuantProject 134 asks DATAREPO-M1 (unanswered at the 12-10 close). MetaMorpheus #3019 (open) will
     write QuantificationMethods.md in the search task's folder (04_search/mm/Task<n>SearchTask/), beside AllQuantified*.tsv or
     the TMT tables, from the settings the search used; PXReprise hands it to us with the search. They ask where we keep and
