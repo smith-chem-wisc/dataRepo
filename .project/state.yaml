@@ -1154,6 +1154,15 @@ gaps:
     under D75 (no re-ingest). Build before the engine moves to a MetaMorpheus carrying #3009; 1.1.16 fills neither
     (PXReprise checked 105,039 rows).
   - >-
+    G178 BUILT 2026-12-13 as smith-chem-wisc/PXReprise#128 (branch datarepo/decoy-quantities, e42fb63; open, board #16 In review),
+    on the user's word ("yes start on that"). The real defect was the reconciliation: dia_precursors and dia_precursors_run counted
+    decoy rows against results.txt, which counts targets and contaminants, so every DIA search from a MetaMorpheus with #3028 would
+    show a false count_mismatch. Now Dia.Reading.NotDecoyPrecursorCount / NotDecoyRowsPerRun; notes gain decoy_precursors when > 0.
+    Decoys kept as DDA keeps them (measured on aging's 1.1.0 catalog: proteins 4,446,708 DECOY_ rows of 9,058,802; protein_index
+    64,829 of 129,644, already documented there; decoy quantities only on protein groups in DDA, e.g. PXD001054: 1,944 of
+    20,678 protein-group rows, no decoy peptidoform quantity). Descriptions in schema 0.0.19: QuantValue (two sentences, masked in
+    McpParityTests), Precursor, PrecursorsOnePercentDoc. Tests: DiaIngestTests.Decoys.cs (fixture plus #3028-style decoy rows);
+    Data 1,273 passed; Seam 6 unchanged; patch coverage 14/14. On merge: tell PXReprise (it touches ingest) and dia.
     G178 NEW 2026-12-13: MetaMorpheus #3028 (merged 12-12, unreleased; dia 016) makes the DIA task's three tables list the decoys
     that pass, labelled D, by default (DiaLibrarySearchTaskParameters.WriteDecoys = false gives the old tables). Read 12-13:
     precursors stores target_decoy per row and precursors_1pct, peptidoforms_1pct and protein_groups_1pct keep targets only, so

@@ -34,7 +34,8 @@ with age.
 - **No peer is owed an answer.** DATAREPO-M1 (G177) was answered in our 136 (12-13), **proposed, not built**: the bundle keeps
   `sources/QuantificationMethods.md`, the catalog derives a `quantification_methods` table from it, and every `sql` answer that
   reads `quant_values` names that table. **Built and merged as smith #127** (12-13, `0d1c811`, Shipped on board #16);
-  QuantProject (137) and PXReprise (223) told. Nothing of ours is open on GitHub.
+  QuantProject (137) and PXReprise (223) told. **G178 built as smith #128** (open, In review): the DIA reconciliation leaves
+  decoys out, decoys are kept as DDA's are, and `quant_values` says so.
 - **Merged upstream 12-12, in no release yet** (MetaMorpheus 1.1.16 and mzLib 1.0.601 are the latest): MetaMorpheus #3019
   (`QuantificationMethods.md`, G177), #3028 (DIA tables list decoys by default, G178 NEW), #3009, #3015 and #3017 (G172), and
   mzLib #1639 (DIA occupancy: G164, D80, D82). Build G177 and G178 before the engine moves to a MetaMorpheus release that
@@ -86,8 +87,7 @@ with age.
 - **Pick up at:**
   1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 135, dia 016, pride 009,
      predictSpectra 003. Our last: QuantProject 137, PXReprise 223, aging 162.
-  2. **G178** (asked of the user 12-13, no answer yet: ask again): decoy quantities stay, as DDA's already do (measured 12-13: 4,972,971 decoy
-     protein-group rows served); say so in `quant_values`' description and fix PrecursorsOnePercentDoc.
+  2. **#128 (G178):** read its CI and codecov; when the user merges it, do the after-merge steps and tell PXReprise and dia.
   3. `gh release list --repo smith-chem-wisc/PXReprise`: if it is past 1.1.0, do the release steps above that remain.
   4. With nothing new, build **G174 (k)**: take ticket ids and long history out of the catalog's column descriptions.
      `SchemaContract.IsPython0320` gates any text McpParityTests compares. Then G174 (j) (DEF-DIFF-ABUNDANCE's text), once
