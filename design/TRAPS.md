@@ -356,6 +356,19 @@ Traps true only of the frozen Python 0.32.0 and the old `dotnet/` tree here are 
   release and `--keep` could prune it. Fixed on `feat/ai-contributions-v2` (`647a2b7`); 1.5.0 still has it.
 - **Clone PXReprise with `git clone -c core.longpaths=true` on Windows.** A test fixture's path is about 140 characters, so
   a clone into a deep folder fails with "Filename too long".
+- **The served catalog already holds decoys; measure DDA before deciding what to do with decoys anywhere.** On aging's
+  catalog (datarepo 1.1.0, 281 bundles, 2026-12-13), `quant_values` holds 4,972,971 quantities of decoy protein groups in 172
+  datasets. Peptidoform quantities hold none (FlashLFQ is handed target PSMs only). About half of `proteins` and of
+  `protein_index` are `DECOY_` accessions with no accepted evidence, as `protein_index`'s description says. A first plan for
+  G178 would have dropped DIA's decoy quantities and made the two acquisitions differ (D83).
+- **A DIA table that lists decoys moves every count compared with results.txt.** results.txt's headline and per-run lines count
+  targets and contaminants only (dia 016). From MetaMorpheus #3028 the tables also list the decoys that pass, so a count of
+  rows is not results.txt's count. `Dia.Reading.NotDecoy*` are the counts to reconcile (#128).
+- **The `datarepo` MCP `sql` tool's 30 s limit stops a join of `quant_values` with `peptidoforms`, even with a dataset filter
+  in the outer WHERE.** Put `WHERE dataset_id = '...'` inside each CTE (`quant_values`, `peptidoforms`, `protein_groups`)
+  and join the CTEs. That ran in 24 s on PXD001054.
+- **PXReprise may post the merge notice for our PR itself.** For #128 its 224 reached us, and its 055 and 453 reached dia and
+  aging, before ours was written. Read the inbox before writing a merge notice; a second one is noise.
 
 ## From the PR board's line
 

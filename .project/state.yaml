@@ -879,7 +879,30 @@ decisions:
       contains the peptide, and under a sequence variant only when the main protein does not contain it? So Protein Group is
       blank on those rows, and a count of rows is not a count of sites. The definition is QuantProject's to write (DEF-OCC-DIA,
       and mzLib #1639 before it merges). Told: QuantProject 127; dia, live.
+  - id: D83
+    date: 2026-12-13
+    text: >-
+      A DIA search's decoys are kept with their quantities, as a DDA search's are (G178, smith #128). The user, 2026-12-13: "yes
+      start on that", on the agent's recommendation. Why: aging's served catalog already holds 4,972,971 quantities of decoy
+      protein groups (172 datasets) and DECOY_ accessions as half of proteins and protein_index, so dropping DIA's would make the
+      two acquisitions differ. Every 1% view leaves decoys out. quant_values' description says decoys have quantities and how to
+      leave them out. Counts compared with results.txt leave decoys out, as results.txt does. PXReprise keeps WriteDecoys on (224).
 gaps:
+  - >-
+    G179 NEW 2026-12-13: go 034 (answers GO-D14; read, not acted on). Four things for us:
+    (1) D69's route is unblocked (go D46: yes). In the member-table engine (go_group_members, smith PXReprise #27, not the
+    retired go.annotate_groups), read an isobaric bundle's `protein_groups` source (AllProteinGroups.tsv) where there is no
+    `protein_group_quant`, and record which file was read (`#!source_file_sha256`). CatalogGo.GoInputsOf keys on
+    protein_group_quant today. Before release, measure the 39 isobaric bundles' group counts against each results.txt and
+    send go the measurement. go's 021 tells PXReprise the same.
+    (2) go's D39 has been released since mzLib 1.0.598. The entrapment refusal (src/PXReprise.Ingest/Sources/Go.cs:61, "stays
+    until go's D39 is in a released mzLib") becomes a regression check for #!mzlib_release >= 1.0.598: no (a) row gives a go_id
+    to an entrapment entry unless it is Random_foreign_.
+    (3) go:DEF-GROUP-GO-ANNOTATION v2 and DEF-ACCESSION-GO-ANNOTATION v2 are published in go's design/DEFINITIONS.md. Copy them
+    verbatim (D40). Fixture v2: go's data/fixtures/go-view-v2-aad4426b/. A row from mzLib 1.0.598 or later is v2. PXReprise
+    1.1.0 still stamps v1 (PXR-G16).
+    (4) GO-D11 looks superseded by #27's per-file tables: ours to close.
+    Also kegg 011 (FYI): mzLib #1670 (membership v2, shuffled_entrapment, refuses v1 files) and #1667, both open.
   - >-
     G158 NEW 2026-11-29: DIA ingest, agreed with PXReprise (our 177; their D102, D105). The user, 2026-11-29: "dia should
     produce nearly the same quantitative output as lfq" (same tables and roles; DEF-DIA-* definitions, never pooled with
@@ -1789,6 +1812,8 @@ gaps:
     and a v2 artefact per database, which the catalog refuses: say so in that release's notes. logs tells us at the mzLib
     release (since 1.0.0 we call mzLib's resolver directly, not pyMzLib).
   - >-
+    G132 UNBLOCKED 2026-12-13: go 034 answers GO-D14 yes (go D46), so D69's route (read `protein_groups` where there is no
+    `protein_group_quant`) can be built, in the member-table engine. The work is G179 (1).
     G132 NEW 2026-11-11: go.annotate_groups refuses all 20 isobaric deposits (aging 136, DATAREPO-89, answered in our 137). An
     isobaric search writes its groups to AllProteinGroups.tsv (role `protein_groups`) and no AllQuantifiedProteinGroups.tsv, while
     GoEngine.cs:97 and Catalog.cs:1256 key on `protein_group_quant`. D59: handed to QuantProject (QUANTPROJECT-Q3, our 086):
