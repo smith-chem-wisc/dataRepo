@@ -33,7 +33,8 @@ with age.
 
 - **No peer is owed an answer.** DATAREPO-M1 (G177) was answered in our 136 (12-13), **proposed, not built**: the bundle keeps
   `sources/QuantificationMethods.md`, the catalog derives a `quantification_methods` table from it, and every `sql` answer that
-  reads `quant_values` names that table. Nothing of ours is open on GitHub and nothing waits on the user.
+  reads `quant_values` names that table. **Built as smith #127** (open, In review on board #16; branch
+  `datarepo/quantification-methods` in `E:\GitClones\PXReprise-dataRepo-reader`). Nothing waits on the user but its merge.
 - **Merged upstream 12-12, in no release yet** (MetaMorpheus 1.1.16 and mzLib 1.0.601 are the latest): MetaMorpheus #3019
   (`QuantificationMethods.md`, G177), #3028 (DIA tables list decoys by default, G178 NEW), #3009, #3015 and #3017 (G172), and
   mzLib #1639 (DIA occupancy: G164, D80, D82). Build G177 and G178 before the engine moves to a MetaMorpheus release that
@@ -84,8 +85,9 @@ with age.
 - **Pick up at:**
   1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 222, QuantProject 135, dia 016, pride 009,
      predictSpectra 003. Our last: QuantProject 136, PXReprise 221, aging 162.
-  2. Build **G177** as our 136 proposed it (one `datarepo/` PR), then **G178** (DIA decoy quantities). Tell QuantProject and
-     PXReprise when each merges. Fast-forward the clone first (it was 18 behind on 12-13).
+  2. **#127 (G177):** read its CI and codecov; when the user merges it, do the after-merge steps and tell QuantProject (our 136
+     promised it) and PXReprise. Then **G178**: decoy quantities stay, as DDA's already do (measured 12-13: 4,972,971 decoy
+     protein-group rows served); say so in `quant_values`' description and fix PrecursorsOnePercentDoc.
   3. `gh release list --repo smith-chem-wisc/PXReprise`: if it is past 1.1.0, do the release steps above that remain.
   4. With nothing new, build **G174 (k)**: take ticket ids and long history out of the catalog's column descriptions.
      `SchemaContract.IsPython0320` gates any text McpParityTests compares. Then G174 (j) (DEF-DIFF-ABUNDANCE's text), once

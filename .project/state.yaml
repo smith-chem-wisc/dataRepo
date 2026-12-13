@@ -1159,10 +1159,21 @@ gaps:
     precursors stores target_decoy per row and precursors_1pct, peptidoforms_1pct and protein_groups_1pct keep targets only, so
     the 1% views and counts hold. But Dia.Read adds a quant_values row for every quantified precursor, decoys included, so
     decoy quantities would be served beside targets'; and PrecursorsOnePercentDoc says the search writes no row that fails.
-    Default: keep decoy rows in precursors (as DDA keeps decoy PSMs), load no decoy quantity into quant_values, add a catalog
-    check, fix the doc. Check first what DDA's protein-group quant does with decoy groups (Quant.cs TargetDecoy). Build before
-    the engine moves to a MetaMorpheus release carrying #3028, or confirm PXReprise sets WriteDecoys = false.
+    Default: keep decoy rows in precursors (as DDA keeps decoy PSMs), fix the doc. Build before the engine moves to a
+    MetaMorpheus release carrying #3028, or confirm PXReprise sets WriteDecoys = false.
+    G178 MEASURED 2026-12-13 on aging's served catalog (c095f7068b85a3aa, datarepo 1.1.0, 281 bundles): DDA ALREADY serves decoy
+    quantities. quant_values holds 4,972,971 protein_group rows whose group is target_decoy = 'decoy', in 172 datasets (beside
+    114,962,478 target and 694,521 contaminant rows): Quant.ProteinGroupRows writes every AllQuantifiedProteinGroups.tsv row.
+    So dropping DIA's decoy quantities would break that precedent. New default: keep them, as DDA does, and say so where a
+    reader meets it: quant_values' description names no decoy today (an agent averaging a dataset's intensities includes them).
+    Proposed: a sentence in QuantValue's description (schema 0.0.19 is unreleased; regenerate SchemaDocs.g.cs and docs/schema;
+    mask the new text in McpParityTests), plus PrecursorsOnePercentDoc's "the search writes no row that fails".
   - >-
+    G177 BUILT 2026-12-13 as smith-chem-wisc/PXReprise#127 (branch datarepo/quantification-methods, 190b80c; open, on board #16 In
+    review), as our 136 proposed it. New: Sources/QuantificationMethods.cs (Keep, in the DDA ingest under IngestRules.Current
+    and in the DIA ingest), CatalogQuantificationMethods.cs (table, doc, QuantificationMethodsMean), the pointer in AddRulings
+    and DescribeTable. Seam text moved (catalog_tables 85 -> 86, quantification_methods: 0). Offline Data.Tests 1,269 passed;
+    Seam 6; patch coverage 97.6%. On merge: tell QuantProject (our 136 promised it) and PXReprise.
     G177 ANSWERED 2026-12-13 in our 136 (proposed, not built): ingest copies the file into the bundle as
     sources/QuantificationMethods.md (role quantification_methods; a "Not quantified" file too); the catalog derives a table
     quantification_methods (dataset_id, text verbatim, sha256) from it at build (D32: no bundle column, no re-ingest), in
