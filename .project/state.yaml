@@ -895,7 +895,7 @@ gaps:
   - >-
     G187 NEW 2026-12-24: kegg 013: ReactomeEngines.cs (ours) does not pass mzLib 1.0.603's entrapmentIdentifier to ReactomeAccessionAnnotation and KeggGeneLinksTsv.Links, so a foreign-proteome entrapment entry under an identifier other than Random loses its pathways and KEGG genes. No served protein is entrapment today.
   - >-
-    G186 NEW 2026-12-24: QuantProject 150/151, answered yes: NINDIV-2 MERGED 2026-12-24 (PXReprise#181, 490f786; RealData 34 passed, 24 skipped) (CatalogDifferential accepts optional n_individuals_numerator/_denominator, mzLib #1711; BEFORE PXReprise's pin moves) and LAYOUTDEF-1, not built (load DEF-TMT-LAYOUT and DEF-RUN-LAYOUT, copied from QuantProject's DATA-DEFINITIONS).
+    G186 NEW 2026-12-24: QuantProject 150/151, answered yes: NINDIV-2 MERGED 2026-12-24 (PXReprise#181, 490f786; RealData 34 passed, 24 skipped) (CatalogDifferential accepts optional n_individuals_numerator/_denominator, mzLib #1711; BEFORE PXReprise's pin moves) and LAYOUTDEF-1 BUILT, PXReprise#185 open 2026-12-24 (load DEF-TMT-LAYOUT and DEF-RUN-LAYOUT, copied from QuantProject's DATA-DEFINITIONS).
   - >-
     G183 MERGED 2026-12-24 (PXReprise#179, d65bcff; RealData on it 34 passed, 24 skipped), not released when written (the user's yes, 12-24): file kept as a source, dia_co_eluting_forms and precursors_1pct.co_elutes_with_unmodified, catalog format 21, no schema change; PXD065636 needs a re-ingest. As filed: PXR-R101 (PXReprise 228, asked since 12-22; the user ruled the flag is kept, their D144): store AllDiaCoElutingModifiedForms.tsv at DIA ingest. Nothing dropped; no file reads not assessed; the unmodified form may be absent from precursors. Continues G172. Schema change.
   - >-
