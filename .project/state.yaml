@@ -897,7 +897,7 @@ gaps:
   - >-
     G182 NEW 2026-12-23: PXR-R100 (PXReprise 226, asked since 12-16): proteins.organism is the dataset's taxon for every UniProt entry, so human APOE4 in a mouse deposit reads 10090 (Identifications.EntryTaxon). The entry's own taxon is in the database XML. Also canonical_accession does not collapse P02649_C130R.
   - >-
-    G181 NEW 2026-12-23: aging 164: REQ-DATAREPO-8 (fitness card), REQ-DATAREPO-9 (peptidoforms_1pct.n_psms counts PSMs that fail 1%), REQ-DATAREPO-10 (restrictions for contributing datasets only, genes in differential_results, search by protein name). Design answers first; aging asked for objections before anyone builds.
+    G181 IN PART 2026-12-23: PRs open on smith, not merged: PXReprise#172 (an answer warns only about the datasets it names; REQ-10) and PXReprise#173 (peptidoforms_1pct.n_psms_1pct, REQ-9; gene names in differential_results, REQ-10; catalog format 20, rebuild only). Both touch CHANGELOG Unreleased, so the second to merge needs that conflict resolved. LEFT: the fitness card (REQ-8), search by protein name (REQ-10). As filed: aging 164: REQ-DATAREPO-8 (fitness card), REQ-DATAREPO-9 (peptidoforms_1pct.n_psms counts PSMs that fail 1%), REQ-DATAREPO-10 (restrictions for contributing datasets only, genes in differential_results, search by protein name). Design answers first; aging asked for objections before anyone builds.
   - >-
     G180 NEW 2026-12-23: QuantProject 144: from the mzLib release with #1698, ci_low and ci_high can be null on a fitted differential row. Check that no schema rule or build check of ours refuses it; and that analysis_id is read with method_version (their 140).
   - >-
