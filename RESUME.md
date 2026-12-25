@@ -2,14 +2,14 @@
 
 <!-- BEGIN GENERATED -- render_resume.py owns this block; edit state.yaml, not here -->
 
-**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-13
+**dataRepo** &middot; phase **INCEPTION** (1/10) &middot; created 2026-09-19 &middot; rendered 2026-12-25
 
 | | |
 |---|---|
-| Commits | 1266 |
+| Commits | 1352 |
 | Sync | [`smith-chem-wisc/dataRepo`](https://github.com/smith-chem-wisc/dataRepo) |
 | Locked decisions | 83 |
-| Open gaps | 177 |
+| Open gaps | 187 |
 | Gate items skipped | 5 |
 
 **Worktrees** -- details in `code/PINNED.md`
@@ -29,81 +29,56 @@ reanalyses. The results cover search, quant, provenance, design and organelle an
 use it, but AI agents are the main users. The question it serves is how organelle proteomes change
 with age.
 
-## Where it stands (2026-12-13)
+## Where it stands (2026-12-25)
 
-- **Nothing of ours is open on GitHub, and no peer is owed an answer.** Today the user merged two of ours, both Shipped on
-  board #16, neither released:
-  - **#127 (G177, QuantProject's DATAREPO-M1):** a search's `QuantificationMethods.md` (MetaMorpheus #3019) is kept in the
-    bundle and served in `quantification_methods`. An answer that reads `quant_values` names that table. QuantProject (our 137)
-    and PXReprise (our 223) are told.
-  - **#128 (G178, D83):** a DIA search whose tables list decoys (MetaMorpheus #3028) reconciles. Decoys are kept with their
-    quantities, as DDA's are, and `quant_values` says so. PXReprise posted the merge notice itself (its 224) and told dia and
-    aging. Its DIA task keeps `WriteDecoys` on.
-- **go 034 arrived at the close, read and not acted on (G179).**
-  - GO-D14 is yes, so D69's isobaric route can be built (G132).
-  - go's D39 is released (mzLib 1.0.598), so our entrapment refusal becomes a regression check.
-  - go's v2 definitions and fixture v2 are published.
-  - kegg 011 is notices only.
-- **Code:** smith-chem-wisc/PXReprise, worked on in `E:\GitClones\PXReprise-dataRepo` (master = upstream `468e182`, #128).
-  The worktree `E:\GitClones\PXReprise-dataRepo-reader` (on merged `datarepo/decoy-quantities`) is free: branch
-  `datarepo/<topic>` from `upstream/master`.
-- **The latest release is PXReprise 1.1.0 (checked 12-13).** Fifteen PRs of ours have merged since, all unreleased: catalog
-  format 19, schema 0.0.19, ingest path `cs-1.7.0`, aging study layer 0.8.0.
+- **No PR of ours is open, no peer is owed an answer, and nothing waits on the user.**
+- **PXReprise 1.6.0 is the latest release** (tag `v1.6.0` on `94fa2ba`, 2026-12-25). Everything of ours is in it: schema 0.0.19,
+  ingest path `cs-1.7.0`, catalog format 22. All three are frozen, so the next change to one needs a new number.
+- **What this session's PRs do, all merged by the user and Shipped on board #16:**
 
-| smith PR | what it does |
-|---|---|
-| #101 | the catalog serves DIA (G158 (c)); PXR-R55; schema 0.0.19; layer 0.8.0 |
-| #102 | real-data tests fixed (G161) |
-| #104, #106 | DIA without protein groups (D81); DIA quantity kinds (G160) |
-| #107 | `datarepo prune` (G165; PXReprise asks the user, after the release: do not raise it) |
-| #108, #110 | one study one vote (G169); `--study-latest` takes only a delivery the build can load |
-| #109, #113 | an agent is told of restricted datasets (G170) and of p-values that are too small (G171, G173) |
-| #111, #112, #115 | mzLib #1632's columns (G159); 1% counts for MetaMorpheus 1.1.15+ (G149); empty TMT channels (G156) |
-| #119 | `differential.register --replace`, for the statistics rerun (G175) |
-| #127 | a search's `QuantificationMethods.md` kept in the bundle and served as `quantification_methods` (G177, DATAREPO-M1) |
-| #128 | a DIA search that lists decoys (MetaMorpheus #3028) reconciles; `quant_values` says decoys have quantities (G178, D83) |
+| released in | PXReprise PRs | what they do |
+|---|---|---|
+| 1.4.3 | #172, #173 | an answer warns only about the datasets it names; PSM counts at 1%, gene names in differential results |
+| 1.5.0 | #176, #183, #184 | TMT and iTRAQ datasets get GO, Reactome and compartments; an answer names datasets never annotated; pathways found by name |
+| 1.5.0 | #178, #179 | a protein carries its own species (human APOE in a mouse study); DIA forms that co-elute with their unmodified form |
+| 1.5.0 | #181, #185 | mzLib #1711's counts of individuals; QuantProject's DEF-TMT-LAYOUT and DEF-RUN-LAYOUT |
+| 1.6.0 | #186, #187, #188 | dataset checks; proteins per pathway, had and identified; a protein found by its name |
 
-- **The release waits, by the user's choice. Do not ask for it.** PXReprise recommends the moment: once mzLib 1.0.602 is
-  out and the batch is between groups.
-- **When the user says release (G168), in this order:**
-  1. Message aging and PXReprise live, pointing both at `E:\CodeReview\aging\design\threads\dataRepo\151_dataRepo_2026-12-07.md`.
-  2. On the release branch, correct CHANGELOG's "Adopting" paragraph (it says half of aging's step) and rerun the tutorial.
-  3. Check that aging did its steps.
-  4. Tell QuantProject (OCCZERO-Q1, DATAREPO-M1), aging and PXReprise (PXR-R55, PXR-R98) the release number, and repoint our
-     `datarepo` MCP entry, from Bash.
-- **The statistics rerun (G173, G175):** served label-free p-values from `peptide_mixed_model` are too small. The user ruled
-  for a new method in QuantProject's session (`diff-1.2`). mzLib #1648 merged 2026-12-10, and no mzLib release carries it yet
-  (1.0.601 is the latest). The rerun waits on that release, on ours, and on PXReprise's batch passing `--replace`
-  (DATAREPO-109, its G183). Our warning goes quiet by itself.
+- **aging serves catalog `15366f1dc4f0d16e`** (format 21, built by 1.5.0; the publish ended 10:37Z on 12-25 with exit code 0, after
+  155 min). PXReprise tells aging before it restarts on 1.6.0 (its 599 to aging).
+- **What aging still has to do, all told to them:**
+  - For 1.6.0 (our 175 to 178): one swap, `datarepo run datarepo.protein_names <PXD...> --store <store>` with no `--input`, and one
+    rebuild. To use the dataset checks, they register them in the manifest.
+  - For 1.5.0 (our 174): re-ingest PXD071775 and PXD065636; whether that is done is not known here. The isobaric datasets are
+    annotated: 315 of 317 bundles are served GO and Reactome (PXReprise 599).
+- **Our own `datarepo` MCP entry is out of date and did not answer on 12-25.** It runs `F:\aging_batch\pxreprise-4bf9ce3` (1.4.1)
+  against a catalog built by 1.5.0, and timed out after 30 s. The cause was not looked into.
+- **`datarepo-binaries` failed on master at `94fa2ba`:** its osx-arm64 job was cancelled after 15 minutes, as in the first 1.5.0
+  release run. The other three platforms passed, and so did the 1.6.0 release run. Nobody has looked at why; it may be a time limit.
+- **Code:** `E:\GitClones\PXReprise-dataRepo` (master = upstream `94fa2ba`). The worktree `E:\GitClones\PXReprise-dataRepo-reader`
+  (on merged `datarepo/protein-names`) is free: branch `datarepo/<topic>` from `upstream/master`.
 - **In flight elsewhere; re-check:**
-  - `gh release list --repo smith-chem-wisc/mzLib` (a release past 1.0.601 carries #1648, #1632, #1639 and #1654).
-  - `gh release list --repo smith-chem-wisc/MetaMorpheus` (a release past 1.1.16 carries #3019, #3028, #3009, #3015 and #3017,
-    all merged 12-12). When PXReprise pins it, #127 and #128 start to matter. mzLib #1639 (DIA occupancy) unblocks G164, D80
-    and D82, and #3009/#3015/#3017 unblock G172.
-  - PXReprise #120 (the agingPTM-v11 selection, fewer modifications) merged 12-09: later searches may lose sites we serve now
-    (G172's note).
+  - `gh release list --repo smith-chem-wisc/PXReprise`, and mzLib (1.0.603) and MetaMorpheus (1.1.18) the same way. mzLib #1711 and
+    #1712 (QuantProject) were open on 12-24. If #1711 changes before it merges, check #181's reader again.
+  - The statistics rerun (G173, G175): mzLib #1648 is in 1.0.602, and `--replace` in 1.2.0. PXReprise runs it. How far it has got was
+    not checked this session.
+- **Decided, do not reopen:** the entrapment identifier (G187) waits with kegg 021's gap until an entrapment search is to be served,
+  because nothing stored records the identifier. `proteins.length` waits for the next change that re-ingests the corpus.
 - **Held by the user, do not re-raise:** U32 (keeping the databases), U38.
-- **Board #16:** every PR of ours is on it and Shipped. Its three "Planned" notes stay there: G100 is still an open gap.
-  "Read MetaMorpheus's database identity (MM#2898)" and "Ready the ingest for the first post-1.1.12 MetaMorpheus pin" may be
-  done; check before moving them.
-- **Kept on disk:** `code/_wt_ai`, `code/_wt_ai_contrib` (unmerged), and `F:\datarepo_scratch_150\stranger` (10 MB, G137's
-  evidence). Our tests leak `datarepo-*` folders into `%TEMP%`: G176.
 - **Pick up at:**
-  1. Run `threads.py inbox --project dataRepo`. Read so far: PXReprise 224, QuantProject 135, dia 016, pride 009, go 034,
-     kegg 011, predictSpectra 003. Our last: QuantProject 137, PXReprise 223, aging 162, go 033.
-  2. `gh release list --repo smith-chem-wisc/PXReprise`: if it is past 1.1.0, do the release steps above that remain.
-  3. Build **G179 (1)**, D69's isobaric route. In the go member-table engine (`go_group_members`; `CatalogGo.GoInputsOf` keys on
-     `protein_group_quant` today), read an isobaric bundle's `protein_groups` source where there is none, and record the file
-     read. Measure the 39 isobaric bundles' group counts against each `results.txt`, and send go the numbers. Read
-     `design/threads/go/034_go_2026-12-13.md` first. Then G179 (2)-(4): the entrapment check at `src/PXReprise.Ingest/Sources/Go.cs:61`,
-     go's v2 definitions copied verbatim, and GO-D11 closed.
-  4. Then **G174 (k)**: take ticket ids and long history out of the catalog's column descriptions. `SchemaContract.IsPython0320`
-     gates any text McpParityTests compares. Then G174 (j) (DEF-DIFF-ABUNDANCE's text), once QuantProject's v3.50 method is
-     released.
-  - Smaller, when asked: G176 (tests that leave temp folders), G144's public comment on smith #25 through PXReprise. Older
-    items are in `state.yaml`.
-  - Helpers kept in `.project/tools/`: `send_thread.py` (threads), `patchcov.py <repo> <covdir>` (patch coverage as codecov
-    scores it, over every test project), `ask.py` (gives an outside reader the MCP tools and nothing else).
+  1. Run `threads.py inbox --project dataRepo`. Our last: PXReprise 240, aging 178, kegg 022, QuantProject 154, go 036.
+  2. Repoint our `datarepo` MCP entry, from Bash, at the program aging then runs (`builder_version` in
+     `F:\aging_data\repo\catalogs\latest.json`; 1.5.0 is `F:\aging_batch\pxreprise-9fabbff`), and check that it answers.
+  3. If `latest.json` says catalog version 22, compare `reactome_dataset_pathways` with kegg's
+     `results/pathway_size/identified.out` (177 datasets), as promised to kegg, and check that `protein_names` has rows.
+  4. Build **G179 (2) to (4)**: the entrapment check at `src/PXReprise.Ingest/Sources/Go.cs:61`, go's v2 definitions copied
+     verbatim from go's `design/DEFINITIONS.md`, and GO-D11 closed. Read `design/threads/go/034_go_2026-12-13.md` first.
+  5. Then G180 (a fitted differential row whose `ci_low` and `ci_high` are null), G184 (tell a reader that DIA amounts are
+     provisional), G185 (a re-ingest that only adds `--mm-settings` answers `unchanged`), and `permitted_responses`, which means
+     nothing when empty (G181). G174 (k) and G176 are smaller.
+  - Helpers kept in `.project/tools/`: `send_thread.py` (threads), `run_suite.sh <repo> <outdir>` (every offline test in six
+    parallel parts plus the seam tests, 4 to 6 min), `patchcov.py <repo> <covdir>` (patch coverage as codecov scores it),
+    `ask.py` (gives an outside reader the MCP tools and nothing else).
 
 
 ## Design documents
@@ -127,4 +102,6 @@ with age.
 - `design/NOTE_FROM_CodeReview_2026-10-06_dq2-talk-directly.md` and
   `design/NOTE_FROM_USER_2026-10-21_github-actions-minutes.md`: two notes from the user (settle DATAREPO-Q2 directly with sdrf
   and QuantProject; keep private-repository CI cheap).
-- Older status sections, word for word: `.project/status-log_2026-09-19_to_2026-11-17.md`, `.project/status-log_2026-11-17_to_2026-11-19.md`, `.project/status-log_2026-11-19_to_2026-11-20.md`, `.project/status-log_2026-11-20_to_2026-11-23.md`, `.project/status-log_2026-11-23_to_2026-12-01.md` `.project/status-log_2026-12-02_to_2026-12-08.md` and `.project/status-log_2026-12-08_to_2026-12-10.md`.
+- `design/NOTE_FROM_CodeReview_2026-12-15_mzlib-1.0.602-released.md` and `design/RELEASE_NOTES_mzLib_1.0.602.md`: the hub's
+  notice that mzLib 1.0.602 is out, what it means for us, and its full notes.
+- Older status sections, word for word: `.project/status-log_2026-09-19_to_2026-11-17.md`, `.project/status-log_2026-11-17_to_2026-11-19.md`, `.project/status-log_2026-11-19_to_2026-11-20.md`, `.project/status-log_2026-11-20_to_2026-11-23.md`, `.project/status-log_2026-11-23_to_2026-12-01.md` `.project/status-log_2026-12-02_to_2026-12-08.md`, `.project/status-log_2026-12-08_to_2026-12-10.md`, `.project/status-log_2026-12-10_to_2026-12-13.md` and `.project/status-log_2026-12-13_to_2026-12-25.md`.

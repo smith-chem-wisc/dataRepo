@@ -2561,3 +2561,21 @@ G178 began as a guess and changed when measured. The first default was to keep d
 Late in the session go 034 arrived. GO-D14 is yes (go D46), so D69's route can be built: an isobaric bundle's AllProteinGroups.tsv is go's input where there is no quantified table. go's D39 has been released since mzLib 1.0.598, so our entrapment refusal (Sources/Go.cs:61) becomes a regression check. And go's v2 definitions and fixture v2 are published to copy. kegg 011 announced mzLib #1670 and #1667, notices only. Neither was acted on: close-out records them as G179.
 
 Two things cost time. The MCP sql tool timed out on a quant_values-peptidoforms join until each CTE carried its own dataset filter. The Bash heredoc ate a backslash once more (a Python edit died on a syntax error), so that edit went through the Edit tool. PXReprise posted #128's merge notice before ours was written; reading the inbox first saved a duplicate.
+
+## 2026-12-23 to 2026-12-25: aging's requests built, twelve PRs merged, and all of it released in 1.4.3, 1.5.0 and 1.6.0
+
+The inbox from 12-15 to 12-23 became G180 to G185, and the work followed aging's list. Twelve of our PRs merged on smith-chem-wisc/PXReprise, each on the user's word, and all are Shipped on board #16. #172 and #173 went out in 1.4.3; #176, #178, #179, #181, #183, #184 and #185 in 1.5.0; #186, #187 and #188 in 1.6.0. RESUME's table says what each does.
+
+The one that mattered most to aging was #176, D69's route at last: TMT and iTRAQ searches write no quantified protein-group file, so none of those datasets had GO, Reactome or compartments. The engine now reads AllProteinGroups.tsv for them. Its groups at 1% equal results.txt in all 138 bundles compared. One dataset seemed to have lost its files, and we said so to aging and go before finding that its run folder had only been renamed `.superseded-*` for a new search. A refusal now names such a folder when it holds the file (#183).
+
+The dataset checks (#186) are registered by the operator, not computed by us: datarepo stores and serves results and writes `not_checked` where there is none, so that a missing check is never read as a pass. They restrict nothing. For pathways (#187), kegg owns the definitions and we compute from them. It wrote DEF-REACTOME-PATHWAY-SIZE and -IDENTIFIED, and read the PR against both. It found one gap: a foreign proteome used as entrapment, with no member identified, is not recognised as entrapment, so its pathways get sizes and rows of 0. The table's description says so.
+
+G187, passing mzLib's entrapment identifier, was announced as next and then dropped. Nothing stored records a database's identifier and the engine makes no entrapment database, so there was no value to pass. It waits, with kegg's gap, until an entrapment search is to be served.
+
+The protein-name search (#188) needed its own XML reader, since mzLib keeps no alternative or short names. It is an engine that runs once per searched database, not a step of the ingest, so nothing is ingested again. A trial read 2,186,715 names from aging's 55 databases in 45 s, four at a time. A separate reading in Python of 75,727 names found no difference. All 53,872 proteins at 1% that are not contaminants have a full name. The first ranking put HSP90 behind partial matches; whole words in any order now rank together.
+
+The user asked whether PXReprise had to be told to put the three in the next release. It did not: a merged change is in the next release by itself. 1.6.0 followed the next morning, tagged on the user's word in PXReprise's session, and the close found it only by listing the releases. That is the second time a release has come within hours of a merge.
+
+Speed was a theme. The offline suite now runs in six parallel copies, and the real-data tests in three (about 20 s of tests, longer with the build). The suite script is kept as `.project/tools/run_suite.sh`. The six copies' own coverage files proved unusable, so coverage is collected through the project after committing.
+
+What is left: G179 (2) to (4), G180, G184, G185 and `permitted_responses`; the comparison with kegg's identified counts, once aging serves a format 22 catalog; our own MCP entry, which runs 1.4.1 and timed out (G188); and a cancelled osx-arm64 build nobody has looked at (G189).

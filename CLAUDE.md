@@ -52,8 +52,9 @@ This folder is a `/project`-managed research project. **You are de facto working
   NULL), a bundle id or a schema version, the catalog build, the MCP sandbox or DuckDB, a release, the public site, or a claim about
   a producer's data. A new trap goes there; only a rule needed in every session goes here.
 - **After every merge of ours:** fast-forward the clone's master; run the RealData tests in the background (`dotnet test
-  tests/PXReprise.Data.Tests -c Release --filter "TestCategory=RealData"`; 40 passed and 17 skipped on 2026-12-08); move the PR to
-  Shipped on board #16; update `.project/state.yaml`; tell PXReprise, and aging where it affects them.
+  tests/PXReprise.Data.Tests -c Release --filter "TestCategory=RealData"`; 34 passed and 24 skipped on 2026-12-24, since
+  older aging run files are gone; faster as three copies of the build, filtered `~ProvenanceRunsParamsDb`, `~ReadersSdrf` and the rest);
+  move the PR to Shipped on board #16; update `.project/state.yaml`; tell PXReprise, and aging where it affects them.
 - **Stay out of `code/_wt_*` with `cd`.** Each is an old branch with its own `.project/state.yaml` and RESUME, so a checker or renderer
   run there reads, or rewrites, an old record. Use `git -C`, and give the project's path to the scripts.
 - **Clean build output by naming `bin` and `obj` folders, never by a pattern.** `git clean -X` with `**/bin/**` also listed
@@ -120,6 +121,8 @@ This folder is a `/project`-managed research project. **You are de facto working
 - **Commit with `git commit -F <file>` (or from Bash), never a PowerShell here-string that contains
   a double quote.** PowerShell 5.1 splits the message at each `"` into pathspecs, the commit fails,
   and a chained `git push` then pushes nothing while looking successful. It happened at 0.15.0.
+- **Run the whole offline suite with `.project/tools/run_suite.sh <repo> <outdir>`** (six parallel copies plus the seam tests, 4 to 6
+  min). Its coverage files cannot be used: for `patchcov.py`, commit first and collect coverage with `dotnet test` on the project.
 - **Never `git add -A` in this repo.** It swept the unfinished DRAFT of thread 036 -- the one
   carrying the false MetaMorpheus claim -- into a release commit and pushed it. Threads are never
   edited after posting, and that one had not been posted (it was never in aging's repo, so no peer
